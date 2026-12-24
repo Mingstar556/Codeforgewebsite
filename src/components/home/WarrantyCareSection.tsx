@@ -7,7 +7,7 @@ export function WarrantyCareSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-5 py-20 sm:px-8 lg:py-28">
+    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-4 py-12 sm:px-8 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[var(--cf-max-w)]">
         <div data-rise>
           <SectionHeading
@@ -19,13 +19,13 @@ export function WarrantyCareSection() {
         </div>
 
         {/* Scope cards — strictly NO price tags anywhere */}
-        <div data-rise className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div data-rise className="mt-8 grid gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-3">
           {t.warranty.tiers.map((tier, idx) => {
             const highlight = idx === 1;
             return (
               <div
                 key={tier.title}
-                className={`cf-card-hover flex flex-col justify-between rounded-3xl border p-7 sm:p-8 ${
+                className={`cf-card-hover flex flex-col justify-between rounded-2xl border p-5 sm:rounded-3xl sm:p-8 ${
                   highlight
                     ? 'border-[rgba(161,225,73,0.5)] bg-[linear-gradient(160deg,#122422_0%,#0b1216_100%)]'
                     : 'border-[var(--cf-border)] bg-[var(--cf-bg-elevated)]'

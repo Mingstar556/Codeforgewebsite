@@ -27,7 +27,7 @@ export function CarePackagesSection() {
   return (
     <section
       id="care-packages"
-      className="relative overflow-hidden border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-5 py-20 sm:px-8 lg:py-28"
+      className="relative overflow-hidden border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-3.5 py-12 sm:px-8 sm:py-20 lg:py-28"
     >
       {/* Drifting cyber tile matrix behind the section */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -64,7 +64,7 @@ export function CarePackagesSection() {
         {/* Outlined showcase container */}
         <div
           data-rise
-          className="relative mt-12 overflow-hidden rounded-3xl border bg-[#091013]/85 p-4 transition-colors duration-500 sm:p-6 lg:p-8"
+          className="relative mt-8 overflow-hidden rounded-2xl border bg-[#091013]/85 p-2.5 transition-colors duration-500 sm:mt-12 sm:rounded-3xl sm:p-6 lg:p-8"
           style={{
             borderColor: `${accent}66`,
             boxShadow: `0 0 0 1px ${accent}22, inset 0 1px 0 0 ${accent}33`,
@@ -107,9 +107,9 @@ export function CarePackagesSection() {
             aria-hidden="true"
           />
 
-          {/* 4 selectable care bundle cards */}
+          {/* 4 selectable care bundle cards (2x2 on phones, 4-col on xl) */}
           <div
-            className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+            className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4"
             role="group"
             aria-label={t.carePackages.eyebrow}
           >
@@ -121,7 +121,7 @@ export function CarePackagesSection() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedId(plan.id)}
-                  className="group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-6"
+                  className="group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-3 text-left transition-all duration-200 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 sm:rounded-2xl sm:p-6 md:hover:-translate-y-1.5"
                   style={{
                     borderColor: isSelected ? plan.accent : 'var(--cf-border)',
                     backgroundColor: isSelected ? '#101d21' : 'var(--cf-bg-elevated)',
@@ -141,9 +141,9 @@ export function CarePackagesSection() {
                   />
 
                   <div className="min-w-0">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-1.5">
                       <span
-                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em]"
+                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.18em]"
                         style={
                           isSelected
                             ? { backgroundColor: plan.accent, color: '#070b0d' }
@@ -158,7 +158,7 @@ export function CarePackagesSection() {
                       </span>
 
                       <span
-                        className={`h-2.5 w-2.5 shrink-0 rounded-full border transition-all duration-300 ${
+                        className={`h-2 w-2 shrink-0 rounded-full border transition-all duration-300 sm:h-2.5 sm:w-2.5 ${
                           isSelected ? 'scale-110' : 'border-[var(--cf-border-strong)] bg-transparent'
                         }`}
                         style={
@@ -174,32 +174,34 @@ export function CarePackagesSection() {
                       />
                     </div>
 
-                    <h3 className="mt-4 text-xl font-bold text-[var(--cf-ink)]">
+                    <h3 className="mt-2.5 text-sm font-bold leading-tight text-[var(--cf-ink)] sm:mt-4 sm:text-xl">
                       {plan.name}
                     </h3>
 
-                    <div className="mt-2 flex items-baseline gap-1.5 tabular-nums">
+                    <div className="mt-1 flex flex-wrap items-baseline gap-x-1 gap-y-0 tabular-nums sm:mt-2 sm:gap-1.5">
                       <span
-                        className="font-[var(--cf-font-display)] text-3xl font-bold tracking-tight"
+                        className="font-[var(--cf-font-display)] text-2xl font-bold tracking-tight sm:text-3xl"
                         style={{ color: isSelected ? plan.accent : 'var(--cf-ink)' }}
                       >
                         {plan.price}
                       </span>
-                      <span className="text-sm text-[var(--cf-ink-muted)]">{plan.period}</span>
+                      <span className="text-[11px] text-[var(--cf-ink-muted)] sm:text-sm">
+                        {plan.period}
+                      </span>
                     </div>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--cf-ink-soft)]">
+                    <p className="mt-1.5 hidden text-sm leading-relaxed text-[var(--cf-ink-soft)] sm:mt-2.5 sm:block">
                       {plan.tagline}
                     </p>
 
-                    <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-5">
+                    <ul className="mt-3 space-y-1.5 border-t border-white/[0.08] pt-3 sm:mt-5 sm:space-y-2.5 sm:pt-5">
                       {plan.features.map((feature) => (
                         <li
                           key={feature}
-                          className="flex min-w-0 items-start gap-2.5 text-sm text-[var(--cf-ink-soft)]"
+                          className="flex min-w-0 items-start gap-1.5 text-[11px] leading-snug text-[var(--cf-ink-soft)] sm:gap-2.5 sm:text-sm sm:leading-normal"
                         >
                           <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 transition-colors duration-200"
+                            className="mt-0.5 h-3 w-3 shrink-0 transition-colors duration-200 sm:h-4 sm:w-4"
                             style={{ color: isSelected ? plan.accent : 'var(--cf-emerald)' }}
                             aria-hidden="true"
                           />
@@ -211,7 +213,7 @@ export function CarePackagesSection() {
 
                   {/* Subtle selection hover line */}
                   <div
-                    className="mt-5 h-px w-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="mt-3 h-px w-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:mt-5"
                     style={{
                       background: `linear-gradient(90deg, ${plan.accent} 0%, transparent 100%)`,
                     }}
@@ -223,9 +225,9 @@ export function CarePackagesSection() {
           </div>
 
           {/* Action bar wired to Telegram with selected plan prefilled */}
-          <div className="relative z-10 mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--cf-border)] bg-[#0c1519]/95 p-5 sm:flex-row sm:items-center sm:p-6">
+          <div className="relative z-10 mt-3.5 flex flex-col items-start justify-between gap-3 rounded-xl border border-[var(--cf-border)] bg-[#0c1519]/95 p-3.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:p-6">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cf-ink-muted)]">
+              <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--cf-ink-muted)] sm:text-xs">
                 <span
                   className="cf-live-dot h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: accent }}
@@ -233,14 +235,16 @@ export function CarePackagesSection() {
                 />
                 <span>{t.carePackages.selectedLabel}</span>
               </div>
-              <p className="mt-1.5 flex flex-wrap items-baseline gap-2 text-lg font-bold text-[var(--cf-ink)]">
+              <p className="mt-1 flex flex-wrap items-baseline gap-2 text-base font-bold text-[var(--cf-ink)] sm:mt-1.5 sm:text-lg">
                 <span>{selectedPlan.name}</span>
-                <span className="tabular-nums text-base font-semibold" style={{ color: accent }}>
+                <span className="tabular-nums text-sm font-semibold sm:text-base" style={{ color: accent }}>
                   {selectedPlan.price}
                   {selectedPlan.period}
                 </span>
               </p>
-              <p className="mt-1 text-xs text-[var(--cf-ink-muted)]">{t.carePackages.ctaHint}</p>
+              <p className="mt-0.5 text-[11px] text-[var(--cf-ink-muted)] sm:mt-1 sm:text-xs">
+                {t.carePackages.ctaHint}
+              </p>
             </div>
 
             <HoverButton

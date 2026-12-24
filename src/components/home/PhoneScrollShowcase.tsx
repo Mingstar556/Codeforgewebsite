@@ -44,7 +44,7 @@ export function PhoneScrollShowcase() {
   return (
     <section
       ref={containerRef}
-      className="relative bg-[var(--cf-bg)] px-5 py-20 sm:px-8 lg:py-28"
+      className="relative bg-[var(--cf-bg)] px-4 py-12 sm:px-8 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[var(--cf-max-w)]">
         <SectionHeading
@@ -116,17 +116,19 @@ export function PhoneScrollShowcase() {
           </div>
         </div>
 
-        {/* Mobile/Tablet: sleek tap-switched phone showcase (zero scroll-trap jank) */}
-        <div className="mt-10 flex flex-col items-center gap-7 lg:hidden">
-          <PhoneMockup mode={activeMode} />
+        {/* Mobile/Tablet: compact tap-switched phone showcase */}
+        <div className="mt-6 flex flex-col items-center gap-4 lg:hidden">
+          <div className="origin-top scale-[0.9] sm:scale-100">
+            <PhoneMockup mode={activeMode} />
+          </div>
 
-          <div className="cf-no-scrollbar flex w-full gap-2 overflow-x-auto pb-1">
+          <div className="cf-no-scrollbar -mt-8 flex w-full gap-2 overflow-x-auto pb-1 sm:mt-0" style={{ touchAction: 'pan-x' }}>
             {steps.map((step, idx) => (
               <button
                 key={step.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`min-h-10 shrink-0 rounded-full border px-4 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`min-h-9 shrink-0 cursor-pointer rounded-full border px-3.5 text-xs font-semibold transition-colors active:scale-[0.97] ${
                   idx === activeIndex
                     ? 'border-[var(--cf-lime)] bg-[var(--cf-lime)] text-[#070b0d]'
                     : 'border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] text-[var(--cf-ink-muted)]'
@@ -137,14 +139,14 @@ export function PhoneScrollShowcase() {
             ))}
           </div>
 
-          <div className="w-full rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-5 text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--cf-lime)]">
+          <div className="w-full rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-4 text-left">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--cf-lime)]">
               {steps[activeIndex].tag}
             </p>
-            <h3 className="mt-1.5 text-xl font-bold text-[var(--cf-ink)]">
+            <h3 className="mt-1 text-lg font-bold text-[var(--cf-ink)]">
               {steps[activeIndex].title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--cf-ink-soft)]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--cf-ink-soft)]">
               {steps[activeIndex].desc}
             </p>
           </div>

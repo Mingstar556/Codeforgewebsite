@@ -36,28 +36,32 @@ export function ProcessSection() {
   return (
     <section
       ref={ref}
-      className="border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-5 py-20 sm:px-8 lg:py-28"
+      className="border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-4 py-12 sm:px-8 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[var(--cf-max-w)]">
         <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} />
 
-        {/* Fintra-inspired massive 1 2 3 4 vertical reveal strip */}
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 2x2 on phones, 4-col on lg */}
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-4">
           {t.process.steps.map((step) => (
             <div
               key={step.num}
-              className="group flex flex-col border-t border-[var(--cf-border)] pt-6 transition-colors hover:border-[var(--cf-lime)]"
+              className="group flex flex-col border-t border-[var(--cf-border)] pt-4 transition-colors sm:pt-6 md:hover:border-[var(--cf-lime)]"
             >
               <div className="overflow-hidden">
                 <span
                   data-step-num
-                  className="block font-[var(--cf-font-display)] text-7xl font-bold leading-none text-[var(--cf-ink)] transition-colors duration-200 group-hover:text-[var(--cf-lime)] lg:text-8xl"
+                  className="block font-[var(--cf-font-display)] text-5xl font-bold leading-none text-[var(--cf-ink)] transition-colors duration-200 sm:text-7xl lg:text-8xl md:group-hover:text-[var(--cf-lime)]"
                 >
                   {step.num}
                 </span>
               </div>
-              <h3 className="mt-5 text-xl font-bold text-[var(--cf-ink)]">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--cf-ink-muted)]">{step.desc}</p>
+              <h3 className="mt-3 text-base font-bold text-[var(--cf-ink)] sm:mt-5 sm:text-xl">
+                {step.title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--cf-ink-muted)] sm:mt-2 sm:text-sm">
+                {step.desc}
+              </p>
             </div>
           ))}
         </div>
