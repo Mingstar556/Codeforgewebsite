@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { DesktopNav } from './DesktopNav';
@@ -6,17 +6,43 @@ import { MobileNav } from './MobileNav';
 import { Footer } from './Footer';
 import { AmbientBackground } from './AmbientBackground';
 
+function getRouteIndex(pathname: string): number {
+  if (pathname === '/') return 0;
+  if (pathname === '/work' || pathname.startsWith('/work/')) return 1;
+  if (pathname === '/insights' || pathname.startsWith('/insights/')) return 2;
+  if (pathname === '/about') return 3;
+  if (pathname === '/contact') return 4;
+  return 0;
+}
+
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const { t } = useLanguage();
+  const prevIndexRef = useRef<number>(getRouteIndex(pathname));
+  const currentIndex = getRouteIndex(pathname);
+  const direction = currentIndex >= prevIndexRef.current ? 'right' : 'left';
 
   useEffect(() => {
+    prevIndexRef.current = currentIndex;
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname]);
+  }, [pathname, currentIndex]);
 
   return (
     <div className="relative flex min-h-svh flex-col bg-[var(--cf-bg)] text-[var(--cf-ink)]">
       <AmbientBackground />
+
+      {/* Directional route transition shimmer beam along the top edge */}
+      <div
+        key={`beam-${pathname}`}
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] ${
+          direction === 'right' ? 'cf-route-beam-right' : 'cf-route-beam-left'
+        }`}
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, var(--cf-cyan) 28%, var(--cf-emerald) 55%, var(--cf-lime) 78%, transparent 100%)',
+        }}
+      />
 
       <a
         href="#main-content"
@@ -28,7 +54,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <DesktopNav />
       <MobileNav />
 
-      <main id="main-content" className="relative z-10 flex-1">
+      <main
+        key={pathname}
+        id="main-content"
+        className={`relative z-10 flex-1 ${
+          direction === 'right' ? 'cf-page-enter-right' : 'cf-page-enter-left'
+        }`}
+      >
         {children}
       </main>
 

@@ -315,6 +315,88 @@
   animation: cf-float-y 6.5s ease-in-out infinite;
 }
 
+/* Directional page transitions (GPU transform + opacity only) */
+@keyframes cf-page-in-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cf-page-in-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cf-route-beam-right {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes cf-route-beam-left {
+  0% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.cf-page-enter-right {
+  animation: cf-page-in-right 420ms var(--cf-ease-spring) both;
+}
+
+.cf-page-enter-left {
+  animation: cf-page-in-left 420ms var(--cf-ease-spring) both;
+}
+
+.cf-route-beam-right {
+  animation: cf-route-beam-right 520ms var(--cf-ease-out) both;
+}
+
+.cf-route-beam-left {
+  animation: cf-route-beam-left 520ms var(--cf-ease-out) both;
+}
+
+/* Liquid capsule transition with subtle spring overshoot */
+.cf-liquid-pill {
+  transition:
+    transform 460ms cubic-bezier(0.22, 1.24, 0.36, 1),
+    width 460ms cubic-bezier(0.22, 1.24, 0.36, 1),
+    opacity 220ms ease;
+  will-change: transform, width;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
