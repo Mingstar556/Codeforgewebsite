@@ -315,6 +315,89 @@
   animation: cf-float-y 8.5s ease-in-out infinite;
 }
 
+/* 3D Portfolio Book page stack edges & flip keyframes */
+.cf-book-pages-edge {
+  background: repeating-linear-gradient(
+    90deg,
+    #1b262c 0px,
+    #1b262c 1px,
+    #2d3c44 1px,
+    #2d3c44 3px
+  );
+}
+
+.cf-book-stack-left {
+  background: linear-gradient(90deg, #0b1115 0%, #1c282f 45%, #11191e 100%);
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.cf-book-stack-right {
+  background: linear-gradient(270deg, #0b1115 0%, #1c282f 45%, #11191e 100%);
+  box-shadow: inset 2px 0 6px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes cf-flip-sheet-next {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes cf-flip-sheet-prev {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes cf-mobile-turn-next {
+  0% {
+    transform: rotateY(0deg) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(-38deg) translate3d(-24%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes cf-mobile-turn-prev {
+  0% {
+    transform: rotateY(0deg) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(38deg) translate3d(24%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.cf-flip-next {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: cf-flip-sheet-next 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cf-flip-prev {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  animation: cf-flip-sheet-prev 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cf-mobile-flip-next {
+  transform-origin: left center;
+  animation: cf-mobile-turn-next 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cf-mobile-flip-prev {
+  transform-origin: right center;
+  animation: cf-mobile-turn-prev 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Directional page transitions (GPU transform + opacity only) */
 @keyframes cf-page-in-right {
   0% {
