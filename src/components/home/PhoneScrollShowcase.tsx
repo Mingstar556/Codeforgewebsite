@@ -99,7 +99,7 @@ export function PhoneScrollShowcase() {
             })}
           </div>
 
-          <div className="sticky top-28 flex justify-center" style={{ willChange: 'transform' }}>
+          <div className="sticky top-[calc(50svh-290px)] flex justify-center" style={{ willChange: 'transform' }}>
             <div className="relative">
               <div
                 className="pointer-events-none absolute -inset-10 rounded-full opacity-55"
