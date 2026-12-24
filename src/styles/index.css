@@ -315,25 +315,25 @@
   animation: cf-float-y 8.5s ease-in-out infinite;
 }
 
-/* 3D Portfolio Book realistic paper texture, page stack layers & flip keyframes */
+/* 3D Portfolio Book dark textured paper, page stack layers & flip keyframes */
 .cf-paper-page {
-  background-color: #f4eee1;
+  background-color: #0e161b;
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.72), transparent 65%),
-    radial-gradient(ellipse at 50% 100%, rgba(196, 181, 154, 0.28), transparent 65%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
-  color: #171d1f;
+    radial-gradient(ellipse at 50% 0%, rgba(38, 207, 140, 0.08), transparent 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.4), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  color: #f0f3f8;
 }
 
 .cf-book-pages-edge {
   background: repeating-linear-gradient(
     90deg,
-    #ebe3d3 0px,
-    #ebe3d3 1px,
-    #d0c5af 1px,
-    #d0c5af 2px,
-    #f7f2e7 2px,
-    #f7f2e7 3px
+    #141e24 0px,
+    #141e24 1px,
+    #25343c 1px,
+    #25343c 2px,
+    #0e161b 2px,
+    #0e161b 3px
   );
 }
 
@@ -341,33 +341,33 @@
   background:
     repeating-linear-gradient(
       90deg,
-      #c9bda5 0px,
-      #f2ebdc 1px,
-      #ddd2bd 2px,
-      #f7f2e7 3px
+      #0b1115 0px,
+      #1f2d35 1px,
+      #121b21 2px,
+      #25353e 3px
     );
-  box-shadow: inset -2px 0 6px rgba(32, 24, 14, 0.28), -4px 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.55), -4px 4px 14px rgba(0, 0, 0, 0.45);
 }
 
 .cf-book-stack-right {
   background:
     repeating-linear-gradient(
       270deg,
-      #c9bda5 0px,
-      #f2ebdc 1px,
-      #ddd2bd 2px,
-      #f7f2e7 3px
+      #0b1115 0px,
+      #1f2d35 1px,
+      #121b21 2px,
+      #25353e 3px
     );
-  box-shadow: inset 2px 0 6px rgba(32, 24, 14, 0.28), 4px 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 2px 0 6px rgba(0, 0, 0, 0.55), 4px 4px 14px rgba(0, 0, 0, 0.45);
 }
 
 .cf-book-stack-bottom {
   background: repeating-linear-gradient(
     180deg,
-    #d8ccb6 0px,
-    #f6f0e4 1px,
-    #c7baa2 2px,
-    #efe7d8 3px
+    #111a1f 0px,
+    #24333b 1px,
+    #0c1317 2px,
+    #1a262d 3px
   );
 }
 
