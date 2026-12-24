@@ -6,7 +6,7 @@ export const SITE = {
     km: 'Fast. Modern. Built to Scale.',
   },
   contact: {
-    email: 'lindara909@gmail.com',
+    email: 'codeforgestar@gmail.com',
     telegramHandle: '@Mingstar01',
     telegramUrl: 'https://t.me/Mingstar01',
     phoneDisplay: '060 206 666',
