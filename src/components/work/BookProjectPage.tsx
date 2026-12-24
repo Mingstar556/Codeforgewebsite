@@ -53,11 +53,11 @@ export function BookProjectPage({
       </div>
 
       {/* Main content */}
-      <div className="relative z-20 my-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto cf-no-scrollbar sm:my-4 sm:gap-4">
+      <div className="relative z-20 my-2.5 flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto cf-no-scrollbar sm:my-4 sm:gap-4">
         <Link
           to={`/work/${project.slug}`}
           onClick={onNavigateAway}
-          className="group relative block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#070b0d]"
+          className="group relative block aspect-[16/10] max-h-[185px] w-full shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#070b0d] sm:max-h-none"
         >
           <img
             src={project.previewImage}
@@ -85,10 +85,12 @@ export function BookProjectPage({
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {project.stack.slice(0, 3).map((tech) => (
+          {project.stack.slice(0, 3).map((tech, idx) => (
             <span
               key={tech}
-              className="rounded-full border border-[var(--cf-border-strong)] bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-[var(--cf-ink-muted)]"
+              className={`rounded-full border border-[var(--cf-border-strong)] bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-[var(--cf-ink-muted)] ${
+                idx === 2 ? 'hidden sm:inline-flex' : 'inline-flex'
+              }`}
             >
               {tech}
             </span>
@@ -97,12 +99,12 @@ export function BookProjectPage({
       </div>
 
       {/* Action bar & page folio */}
-      <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
-        <div className="flex items-center gap-2">
+      <div className="relative z-20 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-2.5 sm:flex-wrap sm:pt-3">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <Link
             to={`/work/${project.slug}`}
             onClick={onNavigateAway}
-            className="group inline-flex min-h-9 items-center gap-1 rounded-full bg-[var(--cf-lime)] px-3.5 py-1.5 text-[11px] font-bold text-[#070b0d] transition-transform duration-200 hover:-translate-y-0.5"
+            className="group inline-flex min-h-9 shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-[var(--cf-lime)] px-3 py-1.5 text-[11px] font-bold text-[#070b0d] transition-transform duration-200 hover:-translate-y-0.5 sm:px-3.5"
           >
             <span>{t.projectsRail.openCase}</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

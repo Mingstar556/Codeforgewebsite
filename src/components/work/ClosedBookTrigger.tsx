@@ -66,7 +66,7 @@ export function ClosedBookTrigger({
             : 'transform 700ms cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        <div className="relative h-[360px] w-[262px] sm:h-[430px] sm:w-[318px]" style={{ transformStyle: 'preserve-3d' }}>
+        <div className="relative h-[330px] w-[240px] sm:h-[430px] sm:w-[318px]" style={{ transformStyle: 'preserve-3d' }}>
           {/* Stacked paper edge block on right side */}
           <div
             className="cf-book-pages-edge absolute bottom-2 right-0 top-2 w-5 rounded-r-sm"

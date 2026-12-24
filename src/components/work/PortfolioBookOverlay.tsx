@@ -45,6 +45,7 @@ export function PortfolioBookOverlay({
   const phaseTimerRef = useRef<number | null>(null);
   const swipeStartXRef = useRef<number | null>(null);
   const swipeActiveRef = useRef(false);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const reducedMotion =
     typeof window !== 'undefined' &&
@@ -217,13 +218,27 @@ export function PortfolioBookOverlay({
     else if (delta >= SWIPE_THRESHOLD) goPrev();
   };
 
+  const activeDesktopIdx = flip ? flip.to : spreadIdx;
+  const activeSpread = BOOK_SPREADS[activeDesktopIdx] ?? BOOK_SPREADS[0];
+  const activeMobilePageIdx = flip ? flip.to : mobileIdx;
+  const activeMobilePage = BOOK_PAGES[activeMobilePageIdx] ?? BOOK_PAGES[0];
+  const activeTabIdx = isDesktop ? activeDesktopIdx : activeMobilePage.spreadIndex;
+
+  // Keep active category ribbon tab scrolled into view on mobile phones
+  useEffect(() => {
+    if (!rendered || isDesktop) return;
+    tabRefs.current[activeTabIdx]?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+  }, [activeTabIdx, rendered, isDesktop]);
+
   if (!rendered) return null;
 
   const isExpanded = phase === 'open';
-  const currentDesktopIdx = flip ? flip.to : spreadIdx;
-  const activeSpread = BOOK_SPREADS[currentDesktopIdx] ?? BOOK_SPREADS[0];
-  const currentMobilePageIdx = flip ? flip.to : mobileIdx;
-  const activeMobilePage = BOOK_PAGES[currentMobilePageIdx] ?? BOOK_PAGES[0];
+  const currentDesktopIdx = activeDesktopIdx;
+  const currentMobilePageIdx = activeMobilePageIdx;
 
   const canPrev = isDesktop ? spreadIdx > 0 : mobileIdx > 0;
   const canNext = isDesktop
@@ -253,7 +268,11 @@ export function PortfolioBookOverlay({
       role="dialog"
       aria-modal="true"
       aria-label="CodeForge Portfolio Book"
-      className="fixed inset-0 z-[80] flex h-svh w-full flex-col items-center justify-center overflow-hidden px-3 py-4 sm:px-6 sm:py-6"
+      className="fixed inset-0 z-[80] flex h-dvh w-full flex-col items-center justify-center overflow-hidden px-3 sm:px-6"
+      style={{
+        paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))',
+        paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))',
+      }}
     >
       {/* Blurred dark backdrop — click outside to close */}
       <button
@@ -269,7 +288,7 @@ export function PortfolioBookOverlay({
 
       {/* Top Controls Bar */}
       <div
-        className="relative z-30 mb-3 flex w-full max-w-[1140px] items-center justify-between gap-3 transition-all"
+        className="relative z-30 mb-2 flex w-full max-w-[1140px] shrink-0 items-center justify-between gap-2 transition-all sm:mb-3 sm:gap-3"
         style={{
           opacity: isExpanded ? 1 : 0,
           transform: isExpanded ? 'translateY(0)' : 'translateY(-14px)',
@@ -306,7 +325,7 @@ export function PortfolioBookOverlay({
 
       {/* Category Ribbon Tabs */}
       <div
-        className="cf-no-scrollbar relative z-30 mb-3 flex w-full max-w-[1140px] items-center justify-start gap-2 overflow-x-auto pb-1 transition-all sm:justify-center"
+        className="cf-no-scrollbar relative z-30 mb-2.5 flex w-full max-w-[1140px] shrink-0 items-center justify-start gap-1.5 overflow-x-auto pb-0.5 transition-all sm:mb-3 sm:justify-center sm:gap-2 sm:pb-1"
         style={{
           opacity: isExpanded ? 1 : 0,
           transform: isExpanded ? 'translateY(0)' : 'translateY(-10px)',
@@ -321,6 +340,9 @@ export function PortfolioBookOverlay({
           return (
             <button
               key={spread.id}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
               type="button"
               aria-pressed={active}
               onClick={() => {
@@ -331,7 +353,7 @@ export function PortfolioBookOverlay({
                   if (firstPage !== -1) flipToMobile(firstPage);
                 }
               }}
-              className={`min-h-9 shrink-0 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
+              className={`min-h-8 shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-[11px] font-semibold tracking-wide transition-all duration-200 cursor-pointer sm:min-h-9 sm:px-3.5 sm:py-1.5 ${
                 active
                   ? 'border-[var(--cf-lime)] bg-[var(--cf-lime)] text-[#070b0d]'
                   : 'border-white/15 bg-[#0c1317]/80 text-[var(--cf-ink-soft)] hover:border-[var(--cf-lime)] hover:text-[var(--cf-ink)]'
@@ -356,7 +378,7 @@ export function PortfolioBookOverlay({
         className="relative z-20 flex w-full max-w-[1140px] flex-1 items-center justify-center min-h-0"
       >
         <div
-          className="relative w-full transition-transform"
+          className="relative flex h-full w-full items-center justify-center transition-transform"
           style={{
             transformStyle: 'preserve-3d',
             willChange: 'transform, opacity',
@@ -364,7 +386,7 @@ export function PortfolioBookOverlay({
               ? `scale(1) translate3d(${dragOffset}px, 0, 0)`
               : 'scale(0.58) translate3d(0, 40px, 0)',
             opacity: isExpanded ? 1 : 0,
-            transitionDuration: `${isExpanded ? OPEN_MS : CLOSE_MS}ms`,
+            transitionDuration: swipeActiveRef.current ? '0ms' : `${isExpanded ? OPEN_MS : CLOSE_MS}ms`,
             transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
@@ -522,9 +544,14 @@ export function PortfolioBookOverlay({
             </div>
           ) : (
             /* ====== MOBILE SINGLE-PAGE SWIPEABLE BOOK ====== */
-            <div className="relative mx-auto h-[min(600px,calc(100svh-210px))] w-full max-w-[400px] overflow-hidden rounded-2xl border border-[rgba(161,225,73,0.3)] bg-[#070b0d] p-2 shadow-[0_32px_80px_-18px_rgba(0,0,0,0.95)]">
+            <div className="relative mx-auto h-full max-h-[600px] w-full max-w-[420px] overflow-hidden rounded-r-2xl rounded-l-lg border border-[rgba(161,225,73,0.3)] bg-[#070b0d] p-1.5 pl-3 shadow-[0_32px_80px_-18px_rgba(0,0,0,0.95)] sm:p-2 sm:pl-3.5">
+              {/* Subtle left book spine binding */}
+              <div
+                className="pointer-events-none absolute inset-y-0 left-0 z-20 w-2.5 border-r border-white/10 bg-[linear-gradient(90deg,#05080a_0%,#1c2930_65%,#0a1115_100%)]"
+                aria-hidden="true"
+              />
               {/* Underlying destination page */}
-              <div className="relative h-full w-full overflow-hidden rounded-xl">
+              <div className="relative h-full w-full overflow-hidden rounded-r-xl rounded-l-md">
                 <BookProjectPage
                   project={
                     flip
@@ -587,7 +614,7 @@ export function PortfolioBookOverlay({
 
       {/* Bottom Flip Controls Bar */}
       <div
-        className="relative z-30 mt-3 flex w-full max-w-[1140px] items-center justify-between gap-3 transition-all"
+        className="relative z-30 mt-2.5 flex w-full max-w-[1140px] shrink-0 items-center justify-between gap-2 transition-all sm:mt-3 sm:gap-3"
         style={{
           opacity: isExpanded ? 1 : 0,
           transform: isExpanded ? 'translateY(0)' : 'translateY(14px)',
@@ -599,13 +626,30 @@ export function PortfolioBookOverlay({
           type="button"
           onClick={goPrev}
           disabled={!canPrev || Boolean(flip)}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/15 bg-[#0c1317]/90 px-4 py-2 text-xs font-semibold text-[var(--cf-ink)] transition-all hover:border-[var(--cf-lime)] hover:text-[var(--cf-lime)] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-[#0c1317]/90 px-3.5 py-2 text-xs font-semibold text-[var(--cf-ink)] transition-all hover:border-[var(--cf-lime)] hover:text-[var(--cf-lime)] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer sm:gap-1.5 sm:px-4"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           <span>{t.book.prev}</span>
         </button>
 
-        <span className="text-center text-[11px] font-medium tracking-wider text-[var(--cf-ink-muted)]">
+        {/* Mobile dot progress indicator; desktop text hint */}
+        <div className="flex items-center justify-center gap-1.5 sm:hidden" aria-hidden="true">
+          {BOOK_PAGES.map((p, idx) => (
+            <button
+              key={p.project.slug}
+              type="button"
+              tabIndex={-1}
+              onClick={() => flipToMobile(idx)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                idx === currentMobilePageIdx
+                  ? 'w-5 bg-[var(--cf-lime)]'
+                  : 'w-1.5 bg-white/25'
+              }`}
+            />
+          ))}
+        </div>
+
+        <span className="hidden text-center text-[11px] font-medium tracking-wider text-[var(--cf-ink-muted)] sm:inline">
           {t.book.swipeHint}
         </span>
 
@@ -613,7 +657,7 @@ export function PortfolioBookOverlay({
           type="button"
           onClick={goNext}
           disabled={!canNext || Boolean(flip)}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/15 bg-[#0c1317]/90 px-4 py-2 text-xs font-semibold text-[var(--cf-ink)] transition-all hover:border-[var(--cf-lime)] hover:text-[var(--cf-lime)] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-[#0c1317]/90 px-3.5 py-2 text-xs font-semibold text-[var(--cf-ink)] transition-all hover:border-[var(--cf-lime)] hover:text-[var(--cf-lime)] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer sm:gap-1.5 sm:px-4"
         >
           <span>{t.book.next}</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
