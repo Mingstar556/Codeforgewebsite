@@ -5,7 +5,8 @@ import { BOOK_PAGES, BOOK_SPREADS } from './bookCategories';
 import { BookProjectPage } from './BookProjectPage';
 import { useLanguage } from '../../i18n/LanguageContext';
 
-type Phase = 'opening' | 'open' | 'closing';
+// Strict open-first-then-zoom sequence: closed -> opening-cover -> zooming -> open -> closing-zoom -> closing-cover
+type Phase = 'opening-cover' | 'zooming' | 'open' | 'closing-zoom' | 'closing-cover';
 
 interface FlipState {
   dir: 'next' | 'prev';
@@ -19,11 +20,13 @@ interface PortfolioBookOverlayProps {
   initialSpread?: number;
 }
 
-const OPEN_MS = 920;
-const CLOSE_MS = 780;
+const COVER_OPEN_MS = 780;
+const ZOOM_MS = 560;
+const CLOSE_ZOOM_MS = 460;
+const CLOSE_COVER_MS = 620;
 const DESKTOP_FLIP_MS = 680;
 const MOBILE_FLIP_MS = 460;
-const SWIPE_THRESHOLD = 46;
+const SWIPE_COMMIT_PX = 52;
 
 export function PortfolioBookOverlay({
   isOpen,
@@ -32,24 +35,35 @@ export function PortfolioBookOverlay({
 }: PortfolioBookOverlayProps) {
   const { t, bi } = useLanguage();
   const [rendered, setRendered] = useState(false);
-  const [phase, setPhase] = useState<Phase>('opening');
+  const [phase, setPhase] = useState<Phase>('opening-cover');
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   );
   const [spreadIdx, setSpreadIdx] = useState(initialSpread);
   const [mobileIdx, setMobileIdx] = useState(0);
   const [flip, setFlip] = useState<FlipState | null>(null);
-  const [dragOffset, setDragOffset] = useState(0);
+
+  // Live finger-following page turn state (-1..1 normalized progress)
+  const [drag, setDrag] = useState<{ dx: number; width: number; active: boolean }>({
+    dx: 0,
+    width: 360,
+    active: false,
+  });
 
   const flipTimerRef = useRef<number | null>(null);
-  const phaseTimerRef = useRef<number | null>(null);
+  const seqTimersRef = useRef<number[]>([]);
   const swipeStartXRef = useRef<number | null>(null);
-  const swipeActiveRef = useRef(false);
+  const swipeWidthRef = useRef<number>(360);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const reducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const clearSeqTimers = useCallback(() => {
+    seqTimersRef.current.forEach((id) => window.clearTimeout(id));
+    seqTimersRef.current = [];
+  }, []);
 
   // Responsive breakpoint listener
   useEffect(() => {
@@ -60,8 +74,10 @@ export function PortfolioBookOverlay({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Open / close lifecycle with smooth cover hinge & zoom
+  // Sequence: 1) Book pops up & cover opens FIRST -> 2) THEN zooms in to reading scale
   useEffect(() => {
+    clearSeqTimers();
+
     if (isOpen) {
       setSpreadIdx(initialSpread);
       setMobileIdx(
@@ -71,32 +87,37 @@ export function PortfolioBookOverlay({
         )
       );
       setFlip(null);
+      setDrag({ dx: 0, width: 360, active: false });
       setRendered(true);
-      setPhase('opening');
 
-      const raf = requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setPhase('open');
-        });
-      });
+      if (reducedMotion) {
+        setPhase('open');
+        return;
+      }
 
-      return () => cancelAnimationFrame(raf);
+      setPhase('opening-cover');
+      const t1 = window.setTimeout(() => setPhase('zooming'), 50);
+      const t2 = window.setTimeout(() => setPhase('open'), COVER_OPEN_MS + 60);
+      seqTimersRef.current = [t1, t2];
+      return clearSeqTimers;
     }
 
     if (rendered) {
-      setPhase('closing');
-      phaseTimerRef.current = window.setTimeout(
-        () => {
-          setRendered(false);
-          setFlip(null);
-        },
-        reducedMotion ? 80 : CLOSE_MS
-      );
-      return () => {
-        if (phaseTimerRef.current) window.clearTimeout(phaseTimerRef.current);
-      };
+      if (reducedMotion) {
+        setRendered(false);
+        setFlip(null);
+        return;
+      }
+      setPhase('closing-zoom');
+      const t1 = window.setTimeout(() => setPhase('closing-cover'), CLOSE_ZOOM_MS);
+      const t2 = window.setTimeout(() => {
+        setRendered(false);
+        setFlip(null);
+      }, CLOSE_ZOOM_MS + CLOSE_COVER_MS);
+      seqTimersRef.current = [t1, t2];
+      return clearSeqTimers;
     }
-  }, [isOpen, initialSpread, rendered, reducedMotion]);
+  }, [isOpen, initialSpread, rendered, reducedMotion, clearSeqTimers]);
 
   // Body scroll lock while overlay is mounted
   useEffect(() => {
@@ -115,26 +136,36 @@ export function PortfolioBookOverlay({
   useEffect(() => {
     return () => {
       if (flipTimerRef.current) window.clearTimeout(flipTimerRef.current);
-      if (phaseTimerRef.current) window.clearTimeout(phaseTimerRef.current);
+      clearSeqTimers();
     };
-  }, []);
+  }, [clearSeqTimers]);
 
+  // Exit sequence: zoom OUT first -> THEN close cover -> unlock scroll
   const requestClose = useCallback(() => {
-    if (phase === 'closing') return;
+    if (phase === 'closing-zoom' || phase === 'closing-cover') return;
     if (flipTimerRef.current) {
       window.clearTimeout(flipTimerRef.current);
       flipTimerRef.current = null;
     }
-    setPhase('closing');
-    phaseTimerRef.current = window.setTimeout(
-      () => {
-        setRendered(false);
-        setFlip(null);
-        onClose();
-      },
-      reducedMotion ? 80 : CLOSE_MS
-    );
-  }, [phase, onClose, reducedMotion]);
+    clearSeqTimers();
+    setDrag({ dx: 0, width: 360, active: false });
+
+    if (reducedMotion) {
+      setRendered(false);
+      setFlip(null);
+      onClose();
+      return;
+    }
+
+    setPhase('closing-zoom');
+    const t1 = window.setTimeout(() => setPhase('closing-cover'), CLOSE_ZOOM_MS);
+    const t2 = window.setTimeout(() => {
+      setRendered(false);
+      setFlip(null);
+      onClose();
+    }, CLOSE_ZOOM_MS + CLOSE_COVER_MS);
+    seqTimersRef.current = [t1, t2];
+  }, [phase, onClose, reducedMotion, clearSeqTimers]);
 
   const flipToDesktop = useCallback(
     (target: number) => {
@@ -180,7 +211,7 @@ export function PortfolioBookOverlay({
     else flipToMobile(mobileIdx - 1);
   }, [isDesktop, flipToDesktop, spreadIdx, flipToMobile, mobileIdx]);
 
-  // Keyboard support
+  // Keyboard shortcuts
   useEffect(() => {
     if (!rendered) return;
     const onKey = (e: KeyboardEvent) => {
@@ -192,30 +223,42 @@ export function PortfolioBookOverlay({
     return () => window.removeEventListener('keydown', onKey);
   }, [rendered, requestClose, goNext, goPrev]);
 
-  // Pointer swipe gestures (works for both touch phones and mouse drag)
+  const canPrev = isDesktop ? spreadIdx > 0 : mobileIdx > 0;
+  const canNext = isDesktop
+    ? spreadIdx < BOOK_SPREADS.length - 1
+    : mobileIdx < BOOK_PAGES.length - 1;
+
+  // Live finger-following swipe (the page curls/pivots in 3D around the spine following the finger!)
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (flip || phase !== 'open') return;
     if ((e.target as HTMLElement).closest('a, button')) return;
     swipeStartXRef.current = e.clientX;
-    swipeActiveRef.current = true;
-    setDragOffset(0);
+    swipeWidthRef.current = Math.max(240, e.currentTarget.clientWidth * (isDesktop ? 0.5 : 1));
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    setDrag({ dx: 0, width: swipeWidthRef.current, active: true });
   };
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!swipeActiveRef.current || swipeStartXRef.current === null) return;
-    const delta = e.clientX - swipeStartXRef.current;
-    // Clamp subtle elastic drag feel
-    setDragOffset(Math.max(-90, Math.min(90, delta * 0.45)));
+    if (!drag.active || swipeStartXRef.current === null) return;
+    let dx = e.clientX - swipeStartXRef.current;
+    // Resist drag at first/last page edges
+    if ((dx < 0 && !canNext) || (dx > 0 && !canPrev)) dx *= 0.22;
+    const maxDx = swipeWidthRef.current * 0.95;
+    setDrag({
+      dx: Math.max(-maxDx, Math.min(maxDx, dx)),
+      width: swipeWidthRef.current,
+      active: true,
+    });
   };
 
-  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    if (!swipeActiveRef.current || swipeStartXRef.current === null) return;
-    const delta = e.clientX - swipeStartXRef.current;
-    swipeActiveRef.current = false;
+  const handlePointerUp = () => {
+    if (!drag.active) return;
+    const finalDx = drag.dx;
     swipeStartXRef.current = null;
-    setDragOffset(0);
+    setDrag({ dx: 0, width: swipeWidthRef.current, active: false });
 
-    if (delta <= -SWIPE_THRESHOLD) goNext();
-    else if (delta >= SWIPE_THRESHOLD) goPrev();
+    if (finalDx <= -SWIPE_COMMIT_PX && canNext) goNext();
+    else if (finalDx >= SWIPE_COMMIT_PX && canPrev) goPrev();
   };
 
   const activeDesktopIdx = flip ? flip.to : spreadIdx;
@@ -224,7 +267,7 @@ export function PortfolioBookOverlay({
   const activeMobilePage = BOOK_PAGES[activeMobilePageIdx] ?? BOOK_PAGES[0];
   const activeTabIdx = isDesktop ? activeDesktopIdx : activeMobilePage.spreadIndex;
 
-  // Keep active category ribbon tab scrolled into view on mobile phones
+  // Keep active category ribbon tab scrolled into view on mobile
   useEffect(() => {
     if (!rendered || isDesktop) return;
     tabRefs.current[activeTabIdx]?.scrollIntoView({
@@ -236,29 +279,36 @@ export function PortfolioBookOverlay({
 
   if (!rendered) return null;
 
-  const isExpanded = phase === 'open';
-  const currentDesktopIdx = activeDesktopIdx;
-  const currentMobilePageIdx = activeMobilePageIdx;
+  // Phase visual flags: COVER OPENS FIRST (`zooming` & `open`), ZOOM IN happens ONLY when `open`!
+  const coverIsOpen = phase === 'zooming' || phase === 'open' || phase === 'closing-zoom';
+  const bookIsZoomed = phase === 'open';
+  const backdropVisible = phase !== 'opening-cover' && phase !== 'closing-cover';
+  const controlsVisible = phase === 'open';
 
-  const canPrev = isDesktop ? spreadIdx > 0 : mobileIdx > 0;
-  const canNext = isDesktop
-    ? spreadIdx < BOOK_SPREADS.length - 1
-    : mobileIdx < BOOK_PAGES.length - 1;
+  // Drag progress for interactive 3D page peel following user's finger
+  const dragRatio = drag.active ? drag.dx / drag.width : 0; // -1..1
+  const peelingNext = drag.active && drag.dx < -3 && canNext;
+  const peelingPrev = drag.active && drag.dx > 3 && canPrev;
+  const mobilePeelAngle = Math.max(-72, Math.min(72, dragRatio * 68));
+  const desktopNextAngle = Math.max(-135, Math.min(0, dragRatio * 145));
+  const desktopPrevAngle = Math.max(0, Math.min(135, dragRatio * 145));
 
-  // Base static pages rendered behind any active 3D flip leaf
+  // Underlying static pages for desktop
   const baseLeftSpread =
     flip && flip.dir === 'prev' ? BOOK_SPREADS[flip.to] : BOOK_SPREADS[spreadIdx];
   const baseRightSpread =
     flip && flip.dir === 'next' ? BOOK_SPREADS[flip.to] : BOOK_SPREADS[spreadIdx];
 
-  const baseLeftPageNum = BOOK_SPREADS.slice(
-    0,
-    BOOK_SPREADS.indexOf(baseLeftSpread)
-  ).reduce((n, s) => n + s.projects.length, 0) + 1;
-  const baseRightPageNum = BOOK_SPREADS.slice(
-    0,
-    BOOK_SPREADS.indexOf(baseRightSpread)
-  ).reduce((n, s) => n + s.projects.length, 0) + 2;
+  const baseLeftPageNum =
+    BOOK_SPREADS.slice(0, BOOK_SPREADS.indexOf(baseLeftSpread)).reduce(
+      (n, s) => n + s.projects.length,
+      0
+    ) + 1;
+  const baseRightPageNum =
+    BOOK_SPREADS.slice(0, BOOK_SPREADS.indexOf(baseRightSpread)).reduce(
+      (n, s) => n + s.projects.length,
+      0
+    ) + 2;
 
   const fromSpread = flip ? BOOK_SPREADS[flip.from] : null;
   const toSpread = flip ? BOOK_SPREADS[flip.to] : null;
@@ -279,10 +329,10 @@ export function PortfolioBookOverlay({
         type="button"
         aria-label={t.book.exitBook}
         onClick={requestClose}
-        className="absolute inset-0 cursor-default bg-[#05080a]/74 backdrop-blur-md transition-opacity"
+        className="absolute inset-0 cursor-default bg-[#05080a]/76 backdrop-blur-md transition-opacity"
         style={{
-          opacity: isExpanded ? 1 : 0,
-          transitionDuration: `${isExpanded ? OPEN_MS : CLOSE_MS}ms`,
+          opacity: backdropVisible ? 1 : 0,
+          transitionDuration: '580ms',
         }}
       />
 
@@ -290,10 +340,9 @@ export function PortfolioBookOverlay({
       <div
         className="relative z-30 mb-2 flex w-full max-w-[1140px] shrink-0 items-center justify-between gap-2 transition-all sm:mb-3 sm:gap-3"
         style={{
-          opacity: isExpanded ? 1 : 0,
-          transform: isExpanded ? 'translateY(0)' : 'translateY(-14px)',
-          transitionDuration: '480ms',
-          transitionDelay: isExpanded ? '260ms' : '0ms',
+          opacity: controlsVisible ? 1 : 0,
+          transform: controlsVisible ? 'translateY(0)' : 'translateY(-14px)',
+          transitionDuration: '420ms',
         }}
       >
         <div className="flex min-w-0 items-center gap-2">
@@ -306,10 +355,10 @@ export function PortfolioBookOverlay({
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="inline-flex shrink-0 whitespace-nowrap rounded-full border border-white/10 bg-black/50 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[var(--cf-ink-soft)] sm:px-3 sm:tracking-widest">
+          <span className="inline-flex shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[var(--cf-ink-soft)] sm:px-3 sm:tracking-widest">
             {isDesktop
-              ? `${String(currentDesktopIdx + 1).padStart(2, '0')} / ${String(BOOK_SPREADS.length).padStart(2, '0')}`
-              : `${String(currentMobilePageIdx + 1).padStart(2, '0')} / ${String(BOOK_PAGES.length).padStart(2, '0')}`}
+              ? `${String(activeDesktopIdx + 1).padStart(2, '0')} / ${String(BOOK_SPREADS.length).padStart(2, '0')}`
+              : `${String(activeMobilePageIdx + 1).padStart(2, '0')} / ${String(BOOK_PAGES.length).padStart(2, '0')}`}
           </span>
 
           <button
@@ -327,15 +376,14 @@ export function PortfolioBookOverlay({
       <div
         className="cf-no-scrollbar relative z-30 mb-2.5 flex w-full max-w-[1140px] shrink-0 items-center justify-start gap-1.5 overflow-x-auto pb-0.5 transition-all sm:mb-3 sm:justify-center sm:gap-2 sm:pb-1"
         style={{
-          opacity: isExpanded ? 1 : 0,
-          transform: isExpanded ? 'translateY(0)' : 'translateY(-10px)',
-          transitionDuration: '520ms',
-          transitionDelay: isExpanded ? '320ms' : '0ms',
+          opacity: controlsVisible ? 1 : 0,
+          transform: controlsVisible ? 'translateY(0)' : 'translateY(-10px)',
+          transitionDuration: '460ms',
         }}
       >
         {BOOK_SPREADS.map((spread, idx) => {
           const active = isDesktop
-            ? currentDesktopIdx === idx
+            ? activeDesktopIdx === idx
             : activeMobilePage.spreadIndex === idx;
           return (
             <button
@@ -365,59 +413,91 @@ export function PortfolioBookOverlay({
         })}
       </div>
 
-      {/* 3D Book Stage */}
+      {/* 3D Book Stage — Open First, THEN Zoom In */}
       <div
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         style={{
-          perspective: '1800px',
-          touchAction: 'pan-y',
+          perspective: '1900px',
+          touchAction: 'none',
         }}
-        className="relative z-20 flex w-full max-w-[1140px] flex-1 items-center justify-center min-h-0"
+        className="relative z-20 flex min-h-0 w-full max-w-[1140px] flex-1 cursor-grab items-center justify-center active:cursor-grabbing"
       >
         <div
-          className="relative flex h-full w-full items-center justify-center transition-transform"
+          className="relative flex h-full w-full items-center justify-center transition-all"
           style={{
             transformStyle: 'preserve-3d',
             willChange: 'transform, opacity',
-            transform: isExpanded
-              ? `scale(1) translate3d(${dragOffset}px, 0, 0)`
-              : 'scale(0.58) translate3d(0, 40px, 0)',
-            opacity: isExpanded ? 1 : 0,
-            transitionDuration: swipeActiveRef.current ? '0ms' : `${isExpanded ? OPEN_MS : CLOSE_MS}ms`,
+            // Open first at calm resting scale (0.8), THEN zoom cleanly to 1.0!
+            transform: bookIsZoomed
+              ? 'scale(1) translate3d(0, 0, 0)'
+              : coverIsOpen
+                ? 'scale(0.8) translate3d(0, 10px, 0)'
+                : 'scale(0.74) translate3d(0, 26px, 0)',
+            opacity: backdropVisible ? 1 : 0,
+            transitionDuration: `${bookIsZoomed ? ZOOM_MS : CLOSE_ZOOM_MS}ms`,
             transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
-          {/* ====== DESKTOP 2-PAGE OPEN SPREAD ====== */}
+          {/* ====== DESKTOP REALISTIC 2-PAGE HARDCOVER SPREAD ====== */}
           {isDesktop ? (
-            <div className="relative mx-auto flex h-[min(640px,calc(100svh-185px))] w-full overflow-visible rounded-2xl border border-[rgba(161,225,73,0.28)] bg-[#070b0d] p-2.5 shadow-[0_38px_100px_-20px_rgba(0,0,0,0.95)]">
-              {/* Outer stacked page edges */}
+            <div
+              className="relative mx-auto flex h-[min(640px,calc(100dvh-185px))] w-full overflow-visible rounded-2xl border-2 border-[#23322c] bg-[#0b1214] p-2.5 shadow-[0_42px_95px_-16px_rgba(0,0,0,0.92)]"
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              {/* Bookmark cloth ribbon peeking out bottom of spine */}
               <div
-                className="cf-book-stack-left pointer-events-none absolute -left-2.5 bottom-3 top-3 w-2.5 rounded-l-md"
-                aria-hidden="true"
-              />
-              <div
-                className="cf-book-stack-right pointer-events-none absolute -right-2.5 bottom-3 top-3 w-2.5 rounded-r-md"
+                className="cf-ribbon-mark pointer-events-none absolute -bottom-7 left-1/2 z-40 h-9 w-5 -translate-x-1/2"
                 aria-hidden="true"
               />
 
-              {/* Left Half Page */}
-              <div className="relative h-full w-1/2 overflow-hidden rounded-l-xl border-r border-black/60">
-                {baseLeftSpread.projects[0] && (
+              {/* Layered cream paper stacks (left, right & bottom) */}
+              <div
+                className="cf-book-stack-left pointer-events-none absolute -left-3 bottom-3 top-3 w-3 rounded-l-md"
+                aria-hidden="true"
+              />
+              <div
+                className="cf-book-stack-right pointer-events-none absolute -right-3 bottom-3 top-3 w-3 rounded-r-md"
+                aria-hidden="true"
+              />
+              <div
+                className="cf-book-stack-bottom pointer-events-none absolute -bottom-2 left-3 right-3 h-2 rounded-b-sm opacity-90"
+                aria-hidden="true"
+              />
+
+              {/* Left Static Page */}
+              <div className="relative h-full w-1/2 overflow-hidden rounded-l-lg">
+                {peelingPrev && BOOK_SPREADS[spreadIdx - 1]?.projects[0] ? (
                   <BookProjectPage
-                    project={baseLeftSpread.projects[0]}
-                    pageNumber={baseLeftPageNum}
+                    project={BOOK_SPREADS[spreadIdx - 1].projects[0]}
+                    pageNumber={(spreadIdx - 1) * 2 + 1}
                     side="left"
                     onNavigateAway={onClose}
                   />
+                ) : (
+                  baseLeftSpread.projects[0] && (
+                    <BookProjectPage
+                      project={baseLeftSpread.projects[0]}
+                      pageNumber={baseLeftPageNum}
+                      side="left"
+                      onNavigateAway={onClose}
+                    />
+                  )
                 )}
               </div>
 
-              {/* Right Half Page */}
-              <div className="relative h-full w-1/2 overflow-hidden rounded-r-xl border-l border-black/60">
-                {baseRightSpread.projects[1] ? (
+              {/* Right Static Page */}
+              <div className="relative h-full w-1/2 overflow-hidden rounded-r-lg">
+                {peelingNext && BOOK_SPREADS[spreadIdx + 1]?.projects[1] ? (
+                  <BookProjectPage
+                    project={BOOK_SPREADS[spreadIdx + 1].projects[1]}
+                    pageNumber={(spreadIdx + 1) * 2 + 2}
+                    side="right"
+                    onNavigateAway={onClose}
+                  />
+                ) : baseRightSpread.projects[1] ? (
                   <BookProjectPage
                     project={baseRightSpread.projects[1]}
                     pageNumber={baseRightPageNum}
@@ -425,55 +505,107 @@ export function PortfolioBookOverlay({
                     onNavigateAway={onClose}
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center bg-[#0c1317] text-xs uppercase tracking-[0.2em] text-[var(--cf-ink-muted)]">
+                  <div className="cf-paper-page flex h-full items-center justify-center text-xs uppercase tracking-[0.2em] text-[#6f6657]">
                     codeforge.site
                   </div>
                 )}
               </div>
 
-              {/* Physical Center Spine Highlight */}
+              {/* Physical Center Spine Valley */}
               <div
-                className="pointer-events-none absolute inset-y-2 left-1/2 z-30 w-4 -translate-x-1/2"
+                className="pointer-events-none absolute inset-y-2 left-1/2 z-30 w-6 -translate-x-1/2"
                 style={{
                   background:
-                    'linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 45%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%)',
+                    'linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(36,26,14,0.38) 46%, rgba(16,12,6,0.58) 50%, rgba(36,26,14,0.38) 54%, rgba(0,0,0,0) 100%)',
                 }}
                 aria-hidden="true"
               />
 
-              {/* 3D Flipping Leaf Overlay (Desktop) */}
+              {/* Interactive Live Finger-Peel Leaf (Next: right page curls left) */}
+              {peelingNext && !flip && (
+                <div
+                  className="pointer-events-none absolute bottom-2.5 right-2.5 top-2.5 z-40 w-[calc(50%-0.625rem)]"
+                  style={{
+                    transformOrigin: 'left center',
+                    transformStyle: 'preserve-3d',
+                    transform: `rotateY(${desktopNextAngle.toFixed(2)}deg)`,
+                  }}
+                >
+                  <div className="absolute inset-0 overflow-hidden rounded-r-lg shadow-2xl" style={{ backfaceVisibility: 'hidden' }}>
+                    {BOOK_SPREADS[spreadIdx].projects[1] && (
+                      <BookProjectPage
+                        project={BOOK_SPREADS[spreadIdx].projects[1]}
+                        pageNumber={spreadIdx * 2 + 2}
+                        side="right"
+                      />
+                    )}
+                  </div>
+                  <div
+                    className="absolute inset-0 overflow-hidden rounded-l-lg shadow-2xl"
+                    style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+                  >
+                    {BOOK_SPREADS[spreadIdx + 1]?.projects[0] && (
+                      <BookProjectPage
+                        project={BOOK_SPREADS[spreadIdx + 1].projects[0]}
+                        pageNumber={(spreadIdx + 1) * 2 + 1}
+                        side="left"
+                      />
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Interactive Live Finger-Peel Leaf (Prev: left page curls right) */}
+              {peelingPrev && !flip && (
+                <div
+                  className="pointer-events-none absolute bottom-2.5 left-2.5 top-2.5 z-40 w-[calc(50%-0.625rem)]"
+                  style={{
+                    transformOrigin: 'right center',
+                    transformStyle: 'preserve-3d',
+                    transform: `rotateY(${desktopPrevAngle.toFixed(2)}deg)`,
+                  }}
+                >
+                  <div className="absolute inset-0 overflow-hidden rounded-l-lg shadow-2xl" style={{ backfaceVisibility: 'hidden' }}>
+                    {BOOK_SPREADS[spreadIdx].projects[0] && (
+                      <BookProjectPage
+                        project={BOOK_SPREADS[spreadIdx].projects[0]}
+                        pageNumber={spreadIdx * 2 + 1}
+                        side="left"
+                      />
+                    )}
+                  </div>
+                  <div
+                    className="absolute inset-0 overflow-hidden rounded-r-lg shadow-2xl"
+                    style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+                  >
+                    {BOOK_SPREADS[spreadIdx - 1]?.projects[1] && (
+                      <BookProjectPage
+                        project={BOOK_SPREADS[spreadIdx - 1].projects[1]}
+                        pageNumber={(spreadIdx - 1) * 2 + 2}
+                        side="right"
+                      />
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Automated 3D Flipping Leaf (buttons / tabs / release commit) */}
               {flip && fromSpread && toSpread && flip.dir === 'next' && (
                 <div
                   className="cf-flip-next pointer-events-none absolute bottom-2.5 right-2.5 top-2.5 z-40 w-[calc(50%-0.625rem)]"
                   style={{ transformStyle: 'preserve-3d' }}
                 >
-                  {/* Front face: outgoing right page */}
-                  <div
-                    className="absolute inset-0 overflow-hidden rounded-r-xl"
-                    style={{ backfaceVisibility: 'hidden' }}
-                  >
+                  <div className="absolute inset-0 overflow-hidden rounded-r-lg shadow-2xl" style={{ backfaceVisibility: 'hidden' }}>
                     {fromSpread.projects[1] && (
-                      <BookProjectPage
-                        project={fromSpread.projects[1]}
-                        pageNumber={flip.from * 2 + 2}
-                        side="right"
-                      />
+                      <BookProjectPage project={fromSpread.projects[1]} pageNumber={flip.from * 2 + 2} side="right" />
                     )}
                   </div>
-                  {/* Back face: incoming left page */}
                   <div
-                    className="absolute inset-0 overflow-hidden rounded-l-xl"
-                    style={{
-                      backfaceVisibility: 'hidden',
-                      transform: 'rotateY(180deg)',
-                    }}
+                    className="absolute inset-0 overflow-hidden rounded-l-lg shadow-2xl"
+                    style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                   >
                     {toSpread.projects[0] && (
-                      <BookProjectPage
-                        project={toSpread.projects[0]}
-                        pageNumber={flip.to * 2 + 1}
-                        side="left"
-                      />
+                      <BookProjectPage project={toSpread.projects[0]} pageNumber={flip.to * 2 + 1} side="left" />
                     )}
                   </div>
                 </div>
@@ -484,50 +616,34 @@ export function PortfolioBookOverlay({
                   className="cf-flip-prev pointer-events-none absolute bottom-2.5 left-2.5 top-2.5 z-40 w-[calc(50%-0.625rem)]"
                   style={{ transformStyle: 'preserve-3d' }}
                 >
-                  {/* Front face: outgoing left page */}
-                  <div
-                    className="absolute inset-0 overflow-hidden rounded-l-xl"
-                    style={{ backfaceVisibility: 'hidden' }}
-                  >
+                  <div className="absolute inset-0 overflow-hidden rounded-l-lg shadow-2xl" style={{ backfaceVisibility: 'hidden' }}>
                     {fromSpread.projects[0] && (
-                      <BookProjectPage
-                        project={fromSpread.projects[0]}
-                        pageNumber={flip.from * 2 + 1}
-                        side="left"
-                      />
+                      <BookProjectPage project={fromSpread.projects[0]} pageNumber={flip.from * 2 + 1} side="left" />
                     )}
                   </div>
-                  {/* Back face: incoming right page */}
                   <div
-                    className="absolute inset-0 overflow-hidden rounded-r-xl"
-                    style={{
-                      backfaceVisibility: 'hidden',
-                      transform: 'rotateY(180deg)',
-                    }}
+                    className="absolute inset-0 overflow-hidden rounded-r-lg shadow-2xl"
+                    style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                   >
                     {toSpread.projects[1] && (
-                      <BookProjectPage
-                        project={toSpread.projects[1]}
-                        pageNumber={flip.to * 2 + 2}
-                        side="right"
-                      />
+                      <BookProjectPage project={toSpread.projects[1]} pageNumber={flip.to * 2 + 2} side="right" />
                     )}
                   </div>
                 </div>
               )}
 
-              {/* Hinged Hardcover Opening / Closing Flap */}
+              {/* Hinged Hardcover Cover (opens FIRST before zooming in!) */}
               <div
-                className="pointer-events-none absolute bottom-0 right-0 top-0 z-50 w-1/2 origin-left rounded-r-2xl border border-[rgba(161,225,73,0.4)] bg-[linear-gradient(155deg,#182329_0%,#0c1317_60%,#070b0d_100%)] shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+                className="pointer-events-none absolute bottom-0 right-0 top-0 z-50 w-1/2 origin-left rounded-r-2xl border border-[rgba(161,225,73,0.45)] bg-[linear-gradient(155deg,#182329_0%,#0c1317_60%,#070b0d_100%)] shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
                 style={{
                   backfaceVisibility: 'hidden',
                   transformStyle: 'preserve-3d',
-                  transform: isExpanded ? 'rotateY(-178deg)' : 'rotateY(0deg)',
-                  opacity: isExpanded ? 0 : 1,
+                  transform: coverIsOpen ? 'rotateY(-178deg)' : 'rotateY(0deg)',
+                  opacity: coverIsOpen ? 0 : 1,
                   transitionProperty: 'transform, opacity',
-                  transitionDuration: `${isExpanded ? OPEN_MS : CLOSE_MS}ms, 340ms`,
-                  transitionDelay: isExpanded ? '0ms, 460ms' : '0ms, 0ms',
-                  transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                  transitionDuration: `${coverIsOpen ? COVER_OPEN_MS : CLOSE_COVER_MS}ms, 260ms`,
+                  transitionDelay: coverIsOpen ? '0ms, 500ms' : '0ms, 0ms',
+                  transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
                 aria-hidden="true"
               >
@@ -543,35 +659,66 @@ export function PortfolioBookOverlay({
               </div>
             </div>
           ) : (
-            /* ====== MOBILE SINGLE-PAGE SWIPEABLE BOOK ====== */
-            <div className="relative mx-auto h-full max-h-[600px] w-full max-w-[420px] overflow-hidden rounded-r-2xl rounded-l-lg border border-[rgba(161,225,73,0.3)] bg-[#070b0d] p-1.5 pl-3 shadow-[0_32px_80px_-18px_rgba(0,0,0,0.95)] sm:p-2 sm:pl-3.5">
-              {/* Subtle left book spine binding */}
+            /* ====== MOBILE REALISTIC SINGLE-PAGE FINGER-CURL BOOK ====== */
+            <div className="relative mx-auto h-full max-h-[600px] w-full max-w-[420px] overflow-hidden rounded-r-2xl rounded-l-lg border-2 border-[#23322c] bg-[#0b1214] p-1.5 pl-3.5 shadow-[0_32px_80px_-18px_rgba(0,0,0,0.95)]">
+              {/* Left spine leather binding */}
               <div
-                className="pointer-events-none absolute inset-y-0 left-0 z-20 w-2.5 border-r border-white/10 bg-[linear-gradient(90deg,#05080a_0%,#1c2930_65%,#0a1115_100%)]"
+                className="pointer-events-none absolute inset-y-0 left-0 z-30 w-3 border-r border-white/10 bg-[linear-gradient(90deg,#05080a_0%,#1f2d34_62%,#0a1115_100%)]"
                 aria-hidden="true"
               />
-              {/* Underlying destination page */}
-              <div className="relative h-full w-full overflow-hidden rounded-r-xl rounded-l-md">
+              {/* Right layered cream page edges */}
+              <div
+                className="cf-book-stack-right pointer-events-none absolute bottom-2 right-0 top-2 z-20 w-2 rounded-r-sm opacity-90"
+                aria-hidden="true"
+              />
+
+              {/* Underlying Revealed Page */}
+              <div className="relative h-full w-full overflow-hidden rounded-r-lg rounded-l-sm pr-1">
                 <BookProjectPage
                   project={
                     flip
                       ? BOOK_PAGES[flip.to].project
-                      : BOOK_PAGES[mobileIdx].project
+                      : peelingNext && BOOK_PAGES[mobileIdx + 1]
+                        ? BOOK_PAGES[mobileIdx + 1].project
+                        : peelingPrev && BOOK_PAGES[mobileIdx - 1]
+                          ? BOOK_PAGES[mobileIdx - 1].project
+                          : BOOK_PAGES[mobileIdx].project
                   }
                   pageNumber={
                     flip
                       ? BOOK_PAGES[flip.to].pageNumber
-                      : BOOK_PAGES[mobileIdx].pageNumber
+                      : peelingNext && BOOK_PAGES[mobileIdx + 1]
+                        ? BOOK_PAGES[mobileIdx + 1].pageNumber
+                        : peelingPrev && BOOK_PAGES[mobileIdx - 1]
+                          ? BOOK_PAGES[mobileIdx - 1].pageNumber
+                          : BOOK_PAGES[mobileIdx].pageNumber
                   }
                   side="single"
                   onNavigateAway={onClose}
                 />
               </div>
 
-              {/* Turning mobile leaf */}
+              {/* Live Finger-Following Turning Page (moves & pivots smoothly with finger!) */}
+              {(peelingNext || peelingPrev) && !flip && (
+                <div
+                  className="pointer-events-none absolute inset-y-1.5 left-3.5 right-2.5 z-30 overflow-hidden rounded-r-lg rounded-l-sm shadow-[0_14px_34px_rgba(0,0,0,0.48)]"
+                  style={{
+                    transformOrigin: peelingNext ? 'left center' : 'right center',
+                    transform: `perspective(1200px) translate3d(${drag.dx * 0.25}px, 0, 0) rotateY(${mobilePeelAngle.toFixed(2)}deg)`,
+                  }}
+                >
+                  <BookProjectPage
+                    project={BOOK_PAGES[mobileIdx].project}
+                    pageNumber={BOOK_PAGES[mobileIdx].pageNumber}
+                    side="single"
+                  />
+                </div>
+              )}
+
+              {/* Automated Turning Leaf on button/tab/release */}
               {flip && (
                 <div
-                  className={`pointer-events-none absolute inset-2 z-30 overflow-hidden rounded-xl ${
+                  className={`pointer-events-none absolute inset-y-1.5 left-3.5 right-2.5 z-30 overflow-hidden rounded-r-lg rounded-l-sm shadow-2xl ${
                     flip.dir === 'next' ? 'cf-mobile-flip-next' : 'cf-mobile-flip-prev'
                   }`}
                 >
@@ -583,17 +730,17 @@ export function PortfolioBookOverlay({
                 </div>
               )}
 
-              {/* Hinged Hardcover Cover on Mobile Open/Close */}
+              {/* Hinged Hardcover Cover on Mobile (opens FIRST before zooming in!) */}
               <div
-                className="pointer-events-none absolute inset-0 z-40 origin-left rounded-2xl border border-[rgba(161,225,73,0.4)] bg-[linear-gradient(155deg,#182329_0%,#0c1317_60%,#070b0d_100%)]"
+                className="pointer-events-none absolute inset-0 z-40 origin-left rounded-r-2xl rounded-l-lg border border-[rgba(161,225,73,0.45)] bg-[linear-gradient(155deg,#182329_0%,#0c1317_60%,#070b0d_100%)]"
                 style={{
                   backfaceVisibility: 'hidden',
-                  transform: isExpanded ? 'rotateY(-115deg)' : 'rotateY(0deg)',
-                  opacity: isExpanded ? 0 : 1,
+                  transform: coverIsOpen ? 'rotateY(-118deg)' : 'rotateY(0deg)',
+                  opacity: coverIsOpen ? 0 : 1,
                   transitionProperty: 'transform, opacity',
-                  transitionDuration: `${isExpanded ? OPEN_MS : CLOSE_MS}ms, 320ms`,
-                  transitionDelay: isExpanded ? '0ms, 380ms' : '0ms, 0ms',
-                  transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                  transitionDuration: `${coverIsOpen ? COVER_OPEN_MS : CLOSE_COVER_MS}ms, 260ms`,
+                  transitionDelay: coverIsOpen ? '0ms, 460ms' : '0ms, 0ms',
+                  transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
                 aria-hidden="true"
               >
@@ -616,10 +763,9 @@ export function PortfolioBookOverlay({
       <div
         className="relative z-30 mt-2.5 flex w-full max-w-[1140px] shrink-0 items-center justify-between gap-2 transition-all sm:mt-3 sm:gap-3"
         style={{
-          opacity: isExpanded ? 1 : 0,
-          transform: isExpanded ? 'translateY(0)' : 'translateY(14px)',
-          transitionDuration: '480ms',
-          transitionDelay: isExpanded ? '260ms' : '0ms',
+          opacity: controlsVisible ? 1 : 0,
+          transform: controlsVisible ? 'translateY(0)' : 'translateY(14px)',
+          transitionDuration: '420ms',
         }}
       >
         <button
@@ -641,9 +787,9 @@ export function PortfolioBookOverlay({
               tabIndex={-1}
               onClick={() => flipToMobile(idx)}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                idx === currentMobilePageIdx
+                idx === activeMobilePageIdx
                   ? 'w-5 bg-[var(--cf-lime)]'
-                  : 'w-1.5 bg-white/25'
+                  : 'w-1.5 bg-white/30'
               }`}
             />
           ))}
