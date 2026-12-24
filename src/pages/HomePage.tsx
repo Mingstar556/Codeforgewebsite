@@ -16,6 +16,7 @@ import { ProjectsRailSection } from '../components/home/ProjectsRailSection';
 import { InsightsPreviewSection } from '../components/home/InsightsPreviewSection';
 import { ReadinessCheckSection } from '../components/home/ReadinessCheckSection';
 import { WarrantyCareSection } from '../components/home/WarrantyCareSection';
+import { CarePackagesSection } from '../components/home/CarePackagesSection';
 import { ClosingCtaSection } from '../components/home/ClosingCtaSection';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -82,6 +83,7 @@ export default function HomePage() {
       <InsightsPreviewSection />
       <ReadinessCheckSection />
       <WarrantyCareSection />
+      <CarePackagesSection />
       <ClosingCtaSection />
     </div>
   );

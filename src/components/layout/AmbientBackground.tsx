@@ -6,11 +6,12 @@ export function AmbientBackground() {
       aria-hidden="true"
     >
       <div
-        className="absolute inset-0 opacity-45"
+        className="cf-cyber-tiles absolute inset-0 opacity-60"
         style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
+          maskImage:
+            'radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%)',
         }}
       />
       <div
