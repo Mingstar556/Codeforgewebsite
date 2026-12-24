@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--cf-bg);
+    color: var(--cf-ink);
+    font-family: var(--cf-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  html[lang='km'] {
+    font-family: var(--cf-font-kh);
+  }
+
+  html[lang='km'] body {
+    line-height: 1.72;
+  }
+
+  html[lang='km'] h1,
+  html[lang='km'] h2,
+  html[lang='km'] h3,
+  html[lang='km'] h4 {
+    font-family: var(--cf-font-kh);
+    letter-spacing: -0.005em;
+    line-height: 1.34;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--cf-bg);
+    color: var(--cf-ink);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--cf-font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: rgba(161, 225, 73, 0.28);
+    color: var(--cf-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cf-lime);
+    outline-offset: 3px;
+  }
+}
+
+/* Slowly moving ambient aurora orbs (GPU transform + opacity ONLY — zero animated blur filters!) */
+@keyframes cf-aurora-a {
+  0% {
+    transform: translate3d(-8%, -6%, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(10%, 8%, 0) scale(1.18);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-4%, 12%, 0) scale(1.04);
+    opacity: 0.48;
+  }
+}
+
+@keyframes cf-aurora-b {
+  0% {
+    transform: translate3d(6%, 8%, 0) scale(1.05);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-12%, -4%, 0) scale(1.22);
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(4%, -8%, 0) scale(0.98);
+    opacity: 0.38;
+  }
+}
+
+@keyframes cf-grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-56px, -56px, 0);
+  }
+}
+
+.cf-aurora-orb-a {
+  will-change: transform, opacity;
+  animation: cf-aurora-a 22s ease-in-out infinite alternate;
+}
+
+.cf-aurora-orb-b {
+  will-change: transform, opacity;
+  animation: cf-aurora-b 28s ease-in-out infinite alternate;
+}
+
+.cf-grid-drift {
+  will-change: transform;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: cf-grid-drift 36s linear infinite;
+}
+
+/* Subtle static hex grid background matching CodeForge banner */
+.cf-hex-grid {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(38, 207, 140, 0.14), transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(12, 192, 237, 0.1), transparent 44%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+
+/* Ghost editorial watermark background type */
+.cf-ghost-word {
+  font-family: var(--cf-font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(161, 225, 73, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* GPU-composited skeleton shimmer (transform only, zero layout/paint churn) */
+@keyframes cf-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.cf-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--cf-surface);
+}
+
+.cf-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(240, 243, 248, 0.06) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-100%, 0, 0);
+  animation: cf-shimmer 1.35s var(--cf-ease-out) infinite;
+}
+
+/* Rich hover lift + subtle scale/border glow (compositor-safe) */
+.cf-card-hover {
+  transition:
+    transform var(--cf-duration-base) var(--cf-ease-spring),
+    border-color var(--cf-duration-fast) ease,
+    background-color var(--cf-duration-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cf-card-hover:hover {
+    transform: translate3d(0, -6px, 0) scale(1.012);
+    border-color: rgba(161, 225, 73, 0.52);
+  }
+}
+
+/* Subtle interactive image zoom inside cards */
+.cf-img-zoom {
+  transition: transform 520ms var(--cf-ease-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .cf-img-zoom {
+    transform: scale(1.06);
+  }
+}
+
+/* Horizontal snap rail scrollbar suppression */
+.cf-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cf-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile bottom dock safe-area helper */
+.cf-pb-dock {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.75rem);
+}
+
+@media (min-width: 768px) {
+  .cf-pb-dock {
+    padding-bottom: 0;
+  }
+}
+
+/* Subtle slow pulsing ring on live indicator */
+@keyframes cf-pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.45;
+  }
+}
+
+.cf-live-dot {
+  animation: cf-pulse-dot 2.2s ease-in-out infinite;
+}
+
+/* Slow gentle float for ambient phone/decor */
+@keyframes cf-float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.cf-float-y {
+  animation: cf-float-y 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .cf-skeleton::after,
+  .cf-aurora-orb-a,
+  .cf-aurora-orb-b,
+  .cf-grid-drift,
+  .cf-float-y {
+    animation: none;
+  }
+}

@@ -1,0 +1,68 @@
+/* CodeForge design tokens — black, slate gray, light green matching asset/ logo & banner */
+:root {
+  /* Surfaces */
+  --cf-bg: #070b0d;
+  --cf-bg-deep: #05080a;
+  --cf-bg-core: #0c0f14;
+  --cf-bg-elevated: #0f161a;
+  --cf-surface: #141c21;
+  --cf-surface-2: #1a242a;
+  --cf-surface-teal: #143b43;
+  --cf-surface-glow: #1e5150;
+  --cf-border: #223036;
+  --cf-border-strong: #32464e;
+
+  /* Brand spectrum (hexagon ribbon gradient) */
+  --cf-cyan: #0cc0ed;
+  --cf-teal: #1caa98;
+  --cf-emerald: #26cf8c;
+  --cf-emerald-bright: #29ce8e;
+  --cf-lime: #a1e149;
+  --cf-lime-soft: #b8ee6b;
+  --cf-yellow: #f5ed4a;
+
+  /* Neutrals */
+  --cf-ink: #f0f3f8;
+  --cf-ink-soft: #cbd3d6;
+  --cf-ink-muted: #8b999e;
+  --cf-line: #2a3a40;
+
+  /* Brand gradients */
+  --cf-gradient-spectrum: linear-gradient(
+    135deg,
+    var(--cf-cyan) 0%,
+    var(--cf-emerald) 45%,
+    var(--cf-lime) 78%,
+    var(--cf-yellow) 100%
+  );
+  --cf-gradient-green: linear-gradient(
+    135deg,
+    var(--cf-emerald) 0%,
+    var(--cf-lime) 100%
+  );
+  --cf-gradient-ambient: radial-gradient(
+    55% 50% at 75% 28%,
+    rgba(38, 207, 140, 0.14) 0%,
+    rgba(20, 59, 67, 0.12) 45%,
+    rgba(7, 11, 13, 0) 100%
+  );
+
+  /* Typography */
+  --cf-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --cf-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --cf-font-kh: 'Kantumruy Pro', 'Inter', system-ui, sans-serif;
+
+  /* Motion (compositor-safe transform/opacity/clip-path only) */
+  --cf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --cf-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --cf-duration-fast: 180ms;
+  --cf-duration-base: 320ms;
+  --cf-duration-enter: 700ms;
+
+  /* Layout */
+  --cf-radius-sm: 10px;
+  --cf-radius-md: 16px;
+  --cf-radius-lg: 24px;
+  --cf-radius-xl: 32px;
+  --cf-max-w: 1280px;
+}
