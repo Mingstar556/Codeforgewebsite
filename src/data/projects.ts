@@ -532,4 +532,73 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
   },
+  {
+    slug: 'visibility-studio',
+    index: '08',
+    category: 'studio',
+    categoryLabel: { en: 'Studio / Media', km: 'Studio / Media' },
+    title: 'Visibility Studio',
+    subtitle: {
+      en: 'Photography & Cinematic Videography Studio',
+      km: 'Photography & Videography Studio Website',
+    },
+    summary: {
+      en: 'A dark-themed production studio website (studio-template-inky.vercel.app) showcasing a cyclorama soundstage, strobe lighting, and bespoke creative sets.',
+      km: 'Studio Website Theme ខ្មៅទំនើប (studio-template-inky.vercel.app) បង្ហាញ Cyclorama Soundstage, Strobe Lighting និង Creative Production Sets។',
+    },
+    previewImage: '/projects/studio-template.webp',
+    mobileImage: '/projects/studio-template-mobile.webp',
+    liveUrl: 'https://studio-template-inky.vercel.app/',
+    accent: '#26cf8c',
+    accentSoft: 'rgba(38, 207, 140, 0.16)',
+    badge: { en: 'Live Site', km: 'Live Site' },
+    stack: ['React', 'Tailwind CSS', 'Motion UI', 'Vercel'],
+    challenge: {
+      en: 'Photography and video studios need a site that feels as atmospheric and intentional as their lighting rigs, while making booking inquiries effortless.',
+      km: 'Studio ថតរូប និងវីដេអូ ត្រូវការ Website ដែលមានអារម្មណ៍ Cinematic ដូច Studio ផ្ទាល់ ហើយងាយស្រួលឲ្យភ្ញៀវទាក់ទង Book។',
+    },
+    solution: {
+      en: 'Built a moody editorial studio showcase highlighting sculptural light, stage equipment, and clean dark typography deployed live on Vercel.',
+      km: 'រចនា Studio Showcase Theme ខ្មៅ ផ្តោតលើពន្លឺ ឧបករណ៍ Soundstage និង Typography ស្អាតច្បាស់ Deploy លើ Vercel។',
+    },
+    impact: [
+      { en: 'Immediately communicates high-end studio atmosphere on first load', km: 'បង្ហាញកម្រិត Studio Professional ភ្លាមពេលបើកទំព័រ' },
+      { en: 'Mobile-ready showcase lets clients browse sets directly from phones', km: 'Mobile-Ready ងាយស្រួលឲ្យ Client មើល Set ផ្សេងៗពីទូរស័ព្ទ' },
+      { en: 'Fast Vercel hosting keeps visual media crisp and responsive', km: 'Vercel Hosting ជួយឲ្យ Load លឿន និងរលូន' },
+    ],
+    deliverables: [
+      { en: 'Dark Editorial Studio UI/UX', km: 'Dark Editorial Studio UI/UX' },
+      { en: 'Soundstage & Equipment Showcase', km: 'Soundstage & Equipment Showcase' },
+      { en: 'Responsive Phone & Desktop Build', km: 'Responsive Phone & Desktop Build' },
+      { en: 'Vercel Live Deployment', km: 'Vercel Live Deployment' },
+    ],
+    metrics: [
+      { label: { en: 'Status', km: 'Status' }, value: 'Live' },
+      { label: { en: 'Host', km: 'Host' }, value: 'Vercel' },
+      { label: { en: 'Theme', km: 'Theme' }, value: 'Dark Studio' },
+    ],
+    phoneScreen: {
+      brand: 'VISIBILITY',
+      heroTitle: 'Sculptural Light',
+      heroTag: 'LIVE STUDIO',
+      cards: [
+        { title: 'Cyclorama Stage', meta: 'Full Production Ready', tag: 'STAGE' },
+        { title: 'Strobe Lighting', meta: 'Pro Studio Systems', tag: 'LIGHT' },
+        { title: 'Creative Sets', meta: 'Bespoke Production', tag: 'SETS' },
+      ],
+      cta: 'Visit Visibility Studio',
+      orderPing: 'Live on studio-template-inky.vercel.app',
+    },
+    desktopPreview: {
+      nav: ['Studio', 'Sets', 'Gear', 'Book'],
+      headline: 'WHERE LIGHT MEETS SCULPTURAL FORM',
+      subline: 'Premier dark-themed photography and cinematic videography studio.',
+      cta: 'Visit Live Site',
+      stats: [
+        { label: 'Status', value: 'Live' },
+        { label: 'Host', value: 'Vercel' },
+        { label: 'Style', value: 'Editorial' },
+      ],
+    },
+  },
 ];
