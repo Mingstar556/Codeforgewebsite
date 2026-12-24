@@ -25,16 +25,16 @@ export function FeatureBandSection() {
               trigger: bandRef.current,
               start: 'top 85%',
               end: 'top 30%',
-              scrub: 0.5,
+              scrub: 0.95,
             },
           }
         );
 
         gsap.from('[data-band-card]', {
-          y: 20,
+          y: 26,
           opacity: 0,
-          duration: 0.48,
-          stagger: 0.06,
+          duration: 0.82,
+          stagger: 0.12,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {

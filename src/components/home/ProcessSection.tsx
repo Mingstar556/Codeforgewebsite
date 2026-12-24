@@ -17,8 +17,8 @@ export function ProcessSection() {
         gsap.from('[data-step-num]', {
           yPercent: 100,
           opacity: 0,
-          duration: 0.72,
-          stagger: 0.1,
+          duration: 1.05,
+          stagger: 0.15,
           ease: 'power3.out',
           clearProps: 'transform',
           scrollTrigger: {

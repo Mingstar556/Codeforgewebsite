@@ -14,10 +14,10 @@ export function HeroSection() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         gsap.from('[data-hero-in]', {
-          y: 26,
+          y: 30,
           opacity: 0,
-          duration: 0.72,
-          stagger: 0.08,
+          duration: 1.05,
+          stagger: 0.13,
           ease: 'power3.out',
           clearProps: 'transform',
           scrollTrigger: {

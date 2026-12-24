@@ -55,9 +55,9 @@
   /* Motion (compositor-safe transform/opacity/clip-path only) */
   --cf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --cf-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --cf-duration-fast: 180ms;
-  --cf-duration-base: 320ms;
-  --cf-duration-enter: 700ms;
+  --cf-duration-fast: 260ms;
+  --cf-duration-base: 480ms;
+  --cf-duration-enter: 950ms;
 
   /* Layout */
   --cf-radius-sm: 10px;

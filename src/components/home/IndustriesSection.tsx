@@ -46,7 +46,7 @@ export function IndustriesSection() {
   const { bi, lang } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden border-t border-[var(--cf-border)] px-5 py-20 sm:px-8 lg:py-28">
+    <section className="relative overflow-hidden border-t border-[var(--cf-border)] px-4 py-16 sm:px-8 sm:py-20 lg:py-28">
       <div
         className="cf-ghost-word pointer-events-none absolute -right-10 top-6 text-[22vw] leading-none lg:text-[18vw]"
         aria-hidden="true"
@@ -71,7 +71,8 @@ export function IndustriesSection() {
           />
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 2 columns on mobile to cut scrolling time; 3 columns on desktop */}
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-3">
           {INDUSTRIES.map((item) => {
             const Icon = item.icon;
             return (
@@ -79,23 +80,23 @@ export function IndustriesSection() {
                 key={item.title.en}
                 to={item.link}
                 data-rise
-                className="cf-card-hover group relative flex flex-col justify-between rounded-3xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-7"
+                className="cf-card-hover group relative flex flex-col justify-between rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-4 sm:rounded-3xl sm:p-7"
               >
                 <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--cf-border-strong)] bg-[#070b0d] text-[var(--cf-lime)] transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] text-[var(--cf-lime)] transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110 sm:h-12 sm:w-12 sm:rounded-2xl">
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 text-xl font-bold text-[var(--cf-ink)] transition-colors group-hover:text-[var(--cf-lime)]">
+                  <h3 className="mt-3.5 text-sm font-bold leading-snug text-[var(--cf-ink)] transition-colors duration-300 group-hover:text-[var(--cf-lime)] sm:mt-5 sm:text-xl">
                     {bi(item.title)}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--cf-ink-muted)]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--cf-ink-muted)] sm:mt-2.5 sm:text-sm">
                     {bi(item.desc)}
                   </p>
                 </div>
 
-                <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cf-ink-soft)] group-hover:text-[var(--cf-lime)]">
+                <div className="mt-4 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--cf-ink-soft)] transition-colors duration-300 group-hover:text-[var(--cf-lime)] sm:mt-6 sm:gap-1.5 sm:text-xs sm:tracking-[0.18em]">
                   <span>{lang === 'km' ? 'មើល Project' : 'See example'}</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </div>
               </Link>
             );

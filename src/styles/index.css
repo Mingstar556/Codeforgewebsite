@@ -119,12 +119,12 @@
 
 .cf-aurora-orb-a {
   will-change: transform, opacity;
-  animation: cf-aurora-a 22s ease-in-out infinite alternate;
+  animation: cf-aurora-a 30s ease-in-out infinite alternate;
 }
 
 .cf-aurora-orb-b {
   will-change: transform, opacity;
-  animation: cf-aurora-b 28s ease-in-out infinite alternate;
+  animation: cf-aurora-b 36s ease-in-out infinite alternate;
 }
 
 .cf-grid-drift {
@@ -253,7 +253,7 @@
 
 /* Subtle interactive image zoom inside cards */
 .cf-img-zoom {
-  transition: transform 520ms var(--cf-ease-spring);
+  transition: transform 760ms var(--cf-ease-spring);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -297,7 +297,7 @@
 }
 
 .cf-live-dot {
-  animation: cf-pulse-dot 2.2s ease-in-out infinite;
+  animation: cf-pulse-dot 3s ease-in-out infinite;
 }
 
 /* Slow gentle float for ambient phone/decor */
@@ -312,7 +312,7 @@
 }
 
 .cf-float-y {
-  animation: cf-float-y 6.5s ease-in-out infinite;
+  animation: cf-float-y 8.5s ease-in-out infinite;
 }
 
 /* Directional page transitions (GPU transform + opacity only) */

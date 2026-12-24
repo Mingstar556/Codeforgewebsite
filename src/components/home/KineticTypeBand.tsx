@@ -17,7 +17,7 @@ export function KineticTypeBand() {
           {
             x: 120,
             ease: 'none',
-            scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+            scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 0.95 },
           }
         );
 
@@ -27,7 +27,7 @@ export function KineticTypeBand() {
           {
             x: -120,
             ease: 'none',
-            scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+            scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 0.95 },
           }
         );
 
@@ -37,7 +37,7 @@ export function KineticTypeBand() {
           {
             x: 100,
             ease: 'none',
-            scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 0.55 },
+            scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 1.05 },
           }
         );
 
@@ -48,7 +48,7 @@ export function KineticTypeBand() {
             rotate: 90,
             opacity: 0.45,
             ease: 'none',
-            scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 0.55 },
+            scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 1.05 },
           }
         );
       }, sectionRef);

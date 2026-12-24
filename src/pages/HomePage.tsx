@@ -34,9 +34,9 @@ export default function HomePage() {
         // Universal GSAP scroll rise-up reveal across all marked blocks
         gsap.utils.toArray<HTMLElement>('[data-rise]').forEach((el) => {
           gsap.from(el, {
-            y: 40,
+            y: 44,
             opacity: 0,
-            duration: 0.65,
+            duration: 0.98,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {

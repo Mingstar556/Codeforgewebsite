@@ -58,8 +58,8 @@ export function PhoneMockup({ mode = 'hero', project, className = '' }: PhoneMoc
           willChange: 'transform',
           transform: `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) scale(${tilt.scale})`,
           transition: tilt.hovering
-            ? 'transform 90ms ease-out'
-            : 'transform 520ms cubic-bezier(0.16, 1, 0.3, 1)',
+            ? 'transform 130ms ease-out'
+            : 'transform 720ms cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
         {/* Subtle glass specular sheen responding to cursor */}

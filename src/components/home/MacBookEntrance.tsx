@@ -4,7 +4,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 
 type EntranceStage = 0 | 1 | 2;
 
-const STEP_COOLDOWN_MS = 700;
+const STEP_COOLDOWN_MS = 1050;
 const WHEEL_THRESHOLD = 18;
 const TOUCH_THRESHOLD = 28;
 
@@ -58,7 +58,7 @@ export function MacBookEntrance() {
   // Unmount overlay after zoom-through exit finishes so it never intercepts clicks.
   useEffect(() => {
     if (stage !== 2) return;
-    const id = window.setTimeout(() => setUnmounted(true), 620);
+    const id = window.setTimeout(() => setUnmounted(true), 980);
     return () => window.clearTimeout(id);
   }, [stage]);
 
@@ -138,7 +138,7 @@ export function MacBookEntrance() {
   return (
     <section
       aria-label="CodeForge interactive 2-step MacBook entrance"
-      className={`fixed inset-0 z-40 flex h-svh w-full flex-col items-center justify-center overflow-hidden bg-[var(--cf-bg)] px-4 pt-14 transition-opacity duration-500 md:pt-16 ${
+      className={`fixed inset-0 z-40 flex h-svh w-full flex-col items-center justify-center overflow-hidden bg-[var(--cf-bg)] px-4 pt-14 transition-opacity duration-[950ms] ease-out md:pt-16 ${
         isExiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
       style={{ touchAction: 'none' }}
@@ -164,7 +164,7 @@ export function MacBookEntrance() {
 
       {/* Top eyebrow + hint */}
       <div
-        className={`relative z-20 mb-5 flex flex-col items-center gap-2 text-center transition-all duration-500 sm:mb-8 md:mb-10 ${
+        className={`relative z-20 mb-5 flex flex-col items-center gap-2 text-center transition-all duration-700 sm:mb-8 md:mb-10 ${
           isOpen ? '-translate-y-2 opacity-80' : 'translate-y-0 opacity-100'
         }`}
       >
@@ -186,7 +186,7 @@ export function MacBookEntrance() {
           if (e.key === 'Enter') advance();
         }}
         aria-label={isOpen ? 'Enter CodeForge website' : 'Open CodeForge laptop'}
-        className="relative z-10 flex w-full max-w-[340px] cursor-pointer flex-col items-center transition-transform duration-500 sm:max-w-[560px] lg:max-w-[660px]"
+        className="relative z-10 flex w-full max-w-[340px] cursor-pointer flex-col items-center transition-transform duration-[950ms] sm:max-w-[560px] lg:max-w-[660px]"
         style={{
           perspective: '1600px',
           transformOrigin: 'center 48%',
@@ -196,7 +196,7 @@ export function MacBookEntrance() {
         }}
       >
         <div
-          className="relative w-full max-w-[310px] transition-transform duration-700 sm:max-w-[520px] lg:max-w-[620px]"
+          className="relative w-full max-w-[310px] transition-transform duration-[1150ms] sm:max-w-[520px] lg:max-w-[620px]"
           style={{
             transformStyle: 'preserve-3d',
             transformOrigin: 'center bottom',
