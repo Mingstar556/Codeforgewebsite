@@ -57,7 +57,7 @@ export function IndustriesSection() {
       <div className="relative z-10 mx-auto max-w-[var(--cf-max-w)]">
         <div data-rise>
           <SectionHeading
-            eyebrow={lang === 'km' ? 'WHO WE BUILD FOR' : lang === 'cn' ? '服务行业' : 'WHO I BUILD FOR'}
+            eyebrow={lang === 'km' ? 'សម្រាប់អាជីវកម្មណាខ្លះ' : lang === 'cn' ? '服务行业' : 'WHO I BUILD FOR'}
             title={
               lang === 'km'
                 ? 'រចនា Website ឲ្យត្រូវនឹងប្រភេទអាជីវកម្មអ្នក។'

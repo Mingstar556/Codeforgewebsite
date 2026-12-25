@@ -15,7 +15,7 @@ export default function ArticleDetailPage() {
 
   return (
     <>
-      <SeoHead title={`${article.title.en} — CodeForge`} description={article.excerpt.en} />
+      <SeoHead title={`${bi(article.title)} — CodeForge`} description={bi(article.excerpt)} />
 
       <article className="px-5 pb-20 pt-24 sm:px-8 lg:pb-28 lg:pt-32">
         <div className="mx-auto max-w-3xl">

@@ -12,7 +12,7 @@ export function MobileNav() {
     { to: '/work', label: t.nav.work, icon: Briefcase },
     { to: '/insights', label: t.nav.insights, icon: BookOpen },
     { to: '/about', label: t.nav.about, icon: User },
-    { to: '/contact', label: 'Contact', icon: Mail },
+    { to: '/contact', label: t.nav.contactShort, icon: Mail },
   ];
 
   const activeIdx = items.findIndex((item) =>

@@ -25,7 +25,7 @@ export function ReadinessCheckSection() {
   const pickedText = selected.map((idx) => `- ${t.readiness.options[idx]}`).join('\n');
   const message =
     lang === 'km'
-      ? `សួស្តី CodeForge! ខ្ញុំបានធ្វើ Website Readiness Check (${count}/4):\n${pickedText || '- Just exploring'}\n\nចង់ពិភាក្សាអំពី Website សម្រាប់អាជីវកម្មខ្ញុំ។`
+      ? `សួស្តី CodeForge! ខ្ញុំបានធ្វើ Website Readiness Check (${count}/4):\n${pickedText || '- គ្រាន់តែចូលមើល'}\n\nចង់ពិភាក្សាអំពី Website សម្រាប់អាជីវកម្មខ្ញុំ។`
       : lang === 'cn'
         ? `你好 CodeForge！我刚完成了网站准备度检测（${count}/4）：\n${pickedText || '- 暂在了解中'}\n\n想聊聊为我的业务搭建网站。`
         : `Hi CodeForge! I just ran the Readiness Check (${count}/4):\n${pickedText || '- Just exploring'}\n\nI would love to discuss a website for my business.`;
@@ -75,8 +75,8 @@ export function ReadinessCheckSection() {
           <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[rgba(161,225,73,0.3)] bg-[#0b1216] p-7">
             <div>
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.2em]">
-                <span className="text-[var(--cf-lime)]">Result</span>
-                <span className="text-[var(--cf-ink-muted)]">{count} / 4 matched</span>
+                <span className="text-[var(--cf-lime)]">{t.readiness.resultLabel}</span>
+                <span className="text-[var(--cf-ink-muted)]">{t.readiness.matchedLabel.replace('{count}', String(count))}</span>
               </div>
               <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[var(--cf-surface)]">
                 <div

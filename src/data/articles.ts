@@ -36,7 +36,7 @@ export const ARTICLES: ArticleItem[] = [
     accent: '#a1e149',
     takeaways: [
       {
-        en: 'Your website works 24/7 — even while you sleep or restocking inventory.',
+        en: 'Your website works 24/7 — even while you sleep or restock inventory.',
         km: 'Website ធ្វើការ 24/7 — សូម្បីពេលអ្នកសម្រាក ឬរៀប Stock។',
         cn: '网站 24/7 全天候营业——即使你在休息或补货时也照常接单。',
       },
@@ -132,9 +132,9 @@ export const ARTICLES: ArticleItem[] = [
           cn: '改造前：链接分散，新客犹豫不决',
         },
         body: {
-          en: 'In our Sora Studio concept showcase, the typical online shop relied entirely on scrolling feeds. New visitors arriving from a boosted video had to hunt for current arrivals, check comments to guess availability, and message blindly to ask how ordering worked.',
-          km: 'ក្នុង Sora Studio Concept Showcase ហាងទូទៅពឹងលើ Social Feed ទាំងស្រុង។ ភ្ញៀវថ្មីចុចចូលពី Ads ត្រូវអង្គុយរកទំនិញថ្មីៗ អាន Comment ស្មាន Stock និងឆាតសួររបៀប Order ពីដំបូង។',
-          cn: '在 Sora Studio 概念演示中，典型网店完全依赖信息流动态。从推广视频进来的新访客不得不翻找新款、翻评论猜库存，再盲发私信询问下单方式。',
+          en: 'In a typical concept showcase, the online shop relied entirely on scrolling feeds. New visitors arriving from a boosted video had to hunt for current arrivals, check comments to guess availability, and message blindly to ask how ordering worked.',
+          km: 'ក្នុង Concept Showcase ទូទៅ ហាងពឹងលើ Social Feed ទាំងស្រុង។ ភ្ញៀវថ្មីចុចចូលពី Ads ត្រូវអង្គុយរកទំនិញថ្មីៗ អាន Comment ស្មាន Stock និងឆាតសួររបៀប Order ពីដំបូង។',
+          cn: '在典型的概念演示中，网店完全依赖信息流动态。从推广视频进来的新访客不得不翻找新款、翻评论猜库存，再盲发私信询问下单方式。',
         },
       },
       {
@@ -246,8 +246,8 @@ export const ARTICLES: ArticleItem[] = [
       cn: '每位客户下单前都会做的“5 秒信任测试”',
     },
     excerpt: {
-      en: 'Before reading a single paragraph, visitors silently ask four questions. Pass all four and inquiries come naturally.',
-      km: 'មុននឹងអានអត្ថបទមួយជួរ Visitor សួរសំណួរ 4 យ៉ាងក្នុងចិត្ត។ បើ Website អ្នកឆ្លើយបានលឿន Customer នឹងទាក់ទងមកដោយធម្មជាតិ។',
+      en: 'Before reading a single paragraph, visitors silently ask three questions. Pass all three and inquiries come naturally.',
+      km: 'មុននឹងអានអត្ថបទមួយជួរ Visitor សួរសំណួរ 3 យ៉ាងក្នុងចិត្ត។ បើ Website អ្នកឆ្លើយបានលឿន Customer នឹងទាក់ទងមកដោយធម្មជាតិ។',
       cn: '在读完第一段文字之前，访客心里就已经在默默判断了。快速通过这些考验，咨询自然会来。',
     },
     readTime: { en: '3 min read', km: 'អាន 3 នាទី', cn: '阅读约 3 分钟' },

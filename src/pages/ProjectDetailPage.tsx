@@ -23,7 +23,7 @@ export default function ProjectDetailPage() {
     <>
       <SeoHead
         title={`${project.title} — CodeForge Showcase`}
-        description={project.summary.en}
+        description={bi(project.summary)}
       />
 
       <article className="px-5 pb-20 pt-24 sm:px-8 lg:pb-28 lg:pt-32">

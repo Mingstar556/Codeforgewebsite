@@ -161,7 +161,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     solution: {
       en: 'Launched a polished live brand storefront on its own domain with curated product collections, lucky draw highlights, and direct Telegram account flow.',
-      km: 'Launch Live Storefront លើ Domain ផ្ទាល់ខ្លួន (`sompheareak.com`) មាន Collection ច្បាស់ Lucky Draw និង Telegram Flow ងាយប្រើ។',
+      km: 'Launch Live Storefront លើ Domain ផ្ទាល់ខ្លួន (sompheareak.com) មាន Collection ច្បាស់ Lucky Draw និង Telegram Flow ងាយប្រើ។',
       cn: '在独立域名上打造精致的品牌官网，整合精选系列、抽奖活动亮点与直连 Telegram 咨询流程。',
     },
     impact: [
