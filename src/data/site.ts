@@ -11,7 +11,7 @@ export const SITE = {
     telegramUrl: 'https://t.me/Mingstar01',
     phoneDisplay: '060 206 666',
     phoneHref: 'tel:+85560206666',
-    facebookName: 'Codeforge',
+    facebookName: 'Code forge',
     facebookUrl: 'https://www.facebook.com/search/top?q=Codeforge',
   },
   skills: [
