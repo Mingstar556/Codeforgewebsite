@@ -51,6 +51,7 @@
   --cf-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --cf-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --cf-font-kh: 'Kantumruy Pro', 'Inter', system-ui, sans-serif;
+  --cf-font-cn: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Inter', system-ui, sans-serif;
 
   /* Motion (compositor-safe transform/opacity/clip-path only) */
   --cf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);

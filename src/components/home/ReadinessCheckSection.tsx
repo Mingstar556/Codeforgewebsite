@@ -26,7 +26,9 @@ export function ReadinessCheckSection() {
   const message =
     lang === 'km'
       ? `សួស្តី CodeForge! ខ្ញុំបានធ្វើ Website Readiness Check (${count}/4):\n${pickedText || '- Just exploring'}\n\nចង់ពិភាក្សាអំពី Website សម្រាប់អាជីវកម្មខ្ញុំ។`
-      : `Hi CodeForge! I just ran the Readiness Check (${count}/4):\n${pickedText || '- Just exploring'}\n\nI would love to discuss a website for my business.`;
+      : lang === 'cn'
+        ? `你好 CodeForge！我刚完成了网站准备度检测（${count}/4）：\n${pickedText || '- 暂在了解中'}\n\n想聊聊为我的业务搭建网站。`
+        : `Hi CodeForge! I just ran the Readiness Check (${count}/4):\n${pickedText || '- Just exploring'}\n\nI would love to discuss a website for my business.`;
 
   return (
     <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-5 py-20 sm:px-8 lg:py-24">

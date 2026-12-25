@@ -53,7 +53,7 @@ export function HeroSection() {
           <h1
             data-hero-in
             className={`mt-6 font-bold uppercase tracking-[-0.035em] text-[var(--cf-ink)] ${
-              lang === 'km' ? 'leading-[1.35]' : 'leading-[0.94]'
+              lang === 'km' ? 'leading-[1.35]' : lang === 'cn' ? 'leading-[1.22]' : 'leading-[0.94]'
             }`}
             style={{ fontSize: 'clamp(2.65rem, 6.2vw, 5.4rem)' }}
           >

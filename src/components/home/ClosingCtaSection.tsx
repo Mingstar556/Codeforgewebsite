@@ -18,7 +18,7 @@ export function ClosingCtaSection() {
 
           <h2
             className={`mt-4 font-bold uppercase tracking-[-0.03em] text-[var(--cf-ink)] ${
-              lang === 'km' ? 'leading-[1.3]' : 'leading-[0.95]'
+              lang === 'km' ? 'leading-[1.3]' : lang === 'cn' ? 'leading-[1.2]' : 'leading-[0.95]'
             }`}
             style={{ fontSize: 'clamp(2.4rem, 5.4vw, 4.7rem)' }}
           >

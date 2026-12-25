@@ -16,25 +16,25 @@ const CATEGORY_ORDER: {
 }[] = [
   {
     id: 'ecommerce',
-    label: { en: 'E-commerce', km: 'E-commerce' },
+    label: { en: 'E-commerce', km: 'E-commerce', cn: '电商零售' },
     accent: '#a1e149',
     chapterNum: '01',
   },
   {
     id: 'food',
-    label: { en: 'Food & Cafe', km: 'Food & Cafe' },
+    label: { en: 'Food & Cafe', km: 'Food & Cafe', cn: '餐饮咖啡' },
     accent: '#26cf8c',
     chapterNum: '02',
   },
   {
     id: 'studio',
-    label: { en: 'Studio / Media', km: 'Studio / Media' },
+    label: { en: 'Studio / Media', km: 'Studio / Media', cn: '工作室 / 媒体' },
     accent: '#0cc0ed',
     chapterNum: '03',
   },
   {
     id: 'portfolio',
-    label: { en: 'Portfolio & Creator', km: 'Portfolio & Creator' },
+    label: { en: 'Portfolio & Creator', km: 'Portfolio & Creator', cn: '作品集与创作者' },
     accent: '#a1e149',
     chapterNum: '04',
   },

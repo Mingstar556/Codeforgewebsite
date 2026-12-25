@@ -17,14 +17,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      return saved === 'km' ? 'km' : 'en';
+      return saved === 'km' || saved === 'cn' ? saved : 'en';
     } catch {
       return 'en';
     }
   });
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'cn' ? 'zh-CN' : lang;
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
@@ -33,7 +33,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const setLang = (next: Lang) => setLangState(next);
-  const toggleLang = () => setLangState((prev) => (prev === 'en' ? 'km' : 'en'));
+  const toggleLang = () =>
+    setLangState((prev) => (prev === 'en' ? 'km' : prev === 'km' ? 'cn' : 'en'));
   const t = COPY[lang];
   const bi = (text: BiText) => text[lang];
 

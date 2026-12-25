@@ -1,5 +1,11 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 
+const OPTIONS = [
+  { code: 'en', label: 'EN' },
+  { code: 'km', label: 'KH' },
+  { code: 'cn', label: 'CN' },
+] as const;
+
 export function LangToggle({ compact = false }: { compact?: boolean }) {
   const { lang, setLang } = useLanguage();
 
@@ -11,30 +17,23 @@ export function LangToggle({ compact = false }: { compact?: boolean }) {
       role="group"
       aria-label="Language switch"
     >
-      <button
-        type="button"
-        onClick={() => setLang('en')}
-        aria-pressed={lang === 'en'}
-        className={`h-7 rounded-full px-2 font-semibold leading-none transition-colors duration-150 cursor-pointer ${
-          lang === 'en'
-            ? 'bg-[var(--cf-lime)] text-[#070b0d]'
-            : 'text-[var(--cf-ink-muted)] hover:text-[var(--cf-ink)]'
-        }`}
-      >
-        EN
-      </button>
-      <button
-        type="button"
-        onClick={() => setLang('km')}
-        aria-pressed={lang === 'km'}
-        className={`h-7 rounded-full px-2 font-semibold leading-none transition-colors duration-150 cursor-pointer ${
-          lang === 'km'
-            ? 'bg-[var(--cf-lime)] text-[#070b0d]'
-            : 'text-[var(--cf-ink-muted)] hover:text-[var(--cf-ink)]'
-        }`}
-      >
-        KH
-      </button>
+      {OPTIONS.map((opt) => (
+        <button
+          key={opt.code}
+          type="button"
+          onClick={() => setLang(opt.code)}
+          aria-pressed={lang === opt.code}
+          className={`h-7 rounded-full font-semibold leading-none transition-colors duration-150 cursor-pointer ${
+            compact ? 'px-1.5' : 'px-2'
+          } ${
+            lang === opt.code
+              ? 'bg-[var(--cf-lime)] text-[#070b0d]'
+              : 'text-[var(--cf-ink-muted)] hover:text-[var(--cf-ink)]'
+          }`}
+        >
+          {opt.label}
+        </button>
+      ))}
     </div>
   );
 }

@@ -8,8 +8,10 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 export default function ContactPage() {
   const { t } = useLanguage();
   const [name, setName] = useState('');
-  const [businessType, setBusinessType] = useState<string>(t.contactPage.bizOptions[0]);
-  const [goal, setGoal] = useState<string>(t.contactPage.goalOptions[0]);
+  const [businessTypeIdx, setBusinessTypeIdx] = useState(0);
+  const [goalIdx, setGoalIdx] = useState(0);
+  const businessType = t.contactPage.bizOptions[businessTypeIdx] ?? t.contactPage.bizOptions[0];
+  const goal = t.contactPage.goalOptions[goalIdx] ?? t.contactPage.goalOptions[0];
   const [note, setNote] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -190,12 +192,12 @@ export default function ContactPage() {
                     </label>
                     <select
                       id="cf-biz"
-                      value={businessType}
-                      onChange={(e) => setBusinessType(e.target.value)}
+                      value={businessTypeIdx}
+                      onChange={(e) => setBusinessTypeIdx(Number(e.target.value))}
                       className="w-full rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] px-4 py-3 text-sm text-[var(--cf-ink)] focus:border-[var(--cf-lime)] focus:outline-none"
                     >
-                      {t.contactPage.bizOptions.map((opt) => (
-                        <option key={opt} value={opt}>
+                      {t.contactPage.bizOptions.map((opt, idx) => (
+                        <option key={idx} value={idx}>
                           {opt}
                         </option>
                       ))}
@@ -211,12 +213,12 @@ export default function ContactPage() {
                     </label>
                     <select
                       id="cf-goal"
-                      value={goal}
-                      onChange={(e) => setGoal(e.target.value)}
+                      value={goalIdx}
+                      onChange={(e) => setGoalIdx(Number(e.target.value))}
                       className="w-full rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] px-4 py-3 text-sm text-[var(--cf-ink)] focus:border-[var(--cf-lime)] focus:outline-none"
                     >
-                      {t.contactPage.goalOptions.map((opt) => (
-                        <option key={opt} value={opt}>
+                      {t.contactPage.goalOptions.map((opt, idx) => (
+                        <option key={idx} value={idx}>
                           {opt}
                         </option>
                       ))}
