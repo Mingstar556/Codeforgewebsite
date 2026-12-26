@@ -4,6 +4,7 @@ import { COPY } from './translations';
 
 interface LanguageContextValue {
   lang: Lang;
+  langSeq: number;
   setLang: (next: Lang) => void;
   toggleLang: () => void;
   t: (typeof COPY)[Lang];
@@ -22,6 +23,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       return 'en';
     }
   });
+  const [langSeq, setLangSeq] = useState(0);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'cn' ? 'zh-CN' : lang;
@@ -32,14 +34,22 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, [lang]);
 
-  const setLang = (next: Lang) => setLangState(next);
-  const toggleLang = () =>
+  const setLang = (next: Lang) => {
+    setLangState((prev) => {
+      if (prev === next) return prev;
+      setLangSeq((n) => n + 1);
+      return next;
+    });
+  };
+  const toggleLang = () => {
     setLangState((prev) => (prev === 'en' ? 'km' : prev === 'km' ? 'cn' : 'en'));
+    setLangSeq((n) => n + 1);
+  };
   const t = COPY[lang];
   const bi = (text: BiText) => text[lang];
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t, bi }}>
+    <LanguageContext.Provider value={{ lang, langSeq, setLang, toggleLang, t, bi }}>
       {children}
     </LanguageContext.Provider>
   );

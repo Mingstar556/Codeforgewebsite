@@ -18,10 +18,31 @@ function getRouteIndex(pathname: string): number {
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { pathname, hash } = useLocation();
-  const { t } = useLanguage();
+  const { t, langSeq } = useLanguage();
   const prevIndexRef = useRef<number>(getRouteIndex(pathname));
+  const prevPathnameRef = useRef<string>(pathname);
+  const prevLangSeqRef = useRef<number>(langSeq);
+  const transitionModeRef = useRef<'route' | 'lang'>('route');
+
   const currentIndex = getRouteIndex(pathname);
   const direction = currentIndex >= prevIndexRef.current ? 'right' : 'left';
+
+  if (pathname !== prevPathnameRef.current) {
+    transitionModeRef.current = 'route';
+    prevPathnameRef.current = pathname;
+  } else if (langSeq !== prevLangSeqRef.current) {
+    transitionModeRef.current = 'lang';
+    prevLangSeqRef.current = langSeq;
+  }
+
+  const mainAnimClass =
+    transitionModeRef.current === 'lang' && langSeq > 0
+      ? langSeq % 2 === 0
+        ? 'cf-lang-swap-a'
+        : 'cf-lang-swap-b'
+      : direction === 'right'
+        ? 'cf-page-enter-right'
+        : 'cf-page-enter-left';
 
   useEffect(() => {
     prevIndexRef.current = currentIndex;
@@ -81,6 +102,19 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         }}
       />
 
+      {/* Subtle spectrum sweep pulse on language switch (never remounts page) */}
+      {langSeq > 0 && (
+        <div
+          key={`lang-beam-${langSeq}`}
+          aria-hidden="true"
+          className="cf-lang-beam pointer-events-none fixed inset-x-0 top-0 z-[61] h-[2px]"
+          style={{
+            background:
+              'linear-gradient(90deg, transparent 0%, var(--cf-emerald) 30%, var(--cf-lime) 55%, var(--cf-cyan) 80%, transparent 100%)',
+          }}
+        />
+      )}
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[var(--cf-lime)] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-[#070b0d]"
@@ -94,9 +128,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <main
         key={pathname}
         id="main-content"
-        className={`relative z-10 flex-1 ${
-          direction === 'right' ? 'cf-page-enter-right' : 'cf-page-enter-left'
-        }`}
+        className={`relative z-10 flex-1 ${mainAnimClass}`}
       >
         {children}
       </main>

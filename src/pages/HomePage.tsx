@@ -16,6 +16,7 @@ import { ProjectsRailSection } from '../components/home/ProjectsRailSection';
 import { InsightsPreviewSection } from '../components/home/InsightsPreviewSection';
 import { ReadinessCheckSection } from '../components/home/ReadinessCheckSection';
 import { WarrantyCareSection } from '../components/home/WarrantyCareSection';
+import { BuildPackagesShowcase } from '../components/packages/BuildPackagesShowcase';
 import { CarePackagesSection } from '../components/home/CarePackagesSection';
 import { ClosingCtaSection } from '../components/home/ClosingCtaSection';
 
@@ -89,6 +90,7 @@ export default function HomePage() {
       <InsightsPreviewSection />
       <ReadinessCheckSection />
       <WarrantyCareSection />
+      <BuildPackagesShowcase variant="home" />
       <CarePackagesSection />
       <ClosingCtaSection />
     </div>
