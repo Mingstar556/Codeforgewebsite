@@ -522,21 +522,161 @@ html[lang='km'] h4 {
   animation: cf-route-beam-left 520ms var(--cf-ease-out) both;
 }
 
-/* Initial CodeForge Logo spin-in + jump & text slide-in + jump loader */
-@keyframes cf-loader-logo-spin-jump {
+/* Scoped scroll lock for PageLoader (never mutates inline style.overflow owned by MacBookEntrance) */
+html.cf-loader-lock,
+html.cf-loader-lock body {
+  overflow: hidden !important;
+  scrollbar-width: none;
+}
+
+html.cf-loader-lock::-webkit-scrollbar,
+html.cf-loader-lock body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Liquid Hex-Core Intro Loader ("Liquid Crucible") — driven by single JS rAF clock via data-phase */
+.cf-loader-display {
+  font-family: var(--cf-font-display);
+}
+
+.cf-loader-gradient {
+  background-image: var(--cf-gradient-spectrum);
+}
+
+@keyframes cf-loader-corner-in {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cf-loader-halo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cf-loader-droplet-in {
   0% {
     opacity: 0;
-    transform: translate3d(0, 34px, 0) scale(0.35) rotate(-360deg);
+    transform: translateX(90px) scaleX(0.5) scaleY(0.5);
   }
-  42% {
+  20% {
     opacity: 1;
-    transform: translate3d(0, -26px, 0) scale(1.14) rotate(12deg);
+    transform: translateX(82px) scaleX(1.34) scaleY(0.76);
   }
-  62% {
-    transform: translate3d(0, 4px, 0) scale(0.96) rotate(-4deg);
+  72% {
+    opacity: 1;
+    transform: translateX(58px) scaleX(1.12) scaleY(0.92);
   }
-  78% {
-    transform: translate3d(0, -10px, 0) scale(1.04) rotate(2deg);
+  100% {
+    opacity: 0;
+    transform: translateX(40px) scaleX(0.32) scaleY(0.32);
+  }
+}
+
+@keyframes cf-loader-impact-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  20% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes cf-loader-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  22% {
+    opacity: 0.58;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+}
+
+@keyframes cf-loader-wave-rear {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(180px, 0, 0);
+  }
+}
+
+@keyframes cf-loader-wave-front {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-140px, 0, 0);
+  }
+}
+
+@keyframes cf-loader-bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.7);
+  }
+  18% {
+    opacity: 0.92;
+    transform: translate3d(1px, -4px, 0) scale(1);
+  }
+  68% {
+    opacity: 0.78;
+    transform: translate3d(-2px, calc(var(--cf-b-rise, -28px) * 0.72), 0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(1px, var(--cf-b-rise, -28px), 0) scale(0);
+  }
+}
+
+@keyframes cf-loader-sheen-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  16% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(195px, 0, 0);
+  }
+}
+
+@keyframes cf-loader-logo-ignite {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.74) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.04) rotate(2deg);
+  }
+  80% {
+    transform: translate3d(0, 1px, 0) scale(0.994) rotate(-0.8deg);
   }
   100% {
     opacity: 1;
@@ -544,49 +684,296 @@ html[lang='km'] h4 {
   }
 }
 
-@keyframes cf-loader-text-slide-jump {
+@keyframes cf-loader-letter-in {
   0% {
     opacity: 0;
-    transform: translate3d(72px, 12px, 0) scale(0.92);
+    transform: translate3d(0, 108%, 0);
   }
-  45% {
+  70% {
     opacity: 1;
-    transform: translate3d(-4px, -14px, 0) scale(1.04);
-  }
-  68% {
-    transform: translate3d(0, 3px, 0) scale(0.99);
-  }
-  84% {
-    transform: translate3d(0, -5px, 0) scale(1.01);
+    transform: translate3d(0, -3%, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes cf-loader-bar-fill {
+@keyframes cf-loader-wordmark-sheen {
   0% {
-    transform: scaleX(0);
+    opacity: 0;
+    clip-path: polygon(-26% 0%, -6% 0%, -22% 100%, -42% 100%);
+  }
+  14% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0.96;
   }
   100% {
+    opacity: 0;
+    clip-path: polygon(118% 0%, 138% 0%, 122% 100%, 102% 100%);
+  }
+}
+
+@keyframes cf-loader-rule-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 0.9;
     transform: scaleX(1);
   }
 }
 
-.cf-loader-logo-wrap {
-  will-change: transform, opacity;
-  animation: cf-loader-logo-spin-jump 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes cf-loader-meta-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.cf-loader-text {
-  will-change: transform, opacity;
-  animation: cf-loader-text-slide-jump 920ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+@keyframes cf-loader-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
 }
 
-.cf-loader-bar {
+@keyframes cf-loader-wave-slip-front {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+@keyframes cf-loader-wave-slip-back {
+  from {
+    transform: translate3d(-25%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Base layer states (GPU will-change strictly scoped to ~6 high-cost layers) */
+.cf-loader-curtain {
+  transform: translate3d(0, 0, 0);
   will-change: transform;
-  animation: cf-loader-bar-fill 1180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 600ms cubic-bezier(0.55, 0, 0.18, 1);
+}
+
+.cf-loader-curtain-wave-back {
+  transform: translate3d(-25%, 0, 0);
+  will-change: transform;
+}
+
+.cf-loader-curtain-wave-front {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.cf-loader-stage {
+  will-change: transform;
+  transition: transform 560ms cubic-bezier(0.55, 0, 0.18, 1);
+}
+
+.cf-loader-telemetry {
+  transition: transform 540ms cubic-bezier(0.55, 0, 0.18, 1);
+}
+
+.cf-loader-bloom {
+  background: radial-gradient(
+    circle closest-side,
+    rgba(38, 207, 140, 0.24) 0%,
+    rgba(12, 192, 237, 0.1) 36%,
+    rgba(161, 225, 73, 0.05) 56%,
+    rgba(7, 11, 13, 0) 92%
+  );
+  opacity: 0.72;
+  transform: scale(0.84);
+  transition:
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms ease;
+}
+
+.cf-loader-corner {
+  animation: cf-loader-corner-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.cf-loader-halo {
+  transform-box: view-box;
+  transform-origin: 110px 110px;
+  animation: cf-loader-halo-in 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.cf-loader-droplet {
+  animation: cf-loader-droplet-in 380ms cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+
+.cf-loader-impact {
+  transform-box: view-box;
+  opacity: 0;
+  animation: cf-loader-impact-ring 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cf-loader-wave-rear {
+  will-change: transform;
+  animation: cf-loader-wave-rear 3100ms linear infinite;
+}
+
+.cf-loader-wave-front {
+  will-change: transform;
+  animation: cf-loader-wave-front 2050ms linear infinite;
+}
+
+.cf-loader-bubble {
+  animation: cf-loader-bubble-rise 1400ms ease-in-out infinite;
+}
+
+.cf-loader-dot {
+  animation: cf-loader-dot-pulse 900ms ease-in-out infinite;
+}
+
+/* Fill phase: vessel sits dead-center (transition: none prevents first-paint slide) */
+.cf-loader-vessel {
+  transform: translate3d(var(--cf-vx, 0px), var(--cf-vy, 0px), 0);
+  transition: none;
+}
+
+.cf-loader-wordmark,
+.cf-loader-sheen,
+.cf-loader-logo-ignite,
+.cf-loader-letter,
+.cf-loader-wordmark-sheen,
+.cf-loader-rule,
+.cf-loader-meta-domain,
+.cf-loader-meta-tagline,
+.cf-loader-ripple-ready {
+  opacity: 0;
+}
+
+/* Ignite -> Ready -> Exit: vessel glides smoothly into final lockup while brand reveals */
+.cf-loader-root[data-phase='ignite'] .cf-loader-vessel,
+.cf-loader-root[data-phase='ready'] .cf-loader-vessel,
+.cf-loader-root[data-phase='exit'] .cf-loader-vessel {
+  transform: translate3d(0, 0, 0);
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cf-loader-root[data-phase='ignite'] .cf-loader-bloom,
+.cf-loader-root[data-phase='ready'] .cf-loader-bloom,
+.cf-loader-root[data-phase='exit'] .cf-loader-bloom {
+  opacity: 1;
+  transform: scale(1.14);
+}
+
+.cf-loader-root[data-phase='ignite'] .cf-loader-wordmark,
+.cf-loader-root[data-phase='ready'] .cf-loader-wordmark,
+.cf-loader-root[data-phase='exit'] .cf-loader-wordmark {
+  opacity: 1;
+}
+
+.cf-loader-root[data-phase='ignite'] .cf-loader-sheen,
+.cf-loader-root[data-phase='ready'] .cf-loader-sheen,
+.cf-loader-root[data-phase='exit'] .cf-loader-sheen {
+  animation: cf-loader-sheen-sweep 640ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.cf-loader-root[data-phase='ignite'] .cf-loader-logo-ignite,
+.cf-loader-root[data-phase='ready'] .cf-loader-logo-ignite,
+.cf-loader-root[data-phase='exit'] .cf-loader-logo-ignite {
+  animation: cf-loader-logo-ignite 660ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.cf-loader-root[data-phase='ignite'] .cf-loader-letter,
+.cf-loader-root[data-phase='ready'] .cf-loader-letter,
+.cf-loader-root[data-phase='exit'] .cf-loader-letter {
+  animation: cf-loader-letter-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cf-loader-root[data-phase='ignite'] .cf-loader-wordmark-sheen,
+.cf-loader-root[data-phase='ready'] .cf-loader-wordmark-sheen,
+.cf-loader-root[data-phase='exit'] .cf-loader-wordmark-sheen {
+  animation: cf-loader-wordmark-sheen 500ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+}
+
+.cf-loader-root[data-phase='ignite'] .cf-loader-rule,
+.cf-loader-root[data-phase='ready'] .cf-loader-rule,
+.cf-loader-root[data-phase='exit'] .cf-loader-rule {
+  animation: cf-loader-rule-draw 360ms cubic-bezier(0.16, 1, 0.3, 1) 320ms both;
+}
+
+.cf-loader-root[data-phase='ignite'] .cf-loader-meta-domain,
+.cf-loader-root[data-phase='ready'] .cf-loader-meta-domain,
+.cf-loader-root[data-phase='exit'] .cf-loader-meta-domain {
+  animation: cf-loader-meta-in 320ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+}
+
+.cf-loader-root[data-phase='ignite'] .cf-loader-meta-tagline,
+.cf-loader-root[data-phase='ready'] .cf-loader-meta-tagline,
+.cf-loader-root[data-phase='exit'] .cf-loader-meta-tagline {
+  animation: cf-loader-meta-in 340ms cubic-bezier(0.16, 1, 0.3, 1) 440ms both;
+}
+
+/* Ready hold peak ripple */
+.cf-loader-root[data-phase='ready'] .cf-loader-ripple-ready,
+.cf-loader-root[data-phase='exit'] .cf-loader-ripple-ready {
+  transform-box: view-box;
+  transform-origin: 110px 110px;
+  animation: cf-loader-ripple 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Exit phase: crisp parallax wipe (no ghost fade); pause infinite ambient loops */
+.cf-loader-root[data-phase='exit'] .cf-loader-curtain {
+  transform: translate3d(0, calc(-100% - 172px), 0);
+}
+
+.cf-loader-root[data-phase='exit'] .cf-loader-curtain-wave-front {
+  animation: cf-loader-wave-slip-front 600ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+.cf-loader-root[data-phase='exit'] .cf-loader-curtain-wave-back {
+  animation: cf-loader-wave-slip-back 600ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+.cf-loader-root[data-phase='exit'] .cf-loader-stage {
+  transform: translate3d(0, -28px, 0);
+}
+
+.cf-loader-root[data-phase='exit'] .cf-loader-telemetry {
+  transform: translate3d(0, -18px, 0);
+}
+
+.cf-loader-root[data-phase='exit'] .cf-loader-wave-rear,
+.cf-loader-root[data-phase='exit'] .cf-loader-wave-front,
+.cf-loader-root[data-phase='exit'] .cf-loader-bubble,
+.cf-loader-root[data-phase='exit'] .cf-loader-dot {
+  animation-play-state: paused;
+}
+
+/* Compact landscape mobile viewports */
+@media (max-height: 520px) {
+  .cf-loader-vessel {
+    width: 128px;
+    height: 128px;
+  }
+
+  .cf-loader-telemetry {
+    margin-top: 1.25rem;
+  }
 }
 
 /* Liquid capsule transition with subtle spring overshoot */
@@ -613,9 +1000,9 @@ html[lang='km'] h4 {
   .cf-float-y,
   .cf-tile-drift,
   .cf-scan-sweep,
-  .cf-loader-logo-wrap,
-  .cf-loader-text,
-  .cf-loader-bar {
+  .cf-loader-root,
+  .cf-loader-root * {
     animation: none;
+    transition: none;
   }
 }
