@@ -571,11 +571,11 @@ export function buildPackagesJsonLd(lang: Lang) {
     '@type': 'Service',
     name: serviceName,
     description: serviceDesc,
-    url: 'https://codeforge.site/packages',
+    url: `${SITE.url}/packages`,
     provider: {
       '@type': 'Organization',
       name: SITE.brand,
-      url: 'https://codeforge.site/',
+      url: `${SITE.url}/`,
       email: SITE.contact.email,
       telephone: '+85560206666',
     },
@@ -592,7 +592,7 @@ export function buildPackagesJsonLd(lang: Lang) {
         price: plan.priceNumeric.toFixed(2),
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-        url: 'https://codeforge.site/packages#build-plans',
+        url: `${SITE.url}/packages#build-plans`,
       })),
     },
   };

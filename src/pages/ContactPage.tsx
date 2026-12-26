@@ -186,6 +186,9 @@ export default function ContactPage() {
                   <input
                     id="cf-name"
                     type="text"
+                    maxLength={100}
+                    autoComplete="name"
+                    autoCapitalize="words"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.contactPage.namePlaceholder}
@@ -247,6 +250,7 @@ export default function ContactPage() {
                   <textarea
                     id="cf-note"
                     rows={4}
+                    maxLength={1000}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder={t.contactPage.msgPlaceholder}

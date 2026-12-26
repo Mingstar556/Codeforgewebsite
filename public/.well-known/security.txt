@@ -1,0 +1,5 @@
+Contact: mailto:codeforgestar@gmail.com
+Contact: https://t.me/Mingstar01
+Preferred-Languages: en, km, zh
+Canonical: https://codeforgestar.site/.well-known/security.txt
+Expires: 2027-12-26T00:00:00.000Z

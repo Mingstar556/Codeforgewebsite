@@ -32,8 +32,8 @@ export const COPY = {
       headlineMid: 'INTO CONFIDENT',
       headlineAccent: 'BUYERS.',
       sub: 'I design and build fast, mobile-first websites for online shop owners and growing businesses — earning trust, cutting repetitive DMs, and backed by hosting, a 2-month warranty, and an optional Care Package.',
-      ctaPrimary: 'ចាប់ផ្តើម Project',
-      ctaSecondary: 'មើលស្នាដៃ',
+      ctaPrimary: 'Start a Project',
+      ctaSecondary: 'Explore My Work',
       microNote: 'Direct freelance developer & designer · Zero agency runaround',
     },
     contrast: {
@@ -230,7 +230,7 @@ export const COPY = {
       eyebrow: 'CARE PACKAGES',
       title: 'Keep your site fast, fixed, and growing.',
       sub: 'Pick a plan below to preview its coverage, then tap Send me a message to open Telegram with that plan prefilled.',
-      actionLabel: 'ផ្ញើសារមកខ្ញុំ',
+      actionLabel: 'Send me a message',
       selectedLabel: 'Selected plan',
       ctaHint: 'Opens Telegram @Mingstar01 with your chosen plan ready to send.',
       plans: [
@@ -306,8 +306,8 @@ export const COPY = {
       title: 'READY TO FORGE',
       titleAccent: 'YOUR WEBSITE?',
       sub: 'Tell me about your online shop or business. I reply directly — clear guidance, honest timelines, zero pressure.',
-      ctaPrimary: 'ឆាតតាម Telegram',
-      ctaSecondary: 'ទៅទំព័រទំនាក់ទំនង',
+      ctaPrimary: 'Message on Telegram',
+      ctaSecondary: 'Go to Contact Page',
     },
     footer: {
       summary: 'Freelance web developer & web designer crafting fast, modern, mobile-first websites for online shop owners and growing businesses.',
@@ -531,8 +531,8 @@ export const COPY = {
       headlineMid: 'ទៅជាអ្នកទិញ',
       headlineAccent: 'ដែលទុកចិត្ត។',
       sub: 'ខ្ញុំ Design និង Build Website ដើរលឿន Mobile-First សម្រាប់ម្ចាស់ Online Shop និងអាជីវកម្ម — បង្កើត Trust កាត់បន្ថយ DM ដដែលៗ រួមមាន Hosting, 2-Month Warranty និង Care Package ពេលក្រោយ។',
-      ctaPrimary: 'Start a Project',
-      ctaSecondary: 'Explore My Work',
+      ctaPrimary: 'ចាប់ផ្តើម Project',
+      ctaSecondary: 'មើលស្នាដៃ',
       microNote: 'Freelance Web Developer & Designer ផ្ទាល់ · ងាយស្រួលទំនាក់ទំនង',
     },
     contrast: {
@@ -729,7 +729,7 @@ export const COPY = {
       eyebrow: 'CARE PACKAGES',
       title: 'រក្សា Website ឲ្យលឿន ស្ថេរ និងរីកចម្រើន។',
       sub: 'ចុចជ្រើស Plan ខាងក្រោម រួចចុច Send me a message ដើម្បីបើក Telegram ជាមួយឈ្មោះ Plan រួចជាស្រេច។',
-      actionLabel: 'Send me a message',
+      actionLabel: 'ផ្ញើសារមកខ្ញុំ',
       selectedLabel: 'Plan ដែលបានជ្រើស',
       ctaHint: 'បើក Telegram @Mingstar01 ជាមួយឈ្មោះ Plan ដែលអ្នកជ្រើសរួចជាស្រេច។',
       plans: [
@@ -805,8 +805,8 @@ export const COPY = {
       title: 'ត្រៀមខ្លួនបង្កើត',
       titleAccent: 'WEBSITE របស់អ្នក?',
       sub: 'ប្រាប់ខ្ញុំពី Online Shop ឬ Business របស់អ្នក។ ខ្ញុំឆ្លើយផ្ទាល់ — ច្បាស់លាស់ ស្មោះត្រង់ គ្មានសម្ពាធ។',
-      ctaPrimary: 'Message on Telegram',
-      ctaSecondary: 'Go to Contact Page',
+      ctaPrimary: 'ឆាតតាម Telegram',
+      ctaSecondary: 'ទៅទំព័រទំនាក់ទំនង',
     },
     footer: {
       summary: 'Freelance Web Developer & Web Designer បង្កើត Website លឿន ទំនើប និង Mobile-First សម្រាប់ម្ចាស់ Online Shop និង Business Owners។',
