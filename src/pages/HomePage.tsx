@@ -26,12 +26,11 @@ export default function HomePage() {
   const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let active = true;
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        // Universal GSAP scroll rise-up reveal across all marked blocks
+        // Universal GSAP scroll rise-up reveal across all marked blocks (runs once on mount)
         gsap.utils.toArray<HTMLElement>('[data-rise]').forEach((el) => {
           gsap.from(el, {
             y: 44,
@@ -51,6 +50,14 @@ export default function HomePage() {
       return () => ctx.revert();
     });
 
+    return () => {
+      mm.revert();
+    };
+  }, []);
+
+  // Re-measure ScrollTrigger positions after language/font changes without re-hiding revealed sections.
+  useEffect(() => {
+    let active = true;
     const id = window.setTimeout(() => {
       document.fonts?.ready.then(() => {
         if (active) ScrollTrigger.refresh();
@@ -60,14 +67,13 @@ export default function HomePage() {
     return () => {
       active = false;
       window.clearTimeout(id);
-      mm.revert();
     };
   }, [lang]);
 
   return (
     <div ref={pageRef}>
       <SeoHead
-        title="codeforge.site — Freelance Web Developer & Designer"
+        title="CodeForge — Freelance Web Developer & Designer"
         description="Fast, modern, mobile-first websites for online shop owners and growing businesses. Build, 2-month warranty, hosting, and optional care package."
       />
       <MacBookEntrance />

@@ -83,7 +83,7 @@ export function KineticTypeBand() {
       </svg>
 
       <div className="relative z-10 mx-auto mb-8 flex max-w-[var(--cf-max-w)] items-center justify-between px-5 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--cf-ink-muted)] sm:px-8">
-        <span className="text-[var(--cf-lime)]">codeforge.site // kinetic stage</span>
+        <span className="text-[var(--cf-lime)]">BUILT FOR TRUST &amp; SPEED</span>
         <span className="hidden sm:inline">Scroll to steer motion</span>
       </div>
 

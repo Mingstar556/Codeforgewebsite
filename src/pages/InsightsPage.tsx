@@ -31,7 +31,11 @@ export default function InsightsPage() {
             subtitle={t.insightsPage.sub}
           />
 
-          <div className="cf-no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2">
+          <div
+            className="cf-no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2"
+            role="group"
+            aria-label="Filter insights by category"
+          >
             {t.insightsPage.filters.map((item) => {
               const active = filter === item.id;
               return (

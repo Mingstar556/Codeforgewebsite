@@ -23,9 +23,7 @@ export function LangToggle({ compact = false }: { compact?: boolean }) {
           type="button"
           onClick={() => setLang(opt.code)}
           aria-pressed={lang === opt.code}
-          className={`h-7 rounded-full font-semibold leading-none transition-colors duration-150 cursor-pointer ${
-            compact ? 'px-1.5' : 'px-2'
-          } ${
+          className={`${compact ? 'min-h-8 px-2' : 'min-h-9 px-2.5'} rounded-full font-semibold leading-none transition-colors duration-150 cursor-pointer ${
             lang === opt.code
               ? 'bg-[var(--cf-lime)] text-[#070b0d]'
               : 'text-[var(--cf-ink-muted)] hover:text-[var(--cf-ink)]'

@@ -1,11 +1,27 @@
 import { PROJECTS, type BiText, type ProjectItem } from '../../data/projects';
 
-export interface BookCategorySpread {
+export interface BookCategoryChapter {
   id: ProjectItem['category'];
   label: BiText;
   accent: string;
   chapterNum: string;
   projects: ProjectItem[];
+  firstSpreadIndex: number;
+}
+
+export interface BookSpread {
+  id: string;
+  categoryId: ProjectItem['category'];
+  label: BiText;
+  accent: string;
+  chapterNum: string;
+  /** Always 1 or 2 projects rendered as left & right pages */
+  projects: ProjectItem[];
+  /** Absolute 1-based page number of the left page */
+  leftPageNumber: number;
+  /** Whether this spread is a continuation inside the same category */
+  partIndex: number;
+  partCount: number;
 }
 
 const CATEGORY_ORDER: {
@@ -40,27 +56,63 @@ const CATEGORY_ORDER: {
   },
 ];
 
-export const BOOK_SPREADS: BookCategorySpread[] = CATEGORY_ORDER.map((cat) => ({
-  ...cat,
-  projects: PROJECTS.filter((p) => p.category === cat.id),
-})).filter((spread) => spread.projects.length > 0);
+// Build 2-project spreads per category so NO project is ever dropped when a category has 3+ builds!
+export const BOOK_SPREADS: BookSpread[] = [];
+export const BOOK_CHAPTERS: BookCategoryChapter[] = [];
+
+let runningPage = 1;
+for (const cat of CATEGORY_ORDER) {
+  const catProjects = PROJECTS.filter((p) => p.category === cat.id);
+  if (catProjects.length === 0) continue;
+
+  const firstSpreadIndex = BOOK_SPREADS.length;
+  const partCount = Math.ceil(catProjects.length / 2);
+
+  for (let i = 0; i < catProjects.length; i += 2) {
+    const slice = catProjects.slice(i, i + 2);
+    const partIndex = Math.floor(i / 2);
+    BOOK_SPREADS.push({
+      id: partCount > 1 ? `${cat.id}-${partIndex + 1}` : cat.id,
+      categoryId: cat.id,
+      label: cat.label,
+      accent: cat.accent,
+      chapterNum: cat.chapterNum,
+      projects: slice,
+      leftPageNumber: runningPage,
+      partIndex,
+      partCount,
+    });
+    runningPage += slice.length;
+  }
+
+  BOOK_CHAPTERS.push({
+    ...cat,
+    projects: catProjects,
+    firstSpreadIndex,
+  });
+}
 
 export interface BookMobilePage {
   project: ProjectItem;
+  categoryId: ProjectItem['category'];
   categoryLabel: BiText;
   chapterNum: string;
+  chapterIndex: number;
   pageNumber: number;
   spreadIndex: number;
 }
 
 export const BOOK_PAGES: BookMobilePage[] = (() => {
   const pages: BookMobilePage[] = [];
-  BOOK_SPREADS.forEach((spread, spreadIndex) => {
-    spread.projects.forEach((project) => {
+  BOOK_CHAPTERS.forEach((chapter, chapterIndex) => {
+    chapter.projects.forEach((project, projectIdx) => {
+      const spreadIndex = chapter.firstSpreadIndex + Math.floor(projectIdx / 2);
       pages.push({
         project,
-        categoryLabel: spread.label,
-        chapterNum: spread.chapterNum,
+        categoryId: chapter.id,
+        categoryLabel: chapter.label,
+        chapterNum: chapter.chapterNum,
+        chapterIndex,
         pageNumber: pages.length + 1,
         spreadIndex,
       });

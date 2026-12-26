@@ -96,7 +96,7 @@ export const ARTICLES: ArticleItem[] = [
     typeLabel: { en: 'Case Study', km: 'Case Study', cn: '案例研究' },
     title: {
       en: 'Case Study Blueprint: Turning a Chat-Based Shop Into a Fast Mobile Storefront',
-      km: 'Case Study: បម្លែង Online Shop ពីការលក់តាម Chat មកជា Mobile Storefront ដើរលឿន',
+      km: 'Case Study Blueprint: បម្លែង Online Shop ពីការលក់តាម Chat មកជា Mobile Storefront ដើរលឿន',
       cn: '案例蓝图：将私信小店升级为高速移动电商网站',
     },
     excerpt: {
@@ -132,8 +132,8 @@ export const ARTICLES: ArticleItem[] = [
           cn: '改造前：链接分散，新客犹豫不决',
         },
         body: {
-          en: 'In a typical concept showcase, the online shop relied entirely on scrolling feeds. New visitors arriving from a boosted video had to hunt for current arrivals, check comments to guess availability, and message blindly to ask how ordering worked.',
-          km: 'ក្នុង Concept Showcase ទូទៅ ហាងពឹងលើ Social Feed ទាំងស្រុង។ ភ្ញៀវថ្មីចុចចូលពី Ads ត្រូវអង្គុយរកទំនិញថ្មីៗ អាន Comment ស្មាន Stock និងឆាតសួររបៀប Order ពីដំបូង។',
+          en: 'Consider a typical clothing shop that relies entirely on scrolling social feeds. New visitors arriving from a boosted video have to hunt for current arrivals, check comments to guess availability, and message blindly to ask how ordering works.',
+          km: 'ហាងសម្លៀកបំពាក់ទូទៅពឹងលើ Social Feed ទាំងស្រុង។ ភ្ញៀវថ្មីចុចចូលពី Ads ត្រូវអង្គុយរកទំនិញថ្មីៗ អាន Comment ស្មាន Stock និងឆាតសួររបៀប Order ពីដំបូង។',
           cn: '在典型的概念演示中，网店完全依赖信息流动态。从推广视频进来的新访客不得不翻找新款、翻评论猜库存，再盲发私信询问下单方式。',
         },
       },
@@ -156,8 +156,8 @@ export const ARTICLES: ArticleItem[] = [
           cn: '效果：店主接单更从容，买家下单更顺畅',
         },
         body: {
-          en: 'Note: this is an illustrative concept blueprint, not a fabricated client claim. When applied to real shops, the goal stays simple — cut repetitive admin work, look far sharper than competitors, and protect your investment with a 2-month launch warranty.',
-          km: 'ចំណាំ៖ នេះជា Concept Blueprint សម្រាប់បង្ហាញដំណើរការ មិនមែនលទ្ធផលប្រឌិតទេ។ គោលដៅគឺកាត់បន្ថយការងារឆ្លើយ Chat ដដែលៗ មើលទៅ Professional ជាងគូប្រកួត និងមាន 2-Month Warranty ការពារ។',
+          en: 'This blueprint shows the structure CodeForge applies to real shops — cut repetitive admin work, look far sharper than competitors, and protect your investment with a 2-month launch warranty.',
+          km: 'Blueprint នេះបង្ហាញពីរចនាសម្ព័ន្ធដែល CodeForge ប្រើសម្រាប់ហាងពិតៗ — កាត់បន្ថយការងារឆ្លើយ Chat ដដែលៗ មើលទៅ Professional ជាងគូប្រកួត និងមាន 2-Month Warranty ការពារ។',
           cn: '说明：此为示例概念蓝图，而非虚构客户数据。落地到真实店铺时，目标很纯粹——减少重复客服工作、呈现优于同行的专业形象，并提供 2 个月上线质保。',
         },
       },
@@ -217,7 +217,7 @@ export const ARTICLES: ArticleItem[] = [
           cn: '每个 CodeForge 项目默认包含什么',
         },
         body: {
-          en: 'Every project comes with full build delivery, clean hosting setup so your domain and SSL stay secure, and a 2-month warranty window. If a real visitor hits a glitch or you catch a small spacing fix after going live, I take care of it.',
+          en: 'Every project comes with full build delivery, clean hosting setup so your domain and SSL stay secure, and a 2-month warranty window. If a real visitor hits a glitch or you spot a small spacing issue after going live, I take care of it.',
           km: 'Project នីមួយៗរួមបញ្ចូលការ Build ពេញលេញ, Hosting & SSL Setup រួចរាល់ និង 2-Month Warranty។ បើមាន Glitch ឬត្រូវកែ Layout តូចៗក្រោយ Go Live ខ្ញុំជួយដោះស្រាយជូន។',
           cn: '每个项目都包含完整开发交付、清晰的托管与 SSL 安全配置，以及 2 个月质保期。上线后如遇真实访客反馈的异常或细节间距调整，我都会负责跟进解决。',
         },
@@ -305,6 +305,18 @@ export const ARTICLES: ArticleItem[] = [
           en: 'Putting Telegram, phone, email, and clear operating info in easy reach turns silent browsers into active conversations — especially for local business owners who value personal relationships.',
           km: 'ដាក់ Telegram, Phone និង Email ឲ្យងាយចុច ជួយបម្លែងអ្នកមើលស្ងាត់ៗទៅជាការសន្ទនាទិញលក់ពិតប្រាកដ។',
           cn: '把 Telegram、电话、邮箱与清晰的营业信息放在触手可及的位置，能把静默访客转化为真实对话——这对重视人情与信任的本地商户尤其重要。',
+        },
+      },
+      {
+        heading: {
+          en: '4. Does this brand look active, real, and safe to buy from?',
+          km: '4. តើ Brand នេះមើលទៅ Active ពិតប្រាកដ និងមានសុវត្ថិភាពក្នុងការទិញទេ?',
+          cn: '4. 这个品牌看起来活跃、真实、值得放心下单吗？',
+        },
+        body: {
+          en: 'Consistent visual branding, real product photos, clear warranty or exchange notes, and a live custom domain remove the final hesitation between browsing and ordering.',
+          km: 'Branding ស្របគ្នា រូបភាពទំនិញពិត ព័ត៌មាន Warranty ឬការដូរទំនិញច្បាស់ និង Domain ផ្ទាល់ខ្លួន ជួយដកចេញការស្ទាក់ស្ទើរចុងក្រោយមុនពេល Order។',
+          cn: '统一的品牌视觉、真实的商品实拍、清晰的质保与退换说明，加上独立域名，能消除访客从浏览到下单前的最后顾虑。',
         },
       },
     ],

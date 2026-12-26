@@ -6,22 +6,33 @@ import { SeoHead } from '../components/ui/SeoHead';
 import { SectionHeading } from '../components/ui/SectionHeading';
 
 export default function ContactPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [name, setName] = useState('');
-  const [businessTypeIdx, setBusinessTypeIdx] = useState(0);
-  const [goalIdx, setGoalIdx] = useState(0);
-  const businessType = t.contactPage.bizOptions[businessTypeIdx] ?? t.contactPage.bizOptions[0];
-  const goal = t.contactPage.goalOptions[goalIdx] ?? t.contactPage.goalOptions[0];
+  const [bizIndex, setBizIndex] = useState(0);
+  const [goalIndex, setGoalIndex] = useState(0);
   const [note, setNote] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const brief = [
-    'Hi CodeForge!',
-    name.trim() ? `Name / Shop: ${name.trim()}` : null,
-    `Business Type: ${businessType}`,
-    `Goal: ${goal}`,
-    note.trim() ? `Details: ${note.trim()}` : null,
-  ]
+  const businessType = t.contactPage.bizOptions[bizIndex] ?? t.contactPage.bizOptions[0];
+  const goal = t.contactPage.goalOptions[goalIndex] ?? t.contactPage.goalOptions[0];
+
+  const brief = (
+    lang === 'km'
+      ? [
+          'សួស្តី CodeForge!',
+          name.trim() ? `ឈ្មោះ / ហាង: ${name.trim()}` : null,
+          `ប្រភេទអាជីវកម្ម: ${businessType}`,
+          `គោលដៅ: ${goal}`,
+          note.trim() ? `ព័ត៌មានបន្ថែម: ${note.trim()}` : null,
+        ]
+      : [
+          'Hi CodeForge!',
+          name.trim() ? `Name / Shop: ${name.trim()}` : null,
+          `Business Type: ${businessType}`,
+          `Goal: ${goal}`,
+          note.trim() ? `Details: ${note.trim()}` : null,
+        ]
+  )
     .filter(Boolean)
     .join('\n');
 
@@ -178,7 +189,7 @@ export default function ContactPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.contactPage.namePlaceholder}
-                    className="w-full rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] px-4 py-3 text-sm text-[var(--cf-ink)] placeholder:text-[var(--cf-ink-muted)]/60 focus:border-[var(--cf-lime)] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] px-4 py-3 text-sm text-[var(--cf-ink)] placeholder:text-[var(--cf-ink-muted)]/80 focus:border-[var(--cf-lime)] focus:outline-none"
                   />
                 </div>
 
@@ -192,8 +203,8 @@ export default function ContactPage() {
                     </label>
                     <select
                       id="cf-biz"
-                      value={businessTypeIdx}
-                      onChange={(e) => setBusinessTypeIdx(Number(e.target.value))}
+                      value={bizIndex}
+                      onChange={(e) => setBizIndex(Number(e.target.value))}
                       className="w-full rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] px-4 py-3 text-sm text-[var(--cf-ink)] focus:border-[var(--cf-lime)] focus:outline-none"
                     >
                       {t.contactPage.bizOptions.map((opt, idx) => (
@@ -213,8 +224,8 @@ export default function ContactPage() {
                     </label>
                     <select
                       id="cf-goal"
-                      value={goalIdx}
-                      onChange={(e) => setGoalIdx(Number(e.target.value))}
+                      value={goalIndex}
+                      onChange={(e) => setGoalIndex(Number(e.target.value))}
                       className="w-full rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] px-4 py-3 text-sm text-[var(--cf-ink)] focus:border-[var(--cf-lime)] focus:outline-none"
                     >
                       {t.contactPage.goalOptions.map((opt, idx) => (
@@ -239,7 +250,7 @@ export default function ContactPage() {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder={t.contactPage.msgPlaceholder}
-                    className="w-full rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] px-4 py-3 text-sm text-[var(--cf-ink)] placeholder:text-[var(--cf-ink-muted)]/60 focus:border-[var(--cf-lime)] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] px-4 py-3 text-sm text-[var(--cf-ink)] placeholder:text-[var(--cf-ink-muted)]/80 focus:border-[var(--cf-lime)] focus:outline-none"
                   />
                 </div>
 
@@ -248,7 +259,7 @@ export default function ContactPage() {
                     href={buildTelegramLink(brief)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--cf-lime)] px-5 py-3 text-sm font-bold text-[#070b0d] transition-transform hover:-translate-y-0.5 hover:bg-[var(--cf-lime-soft)]"
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--cf-lime)] px-5 py-3 text-sm font-bold text-[#070b0d] transition-transform hover:-translate-y-0.5 hover:bg-[var(--cf-lime-soft)] sm:w-auto sm:flex-1"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     <span>{t.contactPage.sendTelegram}</span>

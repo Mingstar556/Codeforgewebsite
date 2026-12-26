@@ -6,7 +6,7 @@ import { SectionHeading } from '../ui/SectionHeading';
 import { HoverButton } from '../ui/HoverButton';
 
 export function CarePackagesSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const plans = t.carePackages.plans;
   const [selectedId, setSelectedId] = useState<string>(plans[2]?.id ?? plans[0].id);
 
@@ -18,7 +18,9 @@ export function CarePackagesSection() {
   const accent = selectedPlan.accent;
 
   const telegramHref = buildTelegramLink(
-    `Hi CodeForge! I'm interested in the ${selectedPlan.name} (${selectedPlan.price}${selectedPlan.period}) care package.`,
+    lang === 'km'
+      ? `សួស្តី CodeForge! ខ្ញុំចាប់អារម្មណ៍លើកញ្ចប់ ${selectedPlan.name} (${selectedPlan.price}${selectedPlan.period})។`
+      : `Hi CodeForge! I'm interested in the ${selectedPlan.name} (${selectedPlan.price}${selectedPlan.period}) care package.`,
   );
 
   // Move ambient background glow horizontally across the showcase as selection changes (GPU transform only).
@@ -107,9 +109,9 @@ export function CarePackagesSection() {
             aria-hidden="true"
           />
 
-          {/* 4 selectable care bundle cards (2x2 on phones, 4-col on xl) */}
+          {/* 4 selectable care bundle cards (1-col on phones, 2-col on sm, 4-col on xl) */}
           <div
-            className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4"
+            className="relative z-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
             role="group"
             aria-label={t.carePackages.eyebrow}
           >
@@ -121,7 +123,7 @@ export function CarePackagesSection() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedId(plan.id)}
-                  className="group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-3 text-left transition-all duration-200 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 sm:rounded-2xl sm:p-6 md:hover:-translate-y-1.5"
+                  className="group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-4 text-left transition-all duration-200 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 sm:rounded-2xl sm:p-6 md:hover:-translate-y-1.5"
                   style={{
                     borderColor: isSelected ? plan.accent : 'var(--cf-border)',
                     backgroundColor: isSelected ? '#101d21' : 'var(--cf-bg-elevated)',
@@ -143,7 +145,7 @@ export function CarePackagesSection() {
                   <div className="min-w-0">
                     <div className="flex items-center justify-between gap-1.5">
                       <span
-                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.18em]"
+                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] sm:py-1 sm:tracking-[0.18em]"
                         style={
                           isSelected
                             ? { backgroundColor: plan.accent, color: '#070b0d' }
@@ -158,7 +160,7 @@ export function CarePackagesSection() {
                       </span>
 
                       <span
-                        className={`h-2 w-2 shrink-0 rounded-full border transition-all duration-300 sm:h-2.5 sm:w-2.5 ${
+                        className={`h-2.5 w-2.5 shrink-0 rounded-full border transition-all duration-300 ${
                           isSelected ? 'scale-110' : 'border-[var(--cf-border-strong)] bg-transparent'
                         }`}
                         style={
@@ -174,34 +176,34 @@ export function CarePackagesSection() {
                       />
                     </div>
 
-                    <h3 className="mt-2.5 text-sm font-bold leading-tight text-[var(--cf-ink)] sm:mt-4 sm:text-xl">
+                    <h3 className="mt-3 text-lg font-bold leading-tight text-[var(--cf-ink)] sm:mt-4 sm:text-xl">
                       {plan.name}
                     </h3>
 
-                    <div className="mt-1 flex flex-wrap items-baseline gap-x-1 gap-y-0 tabular-nums sm:mt-2 sm:gap-1.5">
+                    <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0 tabular-nums sm:mt-2">
                       <span
                         className="font-[var(--cf-font-display)] text-2xl font-bold tracking-tight sm:text-3xl"
                         style={{ color: isSelected ? plan.accent : 'var(--cf-ink)' }}
                       >
                         {plan.price}
                       </span>
-                      <span className="text-[11px] text-[var(--cf-ink-muted)] sm:text-sm">
+                      <span className="text-xs text-[var(--cf-ink-muted)] sm:text-sm">
                         {plan.period}
                       </span>
                     </div>
 
-                    <p className="mt-1.5 hidden text-sm leading-relaxed text-[var(--cf-ink-soft)] sm:mt-2.5 sm:block">
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--cf-ink-soft)] sm:mt-2.5 sm:text-sm">
                       {plan.tagline}
                     </p>
 
-                    <ul className="mt-3 space-y-1.5 border-t border-white/[0.08] pt-3 sm:mt-5 sm:space-y-2.5 sm:pt-5">
+                    <ul className="mt-3.5 space-y-2 border-t border-white/[0.08] pt-3.5 sm:mt-5 sm:space-y-2.5 sm:pt-5">
                       {plan.features.map((feature) => (
                         <li
                           key={feature}
-                          className="flex min-w-0 items-start gap-1.5 text-[11px] leading-snug text-[var(--cf-ink-soft)] sm:gap-2.5 sm:text-sm sm:leading-normal"
+                          className="flex min-w-0 items-start gap-2 text-xs leading-snug text-[var(--cf-ink-soft)] sm:gap-2.5 sm:text-sm sm:leading-normal"
                         >
                           <Check
-                            className="mt-0.5 h-3 w-3 shrink-0 transition-colors duration-200 sm:h-4 sm:w-4"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 transition-colors duration-200 sm:h-4 sm:w-4"
                             style={{ color: isSelected ? plan.accent : 'var(--cf-emerald)' }}
                             aria-hidden="true"
                           />

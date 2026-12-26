@@ -91,8 +91,7 @@ export function FeatureBandSection() {
           ))}
         </div>
 
-        {/* Keep heading helper imported only where used — clean subtle footer line */}
-        <div className="mt-6 flex items-center justify-between border-t border-[#070b0d]/15 pt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#070b0d]/70">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#070b0d]/75 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/90">
           <span>CodeForge Guarantee</span>
           <span>Build · 2-Mo Warranty · Hosting</span>
         </div>

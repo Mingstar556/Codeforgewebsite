@@ -6,7 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { SeoHead } from '../components/ui/SeoHead';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { HoverButton } from '../components/ui/HoverButton';
-import { BOOK_SPREADS } from '../components/work/bookCategories';
+import { BOOK_CHAPTERS } from '../components/work/bookCategories';
 import { ClosedBookTrigger } from '../components/work/ClosedBookTrigger';
 import { PortfolioBookOverlay } from '../components/work/PortfolioBookOverlay';
 
@@ -31,7 +31,7 @@ export default function WorkPage() {
   return (
     <>
       <SeoHead
-        title="My Work — codeforge.site"
+        title="My Work — CodeForge"
         description="Flip through CodeForge's interactive Portfolio Book of real shipped websites organized by category."
       />
 
@@ -92,28 +92,28 @@ export default function WorkPage() {
               <ClosedBookTrigger
                 onOpen={() => openChapter(0)}
                 totalProjects={PROJECTS.length}
-                totalChapters={BOOK_SPREADS.length}
+                totalChapters={BOOK_CHAPTERS.length}
               />
 
               <div className="mt-10 grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {BOOK_SPREADS.map((spread, idx) => (
+                {BOOK_CHAPTERS.map((chapter) => (
                   <button
-                    key={spread.id}
+                    key={chapter.id}
                     type="button"
-                    onClick={() => openChapter(idx)}
+                    onClick={() => openChapter(chapter.firstSpreadIndex)}
                     className="cf-card-hover group flex flex-col items-start rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-5 text-left cursor-pointer"
                   >
                     <span
                       className="font-[var(--cf-font-display)] text-3xl font-bold"
-                      style={{ color: spread.accent }}
+                      style={{ color: chapter.accent }}
                     >
-                      {spread.chapterNum}
+                      {chapter.chapterNum}
                     </span>
                     <h2 className="mt-3 text-lg font-bold text-[var(--cf-ink)] transition-colors group-hover:text-[var(--cf-lime)]">
-                      {bi(spread.label)}
+                      {bi(chapter.label)}
                     </h2>
                     <p className="mt-1 text-xs text-[var(--cf-ink-muted)]">
-                      {spread.projects.map((p) => p.title).join(' · ')}
+                      {chapter.projects.map((p) => p.title).join(' · ')}
                     </p>
                   </button>
                 ))}
@@ -122,7 +122,11 @@ export default function WorkPage() {
           ) : (
             <>
               {/* Category filter pills */}
-              <div className="cf-no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2">
+              <div
+                className="cf-no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2"
+                role="group"
+                aria-label="Filter work by category"
+              >
                 {t.workPage.filters.map((item) => {
                   const active = filter === item.id;
                   return (
@@ -161,11 +165,11 @@ export default function WorkPage() {
                         className="cf-img-zoom h-full w-full object-cover"
                       />
                       <div className="absolute inset-x-4 top-3 flex items-center justify-between">
-                        <span className="rounded-full border border-white/15 bg-black/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--cf-ink)] backdrop-blur-sm">
+                        <span className="rounded-full border border-white/15 bg-black/75 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--cf-ink)]">
                           {bi(project.badge)}
                         </span>
                         <span
-                          className="rounded-full bg-black/65 px-2.5 py-0.5 font-[var(--cf-font-display)] text-sm font-bold backdrop-blur-sm"
+                          className="rounded-full bg-black/75 px-2.5 py-0.5 font-[var(--cf-font-display)] text-sm font-bold"
                           style={{ color: project.accent }}
                         >
                           {project.index}
@@ -206,7 +210,7 @@ export default function WorkPage() {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Open live site for ${project.title}`}
-                              className="inline-flex h-8 items-center gap-1 rounded-full border border-[rgba(161,225,73,0.45)] bg-[rgba(161,225,73,0.12)] px-3 text-[11px] font-bold text-[var(--cf-lime)] transition-transform hover:scale-105 hover:bg-[var(--cf-lime)] hover:text-[#070b0d]"
+                              className="inline-flex h-9 items-center gap-1 rounded-full border border-[rgba(161,225,73,0.45)] bg-[rgba(161,225,73,0.12)] px-3 text-[11px] font-bold text-[var(--cf-lime)] transition-transform hover:scale-105 hover:bg-[var(--cf-lime)] hover:text-[#070b0d]"
                             >
                               <span>Live</span>
                               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -218,7 +222,7 @@ export default function WorkPage() {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Open GitHub repo for ${project.title}`}
-                              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--cf-border)] bg-[#070b0d] text-[var(--cf-ink-soft)] transition-transform hover:scale-110 hover:border-[var(--cf-lime)] hover:text-[var(--cf-lime)]"
+                              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--cf-border)] bg-[#070b0d] text-[var(--cf-ink-soft)] transition-transform hover:scale-110 hover:border-[var(--cf-lime)] hover:text-[var(--cf-lime)]"
                             >
                               <Github className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>

@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, type PointerEvent } from 'react';
 import { ArrowUpRight, CheckCircle2, MessageCircle, ShieldCheck, Sparkles, TrendingUp, Zap } from 'lucide-react';
 import type { ProjectItem } from '../../data/projects';
 
@@ -19,28 +19,55 @@ interface PhoneMockupProps {
 
 export function PhoneMockup({ mode = 'hero', project, className = '' }: PhoneMockupProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, scale: 1, sx: 50, sy: 30, hovering: false });
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const sheenRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef(0);
+  const latestRef = useRef({ rx: 0, ry: 0, scale: 1, sx: 50, sy: 30, hovering: false });
+
+  useEffect(() => () => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+  }, []);
+
+  const scheduleApply = () => {
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const { rx, ry, scale, sx, sy, hovering } = latestRef.current;
+      if (bodyRef.current) {
+        bodyRef.current.style.transition = hovering
+          ? 'transform 130ms ease-out'
+          : 'transform 720ms cubic-bezier(0.16, 1, 0.3, 1)';
+        bodyRef.current.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale})`;
+      }
+      if (sheenRef.current) {
+        sheenRef.current.style.opacity = hovering ? '1' : '0';
+        if (hovering) {
+          sheenRef.current.style.background = `radial-gradient(240px circle at ${sx}% ${sy}%, rgba(161,225,73,0.18), rgba(255,255,255,0.06) 40%, transparent 72%)`;
+        }
+      }
+    });
+  };
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse' || !wrapRef.current) return;
     const rect = wrapRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    // Pronounced smooth 3D tilt on hover (compositor-safe transform only)
-    const ry = (px - 0.5) * 34; // ±17deg
-    const rx = -(py - 0.5) * 26; // ±13deg
-    setTilt({
-      rx,
-      ry,
+    // Pronounced smooth 3D tilt on hover (direct DOM + rAF, zero React re-renders)
+    latestRef.current = {
+      ry: (px - 0.5) * 34,
+      rx: -(py - 0.5) * 26,
       scale: 1.045,
       sx: px * 100,
       sy: py * 100,
       hovering: true,
-    });
+    };
+    scheduleApply();
   };
 
   const handlePointerLeave = () => {
-    setTilt({ rx: 0, ry: 0, scale: 1, sx: 50, sy: 30, hovering: false });
+    latestRef.current = { rx: 0, ry: 0, scale: 1, sx: 50, sy: 30, hovering: false };
+    scheduleApply();
   };
 
   return (
@@ -52,23 +79,21 @@ export function PhoneMockup({ mode = 'hero', project, className = '' }: PhoneMoc
       className={`mx-auto w-[272px] sm:w-[294px] ${className}`}
     >
       <div
+        ref={bodyRef}
         className="relative w-full rounded-[42px] border-[6px] border-[#263238] bg-[#06090b] p-2.5 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.88)]"
         style={{
           transformStyle: 'preserve-3d',
-          willChange: 'transform',
-          transform: `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) scale(${tilt.scale})`,
-          transition: tilt.hovering
-            ? 'transform 130ms ease-out'
-            : 'transform 720ms cubic-bezier(0.16, 1, 0.3, 1)',
+          transform: 'rotateX(0deg) rotateY(0deg) scale(1)',
+          transition: 'transform 720ms cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
         {/* Subtle glass specular sheen responding to cursor */}
         <div
+          ref={sheenRef}
           className="pointer-events-none absolute inset-0 z-30 rounded-[36px]"
           style={{
-            opacity: tilt.hovering ? 1 : 0,
+            opacity: 0,
             transition: 'opacity 260ms ease',
-            background: `radial-gradient(240px circle at ${tilt.sx}% ${tilt.sy}%, rgba(161,225,73,0.18), rgba(255,255,255,0.06) 40%, transparent 72%)`,
           }}
           aria-hidden="true"
         />

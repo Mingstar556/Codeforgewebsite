@@ -18,7 +18,7 @@ export function WarrantyCareSection() {
           />
         </div>
 
-        {/* Scope cards — strictly NO price tags anywhere */}
+        {/* Scope overview cards — optional fixed Care Packages sit in the section below */}
         <div data-rise className="mt-8 grid gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-3">
           {t.warranty.tiers.map((tier, idx) => {
             const highlight = idx === 1;

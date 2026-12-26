@@ -3,7 +3,7 @@ import { PROJECTS } from '../../data/projects';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { SectionHeading } from '../ui/SectionHeading';
 import { HoverButton } from '../ui/HoverButton';
-import { BOOK_SPREADS } from '../work/bookCategories';
+import { BOOK_CHAPTERS } from '../work/bookCategories';
 import { ClosedBookTrigger } from '../work/ClosedBookTrigger';
 import { PortfolioBookOverlay } from '../work/PortfolioBookOverlay';
 
@@ -84,7 +84,7 @@ export function ProjectsRailSection() {
           <ClosedBookTrigger
             onOpen={() => openAtChapter(0)}
             totalProjects={PROJECTS.length}
-            totalChapters={BOOK_SPREADS.length}
+            totalChapters={BOOK_CHAPTERS.length}
           />
         </div>
 
@@ -93,19 +93,19 @@ export function ProjectsRailSection() {
           className="mt-10 flex flex-wrap items-center justify-center gap-2.5"
           data-rise
         >
-          {BOOK_SPREADS.map((spread, idx) => (
+          {BOOK_CHAPTERS.map((chapter) => (
             <button
-              key={spread.id}
+              key={chapter.id}
               type="button"
-              onClick={() => openAtChapter(idx)}
+              onClick={() => openAtChapter(chapter.firstSpreadIndex)}
               className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--cf-border-strong)] bg-[var(--cf-bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--cf-ink-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--cf-lime)] hover:text-[var(--cf-lime)] cursor-pointer"
             >
               <span className="font-[var(--cf-font-display)] text-[var(--cf-lime)]">
-                {spread.chapterNum}
+                {chapter.chapterNum}
               </span>
-              <span>{bi(spread.label)}</span>
+              <span>{bi(chapter.label)}</span>
               <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-[var(--cf-ink-muted)]">
-                {spread.projects.length}
+                {chapter.projects.length}
               </span>
             </button>
           ))}

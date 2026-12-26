@@ -164,7 +164,7 @@ export function MacBookEntrance() {
 
       {/* Top eyebrow + hint */}
       <div
-        className={`relative z-20 mb-5 flex flex-col items-center gap-2 text-center transition-all duration-700 sm:mb-8 md:mb-10 ${
+        className={`relative z-20 mb-5 flex flex-col items-center gap-2 text-center transition-all duration-700 sm:mb-8 md:mb-10 [@media(max-height:560px)]:mb-2.5 ${
           isOpen ? '-translate-y-2 opacity-80' : 'translate-y-0 opacity-100'
         }`}
       >
@@ -173,7 +173,7 @@ export function MacBookEntrance() {
           {t.entrance.eyebrow}
         </span>
         <p className="text-xs text-[var(--cf-ink-muted)] sm:text-base">
-          {isOpen ? 'Scroll once more to enter' : t.entrance.hint}
+          {isOpen ? t.entrance.hintOpen : t.entrance.hint}
         </p>
       </div>
 
@@ -181,12 +181,15 @@ export function MacBookEntrance() {
       <div
         onClick={advance}
         role="button"
-        tabIndex={0}
+        tabIndex={isExiting ? -1 : 0}
         onKeyDown={(e) => {
-          if (e.key === 'Enter') advance();
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            advance();
+          }
         }}
-        aria-label={isOpen ? 'Enter CodeForge website' : 'Open CodeForge laptop'}
-        className="relative z-10 flex w-full max-w-[340px] cursor-pointer flex-col items-center transition-transform duration-[950ms] sm:max-w-[560px] lg:max-w-[660px]"
+        aria-label={isOpen ? t.entrance.screenEnter : t.entrance.scrollCue}
+        className="relative z-10 flex w-full max-w-[340px] cursor-pointer flex-col items-center transition-transform duration-[950ms] sm:max-w-[560px] lg:max-w-[660px] [@media(max-height:560px)]:max-w-[320px]"
         style={{
           perspective: '1600px',
           transformOrigin: 'center 48%',
@@ -245,7 +248,7 @@ export function MacBookEntrance() {
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--cf-lime)] sm:h-2 sm:w-2" />
-                  <span>2-Mo Warranty</span>
+                  <span>{t.entrance.screenBadge}</span>
                 </div>
               </div>
 
@@ -262,9 +265,9 @@ export function MacBookEntrance() {
               </div>
 
               <div className="flex items-center justify-between border-t border-white/10 pt-2 text-[9px] text-[var(--cf-ink-muted)] sm:pt-3 sm:text-[11px]">
-                <span>E-commerce · Business Sites</span>
+                <span>{t.entrance.screenFooter}</span>
                 <span className="rounded-full bg-[var(--cf-lime)] px-2 py-0.5 font-bold text-[#070b0d]">
-                  ENTER →
+                  {t.entrance.screenEnter} →
                 </span>
               </div>
             </div>
@@ -293,7 +296,7 @@ export function MacBookEntrance() {
       </div>
 
       {/* 2-step indicator + cue + skip */}
-      <div className="relative z-20 mt-6 flex flex-col items-center gap-2.5 sm:mt-10 md:mt-12">
+      <div className="relative z-20 mt-6 flex flex-col items-center gap-2.5 sm:mt-10 md:mt-12 [@media(max-height:560px)]:mt-3 [@media(max-height:560px)]:gap-1.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span
             className="h-1.5 w-5 rounded-full transition-colors duration-300"
@@ -306,7 +309,7 @@ export function MacBookEntrance() {
         </div>
 
         <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--cf-ink-soft)] sm:text-xs">
-          <span>{isOpen ? 'Scroll again to enter' : t.entrance.scrollCue}</span>
+          <span>{isOpen ? t.entrance.scrollAgain : t.entrance.scrollCue}</span>
           <ChevronDown className="h-3.5 w-3.5 animate-bounce text-[var(--cf-lime)] sm:h-4 sm:w-4" aria-hidden="true" />
         </div>
 

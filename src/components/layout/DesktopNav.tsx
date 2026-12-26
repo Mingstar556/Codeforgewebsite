@@ -49,16 +49,20 @@ export function DesktopNav() {
   }, [hoveredIdx, activeIdx, lang, measure]);
 
   useEffect(() => {
+    let active = true;
     const onResize = () => measure(hoveredIdx ?? activeIdx);
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    document.fonts?.ready.then(() => {
+      if (active) measure(hoveredIdx ?? activeIdx);
+    });
+    return () => {
+      active = false;
+      window.removeEventListener('resize', onResize);
+    };
   }, [hoveredIdx, activeIdx, measure]);
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 hidden border-b border-white/[0.06] bg-[#070b0d]/85 backdrop-blur-md md:block"
-      style={{ willChange: 'transform' }}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 hidden border-b border-white/[0.06] bg-[#070b0d]/85 backdrop-blur-md md:block">
       <div className="mx-auto flex h-16 max-w-[var(--cf-max-w)] items-center justify-between px-6 lg:px-8">
         <Link
           to="/"

@@ -98,7 +98,7 @@ export function IndustriesSection() {
                   </p>
                 </div>
 
-                <div className="mt-4 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--cf-ink-soft)] transition-colors duration-300 group-hover:text-[var(--cf-lime)] sm:mt-6 sm:gap-1.5 sm:text-xs sm:tracking-[0.18em]">
+                <div className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--cf-ink-soft)] transition-colors duration-300 group-hover:text-[var(--cf-lime)] sm:mt-6 sm:gap-1.5 sm:text-xs sm:tracking-[0.18em]">
                   <span>{lang === 'km' ? 'មើល Project' : lang === 'cn' ? '查看案例' : 'See example'}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </div>

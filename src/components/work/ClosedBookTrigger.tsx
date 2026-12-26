@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { useRef, type PointerEvent } from 'react';
 import { BookOpen } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 
@@ -15,23 +15,30 @@ export function ClosedBookTrigger({
 }: ClosedBookTriggerProps) {
   const { t } = useLanguage();
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rx: 4, ry: -10, scale: 1, hovering: false });
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const rafRef = useRef<number | null>(null);
 
   const handleMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse' || !wrapRef.current) return;
+    if (e.pointerType !== 'mouse' || !wrapRef.current || !btnRef.current) return;
     const rect = wrapRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    setTilt({
-      ry: (px - 0.5) * 28 - 4,
-      rx: -(py - 0.5) * 18 + 2,
-      scale: 1.04,
-      hovering: true,
+    const ry = (px - 0.5) * 28 - 4;
+    const rx = -(py - 0.5) * 18 + 2;
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      if (!btnRef.current) return;
+      btnRef.current.style.transition = 'transform 120ms ease-out';
+      btnRef.current.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(1.04)`;
     });
   };
 
   const handleLeave = () => {
-    setTilt({ rx: 4, ry: -10, scale: 1, hovering: false });
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    if (!btnRef.current) return;
+    btnRef.current.style.transition = 'transform 700ms cubic-bezier(0.16, 1, 0.3, 1)';
+    btnRef.current.style.transform = 'rotateX(4deg) rotateY(-10deg) scale(1)';
   };
 
   return (
@@ -53,24 +60,27 @@ export function ClosedBookTrigger({
       />
 
       <button
+        ref={btnRef}
         type="button"
         onClick={onOpen}
         aria-label={t.book.openBook}
         className="group relative cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--cf-lime)] focus-visible:outline-offset-8"
         style={{
           transformStyle: 'preserve-3d',
-          willChange: 'transform',
-          transform: `rotateX(${tilt.rx.toFixed(1)}deg) rotateY(${tilt.ry.toFixed(1)}deg) scale(${tilt.scale})`,
-          transition: tilt.hovering
-            ? 'transform 120ms ease-out'
-            : 'transform 700ms cubic-bezier(0.16, 1, 0.3, 1)',
+          transform: 'rotateX(4deg) rotateY(-10deg) scale(1)',
         }}
       >
-        <div className="relative h-[330px] w-[240px] sm:h-[430px] sm:w-[318px]" style={{ transformStyle: 'preserve-3d' }}>
-          {/* Stacked paper edge block on right side */}
+        <div
+          className="relative h-[330px] w-[240px] sm:h-[430px] sm:w-[318px]"
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          {/* Stacked dark paper edge block on right side */}
           <div
             className="cf-book-pages-edge absolute bottom-2 right-0 top-2 w-5 rounded-r-sm"
-            style={{ transform: 'translateX(10px) translateZ(-14px) rotateY(90deg)', transformOrigin: 'left center' }}
+            style={{
+              transform: 'translateX(10px) translateZ(-14px) rotateY(90deg)',
+              transformOrigin: 'left center',
+            }}
             aria-hidden="true"
           />
 

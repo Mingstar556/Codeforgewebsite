@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { SiteLayout } from './components/layout/SiteLayout';
+import { PageLoader } from './components/layout/PageLoader';
 import { PageSkeleton } from './components/ui/Skeleton';
 
 // Lazy-loaded routes keep mobile bundles light and trigger real skeleton feedback
@@ -18,6 +19,7 @@ export function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
+        <PageLoader />
         <SiteLayout>
           <Suspense fallback={<PageSkeleton />}>
             <Routes>

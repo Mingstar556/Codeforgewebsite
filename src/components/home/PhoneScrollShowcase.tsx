@@ -99,7 +99,7 @@ export function PhoneScrollShowcase() {
             })}
           </div>
 
-          <div className="sticky top-[calc(50svh-290px)] flex justify-center" style={{ willChange: 'transform' }}>
+          <div className="sticky top-[calc(50svh-290px)] flex justify-center">
             <div className="relative">
               <div
                 className="pointer-events-none absolute -inset-10 rounded-full opacity-55"
@@ -109,7 +109,7 @@ export function PhoneScrollShowcase() {
                 }}
                 aria-hidden="true"
               />
-              <div className="relative z-10" style={{ willChange: 'transform' }}>
+              <div className="relative z-10">
                 <PhoneMockup mode={activeMode} />
               </div>
             </div>

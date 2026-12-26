@@ -14,10 +14,15 @@ export const COPY = {
     entrance: {
       eyebrow: 'codeforge.site',
       scrollCue: 'Scroll to open',
+      scrollAgain: 'Scroll again to enter',
       skip: 'Skip intro',
       screenTitle: 'CODEFORGE',
       screenSub: 'Fast. Modern. Built to Scale.',
+      screenBadge: '2-Mo Warranty',
+      screenFooter: 'E-commerce · Business Sites',
+      screenEnter: 'ENTER',
       hint: 'Opening your next digital storefront',
+      hintOpen: 'Scroll once more to enter',
     },
     hero: {
       badge: 'Build · 2-Month Warranty · Hosting · Care Package',
@@ -67,7 +72,7 @@ export const COPY = {
           id: 'speed',
           tag: '03 · PERFORMANCE',
           title: 'Fast on Every Device',
-          desc: 'Lightweight code, GPU-only motion, and skeleton loading feedback keep interactions fluid on mobile and mid-range desktops.',
+          desc: 'Lightweight code, smooth motion, and skeleton loading feedback keep interactions fluid on mobile and mid-range desktops.',
         },
         {
           id: 'telegram',
@@ -100,7 +105,7 @@ export const COPY = {
         },
         {
           num: '03',
-          title: 'Later Care Package',
+          title: 'Optional Monthly Care',
           desc: 'Whenever you need seasonal banners, fresh products, new pages, or ongoing speed checks, switch on care without hiring full-time.',
         },
       ],
@@ -134,12 +139,12 @@ export const COPY = {
     trustGrid: {
       eyebrow: 'ENGINEERING STANDARDS',
       title: 'Built with measurable care.',
-      sub: 'Honest commitments on every project — no fake numbers, no hidden fluff.',
+      sub: 'Honest commitments on every project — no fake stats, no empty promises.',
       items: [
         { value: '2 Mo', label: 'Post-Launch Warranty Included' },
         { value: '100%', label: 'Mobile-First Responsive Layouts' },
         { value: '24/7', label: 'Digital Storefront Always Open' },
-        { value: '60fps', label: 'Compositor-Safe Motion Target' },
+        { value: '60fps', label: 'Smooth Scrolling on Real Phones' },
         { value: 'EN/KH/CN', label: 'Multilingual Business Copy Ready' },
         { value: 'SSL', label: 'Hosting, Domain & SSL Handled' },
       ],
@@ -162,7 +167,7 @@ export const COPY = {
       prev: 'Prev',
       next: 'Next',
       chapters: 'Chapters',
-      builds: 'Real Builds',
+      builds: 'Selected Projects',
       bookView: 'Book View',
       gridView: 'Grid View',
     },
@@ -263,7 +268,7 @@ export const COPY = {
           tagline: 'Complete daily management, hosting, and SEO peace of mind.',
           features: [
             '5 revisions per month',
-            'All bugs fixed',
+            'All bug fixes included',
             'SEO check',
             'Site analysis',
             'Ongoing hosting renewal included',
@@ -281,9 +286,9 @@ export const COPY = {
           tagline: 'Long-term coverage you can pause whenever your shop slows down.',
           features: [
             '4 revisions total (3 months)',
-            'All bugs fixed',
+            'All bug fixes included',
             'Ongoing hosting renewal included',
-            'Pauseable plan anytime',
+            'Pause your plan anytime',
             'Weekly checks & updates',
             'SEO check',
             'Weekly site analysis',
@@ -311,7 +316,7 @@ export const COPY = {
     workPage: {
       eyebrow: 'MY WORK',
       title: 'Websites built for trust, speed & real buyers.',
-      sub: 'Real shipped projects and live builds — inspect preview photos, live domains, and source repos.',
+      sub: 'Real shipped projects and live builds — inspect preview photos, live domains, and project breakdowns.',
       filters: [
         { id: 'all', label: 'All Work' },
         { id: 'ecommerce', label: 'E-commerce' },
@@ -320,7 +325,7 @@ export const COPY = {
         { id: 'portfolio', label: 'Portfolio & Creator' },
       ],
       backToWork: 'Back to My Work',
-      conceptNote: 'Real project built by CodeForge — inspect the live link or source repository to see the craft firsthand.',
+      conceptNote: 'Built by CodeForge — inspect the live site or project breakdown to see the craft firsthand.',
       challengeTitle: 'The Business Challenge',
       solutionTitle: 'The Design & Build Approach',
       impactTitle: 'How This Helps the Owner',
@@ -359,8 +364,8 @@ export const COPY = {
       faqTitle: 'Common Questions',
       faqs: [
         {
-          q: 'Do you list fixed packages online?',
-          a: 'No — every business needs a different mix of pages, features, and content. Reach out with a quick note about your shop and I will tailor a clear scope for you directly.',
+          q: 'Do you list fixed prices online?',
+          a: 'Custom website builds are scoped to your business — no fixed one-size-fits-all price tag. Optional Care Packages for ongoing upkeep after launch are listed transparently on the homepage.',
         },
         {
           q: 'What does the 2-month warranty cover?',
@@ -400,7 +405,7 @@ export const COPY = {
       sendTelegram: 'Send via Telegram (@Mingstar01)',
       sendEmail: 'Send via Email',
       copyBrief: 'Copy Brief',
-      responseNote: 'Includes hosting, a 2-month warranty, and optional care later when we chat.',
+      responseNote: 'Every build includes hosting setup, a 2-month warranty, and optional Care Packages.',
     },
     notFound: {
       title: 'Page not found',
@@ -422,10 +427,15 @@ export const COPY = {
     entrance: {
       eyebrow: 'codeforge.site',
       scrollCue: 'Scroll ដើម្បីបើក',
+      scrollAgain: 'Scroll ម្តងទៀតដើម្បីចូល',
       skip: 'Skip intro',
       screenTitle: 'CODEFORGE',
       screenSub: 'Fast. Modern. Built to Scale.',
+      screenBadge: '2-Mo Warranty',
+      screenFooter: 'E-commerce · Business Sites',
+      screenEnter: 'ចូល',
       hint: 'កំពុងបើក Digital Storefront ថ្មីរបស់អ្នក',
+      hintOpen: 'Scroll ម្តងទៀតដើម្បីចូល',
     },
     hero: {
       badge: 'Build · 2-Month Warranty · Hosting · Care Package',
@@ -475,7 +485,7 @@ export const COPY = {
           id: 'speed',
           tag: '03 · PERFORMANCE',
           title: 'Fast on Every Device',
-          desc: 'Code ស្រាល Animation GPU-only និង Skeleton Loading ធ្វើឲ្យដើររលូនលើ Phone និង Desktop កម្រិតមធ្យម។',
+          desc: 'Code ស្រាល Animation រលូន និង Skeleton Loading ធ្វើឲ្យដើររលូនលើ Phone និង Desktop កម្រិតមធ្យម។',
         },
         {
           id: 'telegram',
@@ -508,7 +518,7 @@ export const COPY = {
         },
         {
           num: '03',
-          title: 'Later Care Package',
+          title: 'Optional Monthly Care',
           desc: 'ពេលត្រូវការ Update Promotion, បន្ថែមទំនិញ ឬ Page ថ្មីៗ អាចជ្រើស Care Package ដោយមិនបាច់ជួល Full-Time។',
         },
       ],
@@ -549,7 +559,7 @@ export const COPY = {
         { value: '24/7', label: 'Online Storefront បើករហូត' },
         { value: '60fps', label: 'Smooth Motion Target' },
         { value: 'EN/KH/CN', label: 'គាំទ្រ 3 ភាសាទំនើប' },
-        { value: 'Hosting', label: 'Setup Domain & SSL រួច' },
+        { value: 'Hosting', label: 'Setup Domain & SSL រួចរាល់' },
       ],
     },
     projectsRail: {
@@ -570,7 +580,7 @@ export const COPY = {
       prev: 'Prev',
       next: 'Next',
       chapters: 'Chapters',
-      builds: 'Real Builds',
+      builds: 'Selected Projects',
       bookView: 'Book View',
       gridView: 'Grid View',
     },
@@ -617,7 +627,7 @@ export const COPY = {
           points: ['Hosting & SSL Setup រួចរាល់', '2-Month Bug-Fix Warranty', 'Test លើ Phone & Desktop', 'Support ផ្ទាល់តាម Telegram'],
         },
         {
-          tag: 'ជម្រើសក្រោយ',
+          tag: 'ជម្រើសបន្ថែម',
           title: 'Care Package',
           desc: 'ពេលអាជីវកម្មរីកធំ ឲ្យ Website អ្នកនៅតែថ្មី និងលឿន ដោយមិនបាច់ឈឺក្បាលរឿង Code។',
           points: ['Update Content & Products', 'Landing Page សម្រាប់ Promotion', 'Speed & Health Checkups', 'Priority Tweaks & Support'],
@@ -671,7 +681,7 @@ export const COPY = {
           tagline: 'គ្រប់គ្រងប្រចាំថ្ងៃ Hosting និង SEO ពេញលេញ។',
           features: [
             '5 Revisions ក្នុងមួយខែ',
-            'កែ Bugs ទាំងអស់',
+            'កែ Bug គ្រប់កម្រិត',
             'SEO check',
             'Site analysis',
             'រួមបញ្ចូល Hosting ប្រចាំខែ',
@@ -689,7 +699,7 @@ export const COPY = {
           tagline: 'កញ្ចប់ 3 ខែ ដែលអាច Pause plan បានគ្រប់ពេល។',
           features: [
             '4 Revisions សរុប (ក្នុង 3 ខែ)',
-            'កែ Bugs ទាំងអស់',
+            'កែ Bug គ្រប់កម្រិត',
             'រួមបញ្ចូល Hosting ប្រចាំខែ',
             'Pause plan បានគ្រប់ពេល',
             'Weekly checks & updates',
@@ -719,7 +729,7 @@ export const COPY = {
     workPage: {
       eyebrow: 'MY WORK',
       title: 'Website ដែលបង្កើត Trust, Speed & Buyers។',
-      sub: 'Real Projects និង Live Builds — មើល Preview Photos, Live Domains និង Source Repos ផ្ទាល់។',
+      sub: 'Real Projects និង Live Builds — មើល Preview Photos, Live Domains និង Project Breakdowns ផ្ទាល់។',
       filters: [
         { id: 'all', label: 'All Work' },
         { id: 'ecommerce', label: 'E-commerce' },
@@ -728,7 +738,7 @@ export const COPY = {
         { id: 'portfolio', label: 'Portfolio & Creator' },
       ],
       backToWork: 'ត្រឡប់ទៅ My Work',
-      conceptNote: 'Real Project របស់ CodeForge — អាចមើល Live Link ឬ Source Code ដើម្បីពិនិត្យគុណភាពផ្ទាល់។',
+      conceptNote: 'Build ដោយ CodeForge — អាចមើល Live Site ឬ Project Breakdown ដើម្បីពិនិត្យគុណភាពផ្ទាល់។',
       challengeTitle: 'បញ្ហាអាជីវកម្ម',
       solutionTitle: 'ដំណោះស្រាយ Design & Build',
       impactTitle: 'អត្ថប្រយោជន៍សម្រាប់ម្ចាស់ហាង',
@@ -755,7 +765,7 @@ export const COPY = {
     },
     aboutPage: {
       eyebrow: 'ABOUT CODEFORGE',
-      title: 'Developer & Designer ផ្ទាល់នៅខាងអ្នក។',
+      title: 'ធ្វើការផ្ទាល់ជាមួយ Developer & Designer របស់អ្នក។',
       sub: 'មិនបញ្ជូនការងារតៗគ្នា។ អ្នកនិយាយផ្ទាល់ជាមួយអ្នកដែល Design Brand, សរសេរ Code និងជួយ Support ក្រោយ Launch។',
       storyTitle: 'ហេតុអ្វីខ្ញុំផ្តោតលើ Online Shop & Local Business',
       storyBody: [
@@ -768,7 +778,7 @@ export const COPY = {
       faqs: [
         {
           q: 'តើមានតម្លៃកញ្ចប់ Fixed លើ Website ទេ?',
-          a: 'គ្មានទេ — ព្រោះអាជីវកម្មនីមួយៗត្រូវការ Features និង Pages ខុសៗគ្នា។ ទាក់ទងមកប្រាប់ពីហាងអ្នក ខ្ញុំរៀបចំ Scope ច្បាស់ជូនផ្ទាល់។',
+          a: 'Custom Website Build គិតតាម Scope អាជីវកម្មនីមួយៗ — គ្មានតម្លៃ Fixed មួយសម្រាប់គ្រប់គ្នាទេ។ សម្រាប់ Care Package ថែទាំក្រោយ Launch មានបង្ហាញច្បាស់នៅទំព័រដើម។',
         },
         {
           q: 'តើ 2-Month Warranty គ្របដណ្តប់អ្វីខ្លះ?',
@@ -800,15 +810,15 @@ export const COPY = {
       nameLabel: 'ឈ្មោះ / ឈ្មោះហាង',
       namePlaceholder: 'ឧ. Sokha · Sora Fashion',
       bizLabel: 'ប្រភេទអាជីវកម្ម',
-      bizOptions: ['Online Shop (E-commerce)', 'Cafe / Restaurant', 'Clinic / Service Booking', 'Company / Brand Website', 'Other Business'],
+      bizOptions: ['Online Shop (E-commerce)', 'Cafe / ភោជនីយដ្ឋាន', 'Clinic / Service Booking', 'Company / Brand Website', 'អាជីវកម្មផ្សេងៗ'],
       goalLabel: 'តើអ្នកចង់ធ្វើអ្វី?',
-      goalOptions: ['Build a new website', 'Redesign an existing website', 'Website 3 ភាសា (EN / KH / CN)', 'Add Care Package / updates'],
+      goalOptions: ['Build Website ថ្មី', 'Redesign Website ចាស់', 'Website 3 ភាសា (EN / KH / CN)', 'បន្ថែម Care Package / updates'],
       msgLabel: 'ព័ត៌មានខ្លីពីអាជីវកម្មអ្នក',
       msgPlaceholder: 'ប្រាប់ពីទំនិញដែលអ្នកលក់ Link Page (បើមាន) ឬ Style Website ដែលអ្នកចូលចិត្ត...',
       sendTelegram: 'Send via Telegram (@Mingstar01)',
       sendEmail: 'Send via Email',
       copyBrief: 'Copy Brief',
-      responseNote: 'រួមមាន Hosting, 2-Month Warranty និង Optional Care Package ពេលយើងពិភាក្សា។',
+      responseNote: 'រាល់ Project រួមមាន Hosting Setup, 2-Month Warranty និង Optional Care Packages។',
     },
     notFound: {
       title: 'រកមិនឃើញទំព័រនេះទេ',
@@ -830,10 +840,15 @@ export const COPY = {
     entrance: {
       eyebrow: 'codeforge.site',
       scrollCue: '向下滚动开启',
+      scrollAgain: '再次滚动进入',
       skip: '跳过开场',
       screenTitle: 'CODEFORGE',
       screenSub: '快速 · 现代 · 可扩展',
+      screenBadge: '2 个月质保',
+      screenFooter: '电商网站 · 企业官网',
+      screenEnter: '进入',
       hint: '正在开启你的下一座数字门面',
+      hintOpen: '再次滚动即可进入',
     },
     hero: {
       badge: '定制开发 · 2 个月质保 · 托管 · 维护套餐',
