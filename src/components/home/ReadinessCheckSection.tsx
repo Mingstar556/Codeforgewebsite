@@ -31,9 +31,9 @@ export function ReadinessCheckSection() {
         : `Hi CodeForge! I just ran the Readiness Check (${count}/4):\n${pickedText || '- Just exploring'}\n\nI would love to discuss a website for my business.`;
 
   return (
-    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-5 py-20 sm:px-8 lg:py-24">
+    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-3.5 py-10 sm:px-8 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[var(--cf-max-w)]">
-        <div data-rise className="grid gap-10 rounded-3xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:p-12">
+        <div data-rise className="grid gap-6 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-4 sm:gap-10 sm:rounded-3xl sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:p-12">
           <div>
             <SectionHeading
               eyebrow={t.readiness.eyebrow}
@@ -41,7 +41,7 @@ export function ReadinessCheckSection() {
               subtitle={t.readiness.sub}
             />
 
-            <div className="mt-8 space-y-3">
+            <div className="mt-5 space-y-2 sm:mt-8 sm:space-y-3">
               {t.readiness.options.map((opt, idx) => {
                 const active = selected.includes(idx);
                 return (
@@ -50,7 +50,7 @@ export function ReadinessCheckSection() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggle(idx)}
-                    className={`flex w-full items-center gap-3.5 rounded-2xl border p-4 text-left text-sm transition-colors cursor-pointer sm:text-base ${
+                    className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border p-3 text-left text-sm transition-[transform,border-color,background-color,color] duration-150 active:scale-[0.985] sm:gap-3.5 sm:rounded-2xl sm:p-4 sm:text-base ${
                       active
                         ? 'border-[var(--cf-lime)] bg-[rgba(161,225,73,0.1)] text-[var(--cf-ink)]'
                         : 'border-[var(--cf-border)] bg-[var(--cf-surface)] text-[var(--cf-ink-soft)] hover:border-[var(--cf-border-strong)]'
@@ -72,7 +72,7 @@ export function ReadinessCheckSection() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[rgba(161,225,73,0.3)] bg-[#0b1216] p-7">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[rgba(161,225,73,0.3)] bg-[#0b1216] p-4 sm:gap-6 sm:p-7">
             <div>
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.2em]">
                 <span className="text-[var(--cf-lime)]">{t.readiness.resultLabel}</span>
@@ -94,7 +94,7 @@ export function ReadinessCheckSection() {
                 href={buildTelegramLink(message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--cf-lime)] px-5 py-3 text-sm font-bold text-[#070b0d] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[var(--cf-lime-soft)]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--cf-lime)] px-5 py-3 text-sm font-bold text-[#070b0d] transition-transform duration-150 active:scale-[0.97] hover:-translate-y-0.5 hover:bg-[var(--cf-lime-soft)]"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>{t.readiness.sendBtn}</span>

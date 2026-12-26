@@ -7,7 +7,7 @@ export function WarrantyCareSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-4 py-12 sm:px-8 sm:py-20 lg:py-28">
+    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-3.5 py-9 sm:px-8 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[var(--cf-max-w)]">
         <div data-rise>
           <SectionHeading
@@ -19,7 +19,7 @@ export function WarrantyCareSection() {
         </div>
 
         {/* Scope overview cards — optional fixed Care Packages sit in the section below */}
-        <div data-rise className="mt-8 grid gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-3">
+        <div data-rise className="mt-6 grid gap-3 sm:mt-14 sm:gap-6 lg:grid-cols-3">
           {t.warranty.tiers.map((tier, idx) => {
             const highlight = idx === 1;
             const targetTo =
@@ -33,7 +33,7 @@ export function WarrantyCareSection() {
             return (
               <div
                 key={tier.title}
-                className={`cf-card-hover flex flex-col justify-between rounded-2xl border p-5 sm:rounded-3xl sm:p-8 ${
+                className={`cf-card-hover flex flex-col justify-between rounded-2xl border p-4 sm:rounded-3xl sm:p-8 ${
                   highlight
                     ? 'border-[rgba(161,225,73,0.5)] bg-[linear-gradient(160deg,#122422_0%,#0b1216_100%)]'
                     : 'border-[var(--cf-border)] bg-[var(--cf-bg-elevated)]'
@@ -50,12 +50,12 @@ export function WarrantyCareSection() {
                     {tier.tag}
                   </span>
 
-                  <h3 className="mt-5 text-2xl font-bold text-[var(--cf-ink)]">{tier.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--cf-ink-soft)]">
+                  <h3 className="mt-3.5 text-xl font-bold text-[var(--cf-ink)] sm:mt-5 sm:text-2xl">{tier.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--cf-ink-soft)] sm:mt-3">
                     {tier.desc}
                   </p>
 
-                  <ul className="mt-6 space-y-3 border-t border-white/[0.08] pt-6">
+                  <ul className="mt-4 space-y-2 border-t border-white/[0.08] pt-4 sm:mt-6 sm:space-y-3 sm:pt-6">
                     {tier.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2.5 text-sm text-[var(--cf-ink-soft)]">
                         <CheckCircle2
@@ -68,7 +68,7 @@ export function WarrantyCareSection() {
                   </ul>
                 </div>
 
-                <div className="mt-8">
+                <div className="mt-5 sm:mt-8">
                   <HoverButton
                     to={targetTo}
                     variant={highlight ? 'primary' : 'secondary'}

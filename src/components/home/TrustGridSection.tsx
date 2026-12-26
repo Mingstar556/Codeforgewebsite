@@ -8,7 +8,7 @@ export function TrustGridSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-4 py-12 sm:px-8 sm:py-20 lg:py-24">
+    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-4 py-9 sm:px-8 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[var(--cf-max-w)]">
         <div data-rise>
           <SectionHeading
@@ -19,13 +19,13 @@ export function TrustGridSection() {
         </div>
 
         {/* Hairline-ruled 2x3 metric grid on mobile & tablet, 3-col on lg */}
-        <div data-rise className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-border)] sm:mt-12 sm:rounded-3xl lg:grid-cols-3">
+        <div data-rise className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-border)] sm:mt-12 sm:rounded-3xl lg:grid-cols-3">
           {t.trustGrid.items.map((item, idx) => {
             const Icon = ICONS[idx % ICONS.length];
             return (
               <div
                 key={item.value}
-                className="group flex flex-col justify-between gap-4 bg-[var(--cf-bg-elevated)] p-4 transition-colors sm:gap-6 sm:p-7 lg:p-9 md:hover:bg-[var(--cf-surface)]"
+                className="group flex flex-col justify-between gap-3 bg-[var(--cf-bg-elevated)] p-3.5 transition-colors sm:gap-6 sm:p-7 lg:p-9 md:hover:bg-[var(--cf-surface)]"
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--cf-border-strong)] bg-[#0b1216] text-[var(--cf-lime)] transition-transform duration-200 sm:h-11 sm:w-11 md:group-hover:-translate-y-0.5">
                   <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />

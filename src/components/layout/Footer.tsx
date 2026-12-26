@@ -8,10 +8,10 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] pt-16 md:pt-24">
-      <div className="mx-auto max-w-[var(--cf-max-w)] px-5 sm:px-8">
+    <footer className="relative overflow-hidden border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] pt-10 md:pt-24">
+      <div className="mx-auto max-w-[var(--cf-max-w)] px-4 sm:px-8">
         {/* Massive Fintra-inspired wordmark banner */}
-        <div className="overflow-hidden rounded-3xl border border-[var(--cf-border)] bg-[#0a0f12] px-4 py-8 text-center sm:px-8 sm:py-12">
+        <div className="overflow-hidden rounded-2xl border border-[var(--cf-border)] bg-[#0a0f12] px-3 py-6 text-center sm:rounded-3xl sm:px-8 sm:py-12">
           <div className="flex items-center justify-center gap-3 sm:gap-5">
             <img
               src="/brand/codeforge-logo.png"
@@ -31,7 +31,7 @@ export function Footer() {
         </div>
 
         {/* Footer links grid */}
-        <div className="mt-12 grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-7 pb-8 sm:mt-12 sm:grid-cols-2 sm:gap-10 sm:pb-12 lg:grid-cols-4">
           <div className="flex flex-col gap-4">
             <p className="text-sm leading-relaxed text-[var(--cf-ink-muted)]">{t.footer.summary}</p>
             <LangToggle />

@@ -176,7 +176,7 @@ export default function PackagesPage() {
       />
 
       {/* Hero Band */}
-      <section className="cf-hex-grid relative overflow-hidden px-4 pb-8 pt-24 sm:px-8 sm:pb-10 lg:pb-12 lg:pt-28">
+      <section className="cf-hex-grid relative overflow-hidden px-4 pb-6 pt-[4.75rem] sm:px-8 sm:pb-10 sm:pt-24 lg:pb-12 lg:pt-28">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-70"
           style={{
@@ -195,13 +195,13 @@ export default function PackagesPage() {
             subtitle={t.packagesPage.subtitle}
           />
 
-          <div className="mt-6 flex justify-center">
-            <span className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[rgba(161,225,73,0.34)] bg-[var(--cf-bg-elevated)]/90 px-4 py-2 text-[11px] font-semibold tracking-[0.08em] text-[var(--cf-ink-soft)] sm:text-xs">
+          <div className="mt-4 flex justify-center sm:mt-6">
+            <span className="inline-flex max-w-full items-center justify-center gap-2 rounded-2xl border border-[rgba(161,225,73,0.34)] bg-[var(--cf-bg-elevated)]/90 px-3.5 py-2 text-center text-[11px] font-semibold leading-snug tracking-[0.06em] text-[var(--cf-ink-soft)] sm:rounded-full sm:px-4 sm:text-xs sm:tracking-[0.08em]">
               <span
                 className="cf-live-dot h-2 w-2 shrink-0 rounded-full bg-[var(--cf-lime)]"
                 aria-hidden="true"
               />
-              <span>{t.packagesPage.heroPill}</span>
+              <span className="min-w-0">{t.packagesPage.heroPill}</span>
             </span>
           </div>
         </div>
@@ -219,7 +219,7 @@ export default function PackagesPage() {
       {/* Compact Comparison Matrix */}
       <section
         id="compare-plans"
-        className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-4 py-14 sm:px-8 sm:py-20"
+        className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-3.5 py-9 sm:px-8 sm:py-20"
       >
         <div className="mx-auto max-w-[var(--cf-max-w)]">
           <div data-pkg-rise>
@@ -230,20 +230,21 @@ export default function PackagesPage() {
             />
           </div>
 
-          <p className="mt-4 text-xs text-[var(--cf-ink-muted)] sm:hidden">
+          <p className="mt-3 text-xs text-[var(--cf-ink-muted)] sm:hidden">
             {t.packagesPage.scrollTableHint}
           </p>
 
           <div
             data-pkg-rise
-            className="mt-6 overflow-x-auto rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] sm:mt-10"
+            className="mt-4 overflow-x-auto overscroll-x-contain rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] sm:mt-10"
+            style={{ touchAction: 'pan-x pan-y' }}
           >
-            <table className="w-full min-w-[780px] border-collapse text-left text-xs sm:text-sm">
+            <table className="w-full min-w-[740px] border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-white/[0.08]">
                   <th
                     scope="col"
-                    className="sticky left-0 z-20 w-[160px] min-w-[140px] border-r border-white/[0.08] bg-[#0c1317] px-4 py-4 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--cf-ink-muted)] shadow-[6px_0_12px_-6px_rgba(0,0,0,0.55)] sm:w-[190px]"
+                    className="sticky left-0 z-20 w-[122px] min-w-[112px] border-r border-white/[0.08] bg-[#0c1317] px-3 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--cf-ink-muted)] shadow-[6px_0_12px_-6px_rgba(0,0,0,0.55)] sm:w-[190px] sm:px-4 sm:py-4 sm:text-[11px] sm:tracking-[0.16em]"
                   >
                     {t.packagesPage.matrixFeatureCol}
                   </th>
@@ -295,7 +296,7 @@ export default function PackagesPage() {
                   >
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 border-r border-white/[0.08] bg-[#0c1317] px-4 py-3.5 align-top font-semibold leading-relaxed text-[var(--cf-ink)] shadow-[6px_0_12px_-6px_rgba(0,0,0,0.55)]"
+                      className="sticky left-0 z-10 border-r border-white/[0.08] bg-[#0c1317] px-3 py-2.5 align-top font-semibold leading-relaxed text-[var(--cf-ink)] shadow-[6px_0_12px_-6px_rgba(0,0,0,0.55)] sm:px-4 sm:py-3.5"
                     >
                       {row.label}
                     </th>
@@ -325,7 +326,7 @@ export default function PackagesPage() {
       </section>
 
       {/* Rules & Renewals Strip + Care Bridge + Add-ons Note */}
-      <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-4 py-14 sm:px-8 sm:py-20">
+      <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-3.5 py-9 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-[var(--cf-max-w)]">
           <div data-pkg-rise>
             <SectionHeading
@@ -336,14 +337,14 @@ export default function PackagesPage() {
 
           <div
             data-pkg-rise
-            className="mt-8 grid gap-4 md:grid-cols-3 md:gap-6"
+            className="mt-5 grid gap-3 sm:mt-8 md:grid-cols-3 md:gap-6"
           >
             {t.packagesPage.rules.map((rule, idx) => {
               const Icon = RULE_ICONS[idx] ?? ShieldCheck;
               return (
                 <div
                   key={rule.title}
-                  className="cf-card-hover flex flex-col gap-3 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-5 sm:p-6"
+                  className="cf-card-hover flex flex-col gap-2.5 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-4 sm:gap-3 sm:p-6"
                 >
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(161,225,73,0.28)] bg-[rgba(161,225,73,0.08)] text-[var(--cf-lime)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
@@ -398,15 +399,15 @@ export default function PackagesPage() {
       </section>
 
       {/* Sales FAQ Accordion (matches AboutPage styling) */}
-      <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-4 py-14 sm:px-8 sm:py-20">
+      <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-3.5 py-9 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <div data-pkg-rise>
-            <h2 className="text-3xl font-bold text-[var(--cf-ink)] sm:text-4xl">
+            <h2 className="text-[1.65rem] font-bold text-[var(--cf-ink)] sm:text-4xl">
               {t.packagesPage.faqTitle}
             </h2>
           </div>
 
-          <div data-pkg-rise className="mt-8 space-y-3">
+          <div data-pkg-rise className="mt-5 space-y-2.5 sm:mt-8 sm:space-y-3">
             {t.packagesPage.faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -418,7 +419,7 @@ export default function PackagesPage() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left text-base font-semibold leading-relaxed text-[var(--cf-ink)]"
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 p-4 text-left text-[15px] font-semibold leading-relaxed text-[var(--cf-ink)] active:bg-white/[0.03] sm:gap-4 sm:p-5 sm:text-base"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
@@ -429,7 +430,7 @@ export default function PackagesPage() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-white/[0.06] px-5 pb-5 pt-4 text-sm leading-relaxed text-[var(--cf-ink-soft)] sm:text-base">
+                    <div className="border-t border-white/[0.06] px-4 pb-4 pt-3 text-sm leading-relaxed text-[var(--cf-ink-soft)] sm:px-5 sm:pb-5 sm:pt-4 sm:text-base">
                       {faq.a}
                     </div>
                   )}
@@ -441,7 +442,7 @@ export default function PackagesPage() {
           {/* Clean closing row */}
           <div
             data-pkg-rise
-            className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-deep)] p-5 text-center sm:flex-row sm:p-6 sm:text-left"
+            className="mt-6 flex flex-col items-center justify-between gap-3.5 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-deep)] p-4 text-center sm:mt-10 sm:flex-row sm:gap-4 sm:p-6 sm:text-left"
           >
             <p className="text-sm font-medium text-[var(--cf-ink-soft)] sm:text-base">
               {t.packagesPage.closingPrompt}

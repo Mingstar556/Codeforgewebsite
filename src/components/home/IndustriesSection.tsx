@@ -46,7 +46,7 @@ export function IndustriesSection() {
   const { bi, lang } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden border-t border-[var(--cf-border)] px-4 py-16 sm:px-8 sm:py-20 lg:py-28">
+    <section className="relative overflow-hidden border-t border-[var(--cf-border)] px-3.5 py-10 sm:px-8 sm:py-20 lg:py-28">
       <div
         className="cf-ghost-word pointer-events-none absolute -right-10 top-6 text-[22vw] leading-none lg:text-[18vw]"
         aria-hidden="true"
@@ -76,7 +76,7 @@ export function IndustriesSection() {
         </div>
 
         {/* 2 columns on mobile to cut scrolling time; 3 columns on desktop */}
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-5 lg:grid-cols-3">
           {INDUSTRIES.map((item) => {
             const Icon = item.icon;
             return (
@@ -84,7 +84,7 @@ export function IndustriesSection() {
                 key={item.title.en}
                 to={item.link}
                 data-rise
-                className="cf-card-hover group relative flex flex-col justify-between rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-4 sm:rounded-3xl sm:p-7"
+                className="cf-card-hover group relative flex flex-col justify-between rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-3.5 active:scale-[0.98] sm:rounded-3xl sm:p-7"
               >
                 <div>
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--cf-border-strong)] bg-[#070b0d] text-[var(--cf-lime)] transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110 sm:h-12 sm:w-12 sm:rounded-2xl">

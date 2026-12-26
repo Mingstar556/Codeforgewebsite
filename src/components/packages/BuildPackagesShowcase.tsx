@@ -61,8 +61,8 @@ export function BuildPackagesShowcase({
   return (
     <section
       id={isHome ? 'build-packages' : 'build-plans'}
-      className={`relative overflow-hidden border-t border-[var(--cf-border)] px-3.5 sm:px-8 ${
-        isHome ? 'bg-[var(--cf-bg)] py-12 sm:py-20 lg:py-28' : 'bg-[var(--cf-bg-deep)] py-10 sm:py-16 lg:py-20'
+      className={`relative overflow-hidden border-t border-[var(--cf-border)] px-3 sm:px-8 ${
+        isHome ? 'bg-[var(--cf-bg)] py-8 sm:py-20 lg:py-28' : 'bg-[var(--cf-bg-deep)] py-7 sm:py-16 lg:py-20'
       }`}
     >
       {/* Drifting cyber tile matrix + GPU-only ambient aura */}
@@ -88,7 +88,7 @@ export function BuildPackagesShowcase({
 
       <div className="relative z-10 mx-auto max-w-[var(--cf-max-w)]">
         {isHome && (
-          <div data-rise className="mb-8 sm:mb-12">
+          <div data-rise className="mb-5 sm:mb-12">
             <SectionHeading
               eyebrow={t.packagesPage.eyebrow}
               title={t.packagesPage.title}
@@ -144,7 +144,7 @@ export function BuildPackagesShowcase({
 
           {/* 4-column ascending plan cards */}
           <div
-            className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+            className="relative z-10 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
             role="group"
             aria-label={t.packagesPage.eyebrow}
           >
@@ -161,7 +161,7 @@ export function BuildPackagesShowcase({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => handleSelect(plan.id)}
-                  className="group relative flex h-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-4 text-left transition-[transform,opacity,border-color,background-color] duration-200 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 sm:rounded-2xl sm:p-5 lg:p-6 md:hover:-translate-y-1.5"
+                  className="group relative flex h-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-3.5 text-left transition-[transform,opacity,border-color,background-color] duration-200 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 sm:rounded-2xl sm:p-5 lg:p-6 md:hover:-translate-y-1.5"
                   style={{
                     borderColor: isSelected ? plan.accent : restingBorder,
                     backgroundColor: isSelected ? '#101d21' : restingBg,
@@ -230,11 +230,11 @@ export function BuildPackagesShowcase({
                       />
                     </div>
 
-                    <CardTitle className="mt-3.5 text-lg font-bold leading-snug text-[var(--cf-ink)] sm:mt-4 sm:text-xl">
+                    <CardTitle className="mt-2.5 text-base font-bold leading-snug text-[var(--cf-ink)] sm:mt-4 sm:text-xl">
                       {bi(plan.name)}
                     </CardTitle>
 
-                    <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+                    <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums sm:mt-1.5">
                       <span
                         className="font-[var(--cf-font-display)] text-2xl font-bold tracking-tight sm:text-3xl"
                         style={{
@@ -252,11 +252,11 @@ export function BuildPackagesShowcase({
                       </span>
                     </div>
 
-                    <p className="mt-2.5 text-xs leading-relaxed text-[var(--cf-ink-soft)] sm:min-h-[3.6rem] sm:text-[13px]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--cf-ink-soft)] sm:mt-2.5 sm:min-h-[3.6rem] sm:text-[13px]">
                       {bi(plan.bestFor)}
                     </p>
 
-                    <ul className="mt-4 space-y-2 border-t border-white/[0.08] pt-4">
+                    <ul className="mt-3 space-y-1.5 border-t border-white/[0.08] pt-3 sm:mt-4 sm:space-y-2 sm:pt-4">
                       {plan.cardFeatures[lang].map((feature) => (
                         <li
                           key={feature}
@@ -274,7 +274,7 @@ export function BuildPackagesShowcase({
                   </div>
 
                   {/* Delivery estimate footer aligned across cards */}
-                  <div className="mt-5 border-t border-white/[0.08] pt-3.5">
+                  <div className="mt-3 border-t border-white/[0.08] pt-2.5 sm:mt-5 sm:pt-3.5">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[var(--cf-ink-muted)] sm:text-xs">
                       <span className="inline-flex items-center gap-1.5">
                         <Clock
@@ -295,8 +295,8 @@ export function BuildPackagesShowcase({
           </div>
 
           {/* Action Bar DIRECTLY below plan cards */}
-          <div className="relative z-10 mt-4 rounded-xl border border-[var(--cf-border)] bg-[#0c1519]/95 p-4 sm:mt-6 sm:rounded-2xl sm:p-6">
-            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+          <div className="relative z-10 mt-3 rounded-xl border border-[var(--cf-border)] bg-[#0c1519]/95 p-3.5 sm:mt-6 sm:rounded-2xl sm:p-6">
+            <div className="flex flex-col justify-between gap-3.5 sm:gap-5 lg:flex-row lg:items-center">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--cf-ink-muted)] sm:text-xs">
                   <span

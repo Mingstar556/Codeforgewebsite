@@ -36,13 +36,13 @@ export function ProcessSection() {
   return (
     <section
       ref={ref}
-      className="border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-4 py-12 sm:px-8 sm:py-20 lg:py-28"
+      className="border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-4 py-9 sm:px-8 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[var(--cf-max-w)]">
         <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} />
 
         {/* 2x2 on phones, 4-col on lg */}
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3.5 sm:mt-14 sm:gap-6 lg:grid-cols-4">
           {t.process.steps.map((step) => (
             <div
               key={step.num}

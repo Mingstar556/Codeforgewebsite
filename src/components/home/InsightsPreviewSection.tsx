@@ -10,9 +10,9 @@ export function InsightsPreviewSection() {
   const featured = ARTICLES.slice(0, 3);
 
   return (
-    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-5 py-20 sm:px-8 lg:py-28">
+    <section className="border-t border-[var(--cf-border)] bg-[var(--cf-bg)] px-4 py-10 sm:px-8 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[var(--cf-max-w)]">
-        <div data-rise className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div data-rise className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
           <SectionHeading
             eyebrow={t.insightsPreview.eyebrow}
             title={t.insightsPreview.title}
@@ -23,12 +23,12 @@ export function InsightsPreviewSection() {
           </HoverButton>
         </div>
 
-        <div data-rise className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div data-rise className="mt-6 grid gap-3.5 sm:mt-12 sm:gap-6 lg:grid-cols-3">
           {featured.map((article) => (
             <Link
               key={article.slug}
               to={`/insights/${article.slug}`}
-              className="cf-card-hover group flex flex-col justify-between rounded-3xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-7"
+              className="cf-card-hover group flex flex-col justify-between rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)] p-4 active:scale-[0.985] sm:rounded-3xl sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between text-xs">
@@ -52,7 +52,7 @@ export function InsightsPreviewSection() {
                 </p>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t border-white/[0.06] pt-4 text-sm font-semibold text-[var(--cf-ink-soft)] group-hover:text-[var(--cf-lime)]">
+              <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 text-sm font-semibold text-[var(--cf-ink-soft)] group-hover:text-[var(--cf-lime)] sm:mt-7 sm:pt-4">
                 <span>{t.insightsPreview.readMore}</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </div>

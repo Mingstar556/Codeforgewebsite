@@ -39,10 +39,10 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/[0.06] bg-[var(--cf-bg)] px-5 pb-20 pt-24 sm:px-8 lg:pb-28 lg:pt-28"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[var(--cf-bg)] px-4 pb-10 pt-[4.75rem] sm:px-8 sm:pb-20 sm:pt-24 lg:pb-28 lg:pt-28"
       style={{ backgroundImage: 'var(--cf-gradient-ambient)' }}
     >
-      <div className="mx-auto grid max-w-[var(--cf-max-w)] items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-8">
+      <div className="mx-auto grid max-w-[var(--cf-max-w)] items-center gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-8">
         {/* Kinetic Editorial Headline (Fintra × Trend Forecasting energy) */}
         <div className="relative z-10 flex flex-col items-start">
           <div
@@ -55,10 +55,10 @@ export function HeroSection() {
 
           <h1
             data-hero-in
-            className={`mt-6 font-bold uppercase tracking-[-0.035em] text-[var(--cf-ink)] ${
+            className={`mt-4 font-bold uppercase tracking-[-0.035em] text-[var(--cf-ink)] sm:mt-6 ${
               lang === 'km' ? 'leading-[1.35]' : lang === 'cn' ? 'leading-[1.22]' : 'leading-[0.94]'
             }`}
-            style={{ fontSize: 'clamp(2.65rem, 6.2vw, 5.4rem)' }}
+            style={{ fontSize: 'clamp(2.2rem, 6.2vw, 5.4rem)' }}
           >
             <span className="block">{t.hero.headlineTop}</span>
             <span className="block">{t.hero.headlineMid}</span>
@@ -67,12 +67,12 @@ export function HeroSection() {
 
           <p
             data-hero-in
-            className="mt-6 max-w-xl text-base leading-relaxed text-[var(--cf-ink-soft)] sm:text-lg"
+            className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--cf-ink-soft)] sm:mt-6 sm:text-lg"
           >
             {t.hero.sub}
           </p>
 
-          <div data-hero-in className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div data-hero-in className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3.5">
             <HoverButton to="/contact" variant="primary">
               {t.hero.ctaPrimary}
             </HoverButton>

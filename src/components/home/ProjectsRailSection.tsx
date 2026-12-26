@@ -60,7 +60,7 @@ export function ProjectsRailSection() {
     <section
       id="my-work"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)]/85 px-5 py-20 sm:px-8 lg:py-28"
+      className="relative overflow-hidden border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)]/85 px-4 py-10 sm:px-8 sm:py-20 lg:py-28"
     >
       <div
         className="cf-ghost-word pointer-events-none absolute -left-8 bottom-0 text-[20vw] leading-none lg:text-[15vw]"
@@ -80,7 +80,7 @@ export function ProjectsRailSection() {
         </div>
 
         {/* Centerpiece closed 3D Portfolio Book (reopens anytime on click/tap) */}
-        <div className="mt-8 flex flex-col items-center" data-rise>
+        <div className="mt-5 flex flex-col items-center sm:mt-8" data-rise>
           <ClosedBookTrigger
             onOpen={() => openAtChapter(0)}
             totalProjects={PROJECTS.length}
@@ -90,7 +90,7 @@ export function ProjectsRailSection() {
 
         {/* Category chapter jump chips underneath */}
         <div
-          className="mt-10 flex flex-wrap items-center justify-center gap-2.5"
+          className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:mt-10 sm:gap-2.5"
           data-rise
         >
           {BOOK_CHAPTERS.map((chapter) => (
@@ -98,7 +98,7 @@ export function ProjectsRailSection() {
               key={chapter.id}
               type="button"
               onClick={() => openAtChapter(chapter.firstSpreadIndex)}
-              className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--cf-border-strong)] bg-[var(--cf-bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--cf-ink-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--cf-lime)] hover:text-[var(--cf-lime)] cursor-pointer"
+              className="group inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-[var(--cf-border-strong)] bg-[var(--cf-bg-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--cf-ink-soft)] transition-[transform,border-color,color] duration-200 active:scale-[0.96] sm:px-4 md:hover:-translate-y-0.5 md:hover:border-[var(--cf-lime)] md:hover:text-[var(--cf-lime)]"
             >
               <span className="font-[var(--cf-font-display)] text-[var(--cf-lime)]">
                 {chapter.chapterNum}
@@ -111,7 +111,7 @@ export function ProjectsRailSection() {
           ))}
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-6 flex justify-center sm:mt-10">
           <HoverButton to="/work" variant="secondary">
             {t.projectsRail.viewAll}
           </HoverButton>

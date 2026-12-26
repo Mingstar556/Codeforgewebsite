@@ -22,8 +22,14 @@ export function MobileNav() {
 
   return (
     <>
-      {/* Slim mobile top header: brand + compact EN/KH toggle */}
-      <header className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between border-b border-white/[0.06] bg-[#070b0d]/88 px-4 backdrop-blur-md md:hidden">
+      {/* Slim mobile top header: safe-area padded brand + compact EN/KH/CN toggle */}
+      <header
+        className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-white/[0.06] bg-[#070b0d]/88 px-3.5 backdrop-blur-md md:hidden"
+        style={{
+          paddingTop: 'env(safe-area-inset-top, 0px)',
+          height: 'calc(3.5rem + env(safe-area-inset-top, 0px))',
+        }}
+      >
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--cf-ink)]">
           <img src="/brand/codeforge-logo.png" alt="CodeForge" className="h-7 w-7" />
           <span className="font-[var(--cf-font-display)] tracking-[0.04em]">codeforge.site</span>

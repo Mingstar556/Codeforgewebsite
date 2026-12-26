@@ -29,7 +29,7 @@ export function CarePackagesSection() {
   return (
     <section
       id="care-packages"
-      className="relative overflow-hidden border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-3.5 py-12 sm:px-8 sm:py-20 lg:py-28"
+      className="relative overflow-hidden border-t border-[var(--cf-border)] bg-[var(--cf-bg-deep)] px-3 py-9 sm:px-8 sm:py-20 lg:py-28"
     >
       {/* Drifting cyber tile matrix behind the section */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -66,7 +66,7 @@ export function CarePackagesSection() {
         {/* Outlined showcase container */}
         <div
           data-rise
-          className="relative mt-8 overflow-hidden rounded-2xl border bg-[#091013]/85 p-2.5 transition-colors duration-500 sm:mt-12 sm:rounded-3xl sm:p-6 lg:p-8"
+          className="relative mt-5 overflow-hidden rounded-2xl border bg-[#091013]/85 p-2.5 transition-colors duration-500 sm:mt-12 sm:rounded-3xl sm:p-6 lg:p-8"
           style={{
             borderColor: `${accent}66`,
             boxShadow: `0 0 0 1px ${accent}22, inset 0 1px 0 0 ${accent}33`,
@@ -111,7 +111,7 @@ export function CarePackagesSection() {
 
           {/* 4 selectable care bundle cards (1-col on phones, 2-col on sm, 4-col on xl) */}
           <div
-            className="relative z-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
+            className="relative z-10 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
             role="group"
             aria-label={t.carePackages.eyebrow}
           >
@@ -123,7 +123,7 @@ export function CarePackagesSection() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedId(plan.id)}
-                  className="group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-4 text-left transition-all duration-200 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 sm:rounded-2xl sm:p-6 md:hover:-translate-y-1.5"
+                  className="group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-3.5 text-left transition-[transform,opacity,border-color,background-color] duration-200 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 sm:rounded-2xl sm:p-6 md:hover:-translate-y-1.5"
                   style={{
                     borderColor: isSelected ? plan.accent : 'var(--cf-border)',
                     backgroundColor: isSelected ? '#101d21' : 'var(--cf-bg-elevated)',
@@ -160,7 +160,7 @@ export function CarePackagesSection() {
                       </span>
 
                       <span
-                        className={`h-2.5 w-2.5 shrink-0 rounded-full border transition-all duration-300 ${
+                        className={`h-2.5 w-2.5 shrink-0 rounded-full border transition-[transform,opacity,border-color,background-color] duration-300 ${
                           isSelected ? 'scale-110' : 'border-[var(--cf-border-strong)] bg-transparent'
                         }`}
                         style={
@@ -196,7 +196,7 @@ export function CarePackagesSection() {
                       {plan.tagline}
                     </p>
 
-                    <ul className="mt-3.5 space-y-2 border-t border-white/[0.08] pt-3.5 sm:mt-5 sm:space-y-2.5 sm:pt-5">
+                    <ul className="mt-3 space-y-1.5 border-t border-white/[0.08] pt-3 sm:mt-5 sm:space-y-2.5 sm:pt-5">
                       {plan.features.map((feature) => (
                         <li
                           key={feature}
