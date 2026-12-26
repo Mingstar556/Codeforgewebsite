@@ -39,6 +39,7 @@ const WORDMARK_ALL = [...WORDMARK_CODE, ...WORDMARK_FORGE];
 function shouldShowLoader(): boolean {
   if (typeof window === 'undefined') return false;
   if (window.location.pathname !== '/') return false;
+  if (window.location.hash) return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   try {
     return window.sessionStorage.getItem(LOADER_KEY) !== '1';
@@ -150,7 +151,7 @@ export function PageLoader() {
 
       if (liquidRiseRef.current) {
         const y = LIQUID_REST_Y - (progress - 0.045) * ((LIQUID_REST_Y - LIQUID_FULL_Y) / 0.955);
-        liquidRiseRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        liquidRiseRef.current.style.transform = `translate3d(0, ${y.toFixed(3)}px, 0)`;
       }
 
       if (logoVignetteRef.current) {
@@ -159,7 +160,7 @@ export function PageLoader() {
       }
 
       if (progressStrokeRef.current) {
-        progressStrokeRef.current.style.strokeDashoffset = (100 - progress * 100).toFixed(2);
+        progressStrokeRef.current.style.strokeDashoffset = (100 - progress * 100).toFixed(3);
       }
 
       if (railFillRef.current) {
@@ -409,7 +410,7 @@ export function PageLoader() {
                       className={`cf-loader-letter inline-block ${
                         idx < WORDMARK_CODE.length ? 'text-[var(--cf-ink)]' : 'text-[var(--cf-lime)]'
                       }`}
-                      style={{ animationDelay: `${180 + idx * 24}ms` }}
+                      style={{ animationDelay: `${240 + idx * 38}ms` }}
                     >
                       {ch}
                     </span>
@@ -454,8 +455,8 @@ export function PageLoader() {
 
         {/* Bottom instrument readout (decorative mirror; SR reads srStatusRef) */}
         <div className="cf-loader-telemetry relative z-10 mt-8 flex items-center gap-3.5 sm:mt-11" aria-hidden="true">
-          <span ref={statusDotRef} className="cf-loader-dot h-1.5 w-1.5 rounded-full bg-[var(--cf-emerald)] transition-colors duration-200" />
-          <span ref={statusLabelRef} className="w-[58px] text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--cf-ink-soft)] transition-colors duration-200">
+          <span ref={statusDotRef} className="cf-loader-dot h-1.5 w-1.5 rounded-full bg-[var(--cf-emerald)] transition-colors duration-300" />
+          <span ref={statusLabelRef} className="w-[58px] text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--cf-ink-soft)] transition-colors duration-300">
             FORGING
           </span>
           <div className="h-[1.5px] w-16 overflow-hidden rounded-full bg-white/[0.12] sm:w-24">

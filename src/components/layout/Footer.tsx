@@ -53,6 +53,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/packages" className="transition-colors hover:text-[var(--cf-lime)]">
+                  {t.nav.packages}
+                </Link>
+              </li>
+              <li>
                 <Link to="/insights" className="transition-colors hover:text-[var(--cf-lime)]">
                   {t.nav.insights}
                 </Link>

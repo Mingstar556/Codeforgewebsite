@@ -4,7 +4,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 
 type EntranceStage = 0 | 1 | 2;
 
-const STEP_COOLDOWN_MS = 1050;
+const STEP_COOLDOWN_MS = 1400;
 const WHEEL_THRESHOLD = 18;
 const TOUCH_THRESHOLD = 28;
 
@@ -15,6 +15,7 @@ export function MacBookEntrance() {
     if (typeof window === 'undefined') return 0;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 2;
     if (window.scrollY > 80) return 2;
+    if (window.location.hash) return 2;
     return 0;
   });
 
@@ -58,7 +59,7 @@ export function MacBookEntrance() {
   // Unmount overlay after zoom-through exit finishes so it never intercepts clicks.
   useEffect(() => {
     if (stage !== 2) return;
-    const id = window.setTimeout(() => setUnmounted(true), 980);
+    const id = window.setTimeout(() => setUnmounted(true), 1250);
     return () => window.clearTimeout(id);
   }, [stage]);
 
@@ -138,7 +139,7 @@ export function MacBookEntrance() {
   return (
     <section
       aria-label="CodeForge interactive 2-step MacBook entrance"
-      className={`fixed inset-0 z-40 flex h-svh w-full flex-col items-center justify-center overflow-hidden bg-[var(--cf-bg)] px-4 pt-14 transition-opacity duration-[950ms] ease-out md:pt-16 ${
+      className={`fixed inset-0 z-40 flex h-svh w-full flex-col items-center justify-center overflow-hidden bg-[var(--cf-bg)] px-4 pt-14 transition-opacity duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:pt-16 ${
         isExiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
       style={{ touchAction: 'none' }}
@@ -189,22 +190,22 @@ export function MacBookEntrance() {
           }
         }}
         aria-label={isOpen ? t.entrance.screenEnter : t.entrance.scrollCue}
-        className="relative z-10 flex w-full max-w-[340px] cursor-pointer flex-col items-center transition-transform duration-[950ms] sm:max-w-[560px] lg:max-w-[660px] [@media(max-height:560px)]:max-w-[320px]"
+        className="relative z-10 flex w-full max-w-[340px] cursor-pointer flex-col items-center transition-transform duration-[1200ms] sm:max-w-[560px] lg:max-w-[660px] [@media(max-height:560px)]:max-w-[320px]"
         style={{
           perspective: '1600px',
           transformOrigin: 'center 48%',
           transform: isExiting ? 'scale(1.65)' : 'scale(1)',
-          transitionTimingFunction: 'var(--cf-ease-spring)',
+          transitionTimingFunction: 'var(--cf-ease-out)',
           willChange: 'transform, opacity',
         }}
       >
         <div
-          className="relative w-full max-w-[310px] transition-transform duration-[1150ms] sm:max-w-[520px] lg:max-w-[620px]"
+          className="relative w-full max-w-[310px] transition-transform duration-[1400ms] sm:max-w-[520px] lg:max-w-[620px]"
           style={{
             transformStyle: 'preserve-3d',
             transformOrigin: 'center bottom',
             transform: isOpen ? 'rotateX(0deg) scale(1)' : 'rotateX(-89deg) scale(0.96)',
-            transitionTimingFunction: 'var(--cf-ease-spring)',
+            transitionTimingFunction: 'var(--cf-ease-out)',
             willChange: 'transform',
           }}
         >
@@ -233,7 +234,7 @@ export function MacBookEntrance() {
 
             {/* Live Screen Revealed When Opened */}
             <div
-              className={`absolute inset-0 z-10 flex flex-col justify-between bg-[#070b0d] p-3.5 transition-opacity duration-500 sm:p-7 ${
+              className={`absolute inset-0 z-10 flex flex-col justify-between bg-[#070b0d] p-3.5 transition-opacity duration-700 sm:p-7 ${
                 isOpen ? 'opacity-100' : 'opacity-0'
               }`}
               style={{

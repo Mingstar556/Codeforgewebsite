@@ -2,14 +2,14 @@ import type { Lang } from '../../data/projects';
 
 export const LOADER_KEY = 'cf-loader-seen';
 
-// Single authoritative JS timeline (ms)
-export const ANTICIPATION_END_MS = 220;
-export const FILL_END_MS = 1320;
-export const READY_HOLD_MS = 1480;
-export const EXIT_START_MS = 1920;
-export const EXIT_DURATION_MS = 600;
-export const EXIT_FALLBACK_MS = 750;
-export const IGNITE_PROGRESS_TRIGGER = 0.42;
+// Single authoritative JS timeline (ms) — paced calmly for liquid smoothness
+export const ANTICIPATION_END_MS = 360;
+export const FILL_END_MS = 2160;
+export const READY_HOLD_MS = 2400;
+export const EXIT_START_MS = 3060;
+export const EXIT_DURATION_MS = 920;
+export const EXIT_FALLBACK_MS = 1150;
+export const IGNITE_PROGRESS_TRIGGER = 0.4;
 
 export const CX = 110;
 export const CY = 110;
@@ -141,12 +141,12 @@ export function buildCurtainWavePath(
   return d;
 }
 
-// Organic fluid surge curve: immediate pull, buoyant acceleration, gentle rest
+// Smooth fluid surge: soft acceleration out of anticipation, buoyant mid-flow, gentle settle
 export function easeLiquidFill(t: number): number {
   const clamped = Math.max(0, Math.min(1, t));
-  const easeOut = 1 - Math.pow(1 - clamped, 2);
-  const smooth = clamped * clamped * (3 - 2 * clamped);
-  return 0.35 * easeOut + 0.65 * smooth;
+  const smoother = clamped * clamped * clamped * (clamped * (clamped * 6 - 15) + 10);
+  const gentleOut = 1 - Math.pow(1 - clamped, 3);
+  return 0.18 * gentleOut + 0.82 * smoother;
 }
 
 export const OUTER_HEX_PATH = buildRoundedHexPath(CX, CY, OUTER_HEX_R, 10);
@@ -193,7 +193,7 @@ function makeDroplet(
     color,
     core,
     delayMs,
-    impactDelayMs: delayMs + 320,
+    impactDelayMs: delayMs + 403,
     impactX: Number((CX + r * Math.cos(rad)).toFixed(2)),
     impactY: Number((CY + r * Math.sin(rad)).toFixed(2)),
   };
@@ -202,16 +202,16 @@ function makeDroplet(
 // Quadrant colors match the real CodeForge hexagon ribbon geometry
 export const DROPLETS: readonly DropletConfig[] = [
   makeDroplet('cyan', -58, 'var(--cf-cyan)', '#c2f7ff', 0),
-  makeDroplet('emerald', 178, 'var(--cf-emerald)', '#c7ffea', 60),
-  makeDroplet('lime', 118, 'var(--cf-lime)', '#eaffc4', 120),
-  makeDroplet('yellow', 56, 'var(--cf-yellow)', '#fffdd1', 180),
+  makeDroplet('emerald', 178, 'var(--cf-emerald)', '#c7ffea', 90),
+  makeDroplet('lime', 118, 'var(--cf-lime)', '#eaffc4', 180),
+  makeDroplet('yellow', 56, 'var(--cf-yellow)', '#fffdd1', 270),
 ];
 
 export const BUBBLES = [
-  { x: 82, y: 58, r: 2.6, delayMs: 90, durationMs: 1320, rise: -28 },
-  { x: 96, y: 78, r: 3.7, delayMs: 240, durationMs: 1580, rise: -34 },
-  { x: 112, y: 66, r: 2.9, delayMs: 420, durationMs: 1260, rise: -30 },
-  { x: 126, y: 82, r: 2.3, delayMs: 160, durationMs: 1460, rise: -32 },
-  { x: 138, y: 56, r: 3.2, delayMs: 560, durationMs: 1380, rise: -26 },
-  { x: 104, y: 92, r: 2.2, delayMs: 320, durationMs: 1520, rise: -34 },
+  { x: 82, y: 58, r: 2.6, delayMs: 120, durationMs: 1850, rise: -28 },
+  { x: 96, y: 78, r: 3.7, delayMs: 340, durationMs: 2220, rise: -34 },
+  { x: 112, y: 66, r: 2.9, delayMs: 580, durationMs: 1780, rise: -30 },
+  { x: 126, y: 82, r: 2.3, delayMs: 220, durationMs: 2040, rise: -32 },
+  { x: 138, y: 56, r: 3.2, delayMs: 760, durationMs: 1940, rise: -26 },
+  { x: 104, y: 92, r: 2.2, delayMs: 440, durationMs: 2140, rise: -34 },
 ] as const;

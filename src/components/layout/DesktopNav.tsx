@@ -21,6 +21,7 @@ export function DesktopNav() {
   const links = [
     { to: '/', label: t.nav.home, end: true },
     { to: '/work', label: t.nav.work },
+    { to: '/packages', label: t.nav.packages },
     { to: '/insights', label: t.nav.insights },
     { to: '/about', label: t.nav.about },
   ];
@@ -63,17 +64,17 @@ export function DesktopNav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 hidden border-b border-white/[0.06] bg-[#070b0d]/85 backdrop-blur-md md:block">
-      <div className="mx-auto flex h-16 max-w-[var(--cf-max-w)] items-center justify-between px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[var(--cf-max-w)] items-center justify-between px-4 lg:px-8">
         <Link
           to="/"
-          className="group inline-flex items-center gap-2.5 text-sm font-bold tracking-tight text-[var(--cf-ink)]"
+          className="group inline-flex shrink-0 items-center gap-2.5 text-sm font-bold tracking-tight text-[var(--cf-ink)]"
         >
           <img
             src="/brand/codeforge-logo.png"
             alt="CodeForge"
             className="h-8 w-8 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
           />
-          <span className="font-[var(--cf-font-display)] text-base tracking-[0.04em]">
+          <span className="hidden font-[var(--cf-font-display)] text-base tracking-[0.04em] lg:inline">
             codeforge.site
           </span>
         </Link>
@@ -106,7 +107,7 @@ export function DesktopNav() {
               }}
               onMouseEnter={() => setHoveredIdx(idx)}
               className={({ isActive }) =>
-                `relative z-10 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                `relative z-10 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors duration-200 lg:px-4 lg:text-sm ${
                   isActive
                     ? 'text-[var(--cf-lime)]'
                     : hoveredIdx === idx
@@ -120,11 +121,11 @@ export function DesktopNav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 lg:gap-3">
           <LangToggle />
           <Link
             to="/contact"
-            className="group inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[var(--cf-lime)] px-4 py-2 text-xs font-bold text-[#070b0d] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[var(--cf-lime-soft)] active:scale-[0.97]"
+            className="group inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--cf-lime)] px-3 py-2 text-xs font-bold text-[#070b0d] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[var(--cf-lime-soft)] active:scale-[0.97] lg:px-4"
           >
             <span>{t.nav.contact}</span>
             <ArrowUpRight

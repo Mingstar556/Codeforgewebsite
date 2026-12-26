@@ -1,5 +1,5 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { BookOpen, Briefcase, Home, Mail, User } from 'lucide-react';
+import { BookOpen, Briefcase, Home, Mail, Package, User } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { LangToggle } from './LangToggle';
 
@@ -10,6 +10,7 @@ export function MobileNav() {
   const items = [
     { to: '/', label: t.nav.home, icon: Home, end: true },
     { to: '/work', label: t.nav.work, icon: Briefcase },
+    { to: '/packages', label: t.nav.packagesShort, icon: Package },
     { to: '/insights', label: t.nav.insights, icon: BookOpen },
     { to: '/about', label: t.nav.about, icon: User },
     { to: '/contact', label: t.nav.contactShort, icon: Mail },
@@ -36,12 +37,12 @@ export function MobileNav() {
         className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.08] bg-[#080d10]/94 px-2 pt-2 backdrop-blur-md md:hidden"
         style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 0.45rem)' }}
       >
-        <div className="relative mx-auto grid max-w-md grid-cols-5">
+        <div className="relative mx-auto grid max-w-md grid-cols-6">
           {/* Liquid sliding pill */}
           {activeIdx >= 0 && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-1/5 px-1 transition-transform duration-500"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/6 px-0.5 transition-transform duration-500"
               style={{
                 transform: `translate3d(${activeIdx * 100}%, 0, 0)`,
                 transitionTimingFunction: 'cubic-bezier(0.22, 1.24, 0.36, 1)',
@@ -62,7 +63,7 @@ export function MobileNav() {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `relative z-10 flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-semibold transition-colors duration-200 active:scale-[0.94] ${
+                  `relative z-10 flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1.5 text-[10px] font-semibold tracking-[-0.01em] transition-colors duration-200 active:scale-[0.94] ${
                     isActive
                       ? 'text-[var(--cf-lime)]'
                       : 'text-[var(--cf-ink-muted)]'

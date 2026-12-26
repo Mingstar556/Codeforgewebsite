@@ -22,6 +22,14 @@ export function WarrantyCareSection() {
         <div data-rise className="mt-8 grid gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-3">
           {t.warranty.tiers.map((tier, idx) => {
             const highlight = idx === 1;
+            const targetTo =
+              idx === 0 ? '/packages' : idx === 2 ? '/#care-packages' : '/contact';
+            const ctaLabel =
+              idx === 0
+                ? t.warranty.ctaBuild
+                : idx === 2
+                  ? t.warranty.ctaCare
+                  : t.warranty.cta;
             return (
               <div
                 key={tier.title}
@@ -62,11 +70,11 @@ export function WarrantyCareSection() {
 
                 <div className="mt-8">
                   <HoverButton
-                    to="/contact"
+                    to={targetTo}
                     variant={highlight ? 'primary' : 'secondary'}
                     className="w-full"
                   >
-                    {t.warranty.cta}
+                    {ctaLabel}
                   </HoverButton>
                 </div>
               </div>

@@ -9,14 +9,15 @@ import { AmbientBackground } from './AmbientBackground';
 function getRouteIndex(pathname: string): number {
   if (pathname === '/') return 0;
   if (pathname === '/work' || pathname.startsWith('/work/')) return 1;
-  if (pathname === '/insights' || pathname.startsWith('/insights/')) return 2;
-  if (pathname === '/about') return 3;
-  if (pathname === '/contact') return 4;
+  if (pathname === '/packages') return 2;
+  if (pathname === '/insights' || pathname.startsWith('/insights/')) return 3;
+  if (pathname === '/about') return 4;
+  if (pathname === '/contact') return 5;
   return 0;
 }
 
 export function SiteLayout({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { t } = useLanguage();
   const prevIndexRef = useRef<number>(getRouteIndex(pathname));
   const currentIndex = getRouteIndex(pathname);
@@ -24,8 +25,44 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     prevIndexRef.current = currentIndex;
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname, currentIndex]);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    const targetId = hash.slice(1);
+    if (!targetId) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let attempts = 0;
+    let timeoutId = 0;
+    let rafId = 0;
+    let cancelled = false;
+
+    const tryScroll = () => {
+      if (cancelled) return;
+      const target = document.getElementById(targetId);
+      if (target) {
+        rafId = window.requestAnimationFrame(() => {
+          if (cancelled) return;
+          const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 64);
+          window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
+        });
+        return;
+      }
+      if (attempts < 25) {
+        attempts += 1;
+        timeoutId = window.setTimeout(tryScroll, 60);
+      }
+    };
+
+    tryScroll();
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [pathname, hash, currentIndex]);
 
   return (
     <div className="relative flex min-h-svh flex-col bg-[var(--cf-bg)] text-[var(--cf-ink)]">

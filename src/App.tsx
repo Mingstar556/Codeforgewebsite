@@ -9,6 +9,7 @@ import { PageSkeleton } from './components/ui/Skeleton';
 const HomePage = lazy(() => import('./pages/HomePage'));
 const WorkPage = lazy(() => import('./pages/WorkPage'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
+const PackagesPage = lazy(() => import('./pages/PackagesPage'));
 const InsightsPage = lazy(() => import('./pages/InsightsPage'));
 const ArticleDetailPage = lazy(() => import('./pages/ArticleDetailPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -27,6 +28,7 @@ export function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/work" element={<WorkPage />} />
                 <Route path="/work/:slug" element={<ProjectDetailPage />} />
+                <Route path="/packages" element={<PackagesPage />} />
                 <Route path="/insights" element={<InsightsPage />} />
                 <Route path="/insights/:slug" element={<ArticleDetailPage />} />
                 <Route path="/about" element={<AboutPage />} />
